@@ -91,7 +91,7 @@ def seed_pose_cov(e: dict, b: dict) -> dict | None:
     cat = {m["id"]: m for m in catalog(b)}
     picks = [p for p in (e.get("source") or {}).get("picks") or [] if p.get("inlier", True) and p.get("id") in cat
              and p.get("u") is not None and p.get("v") is not None]
-    if len(picks) < 5:
+    if len(picks) < 4:
         return None
     ids = [p["id"] for p in picks]
     keys = [(cat[i]["face"], cat[i]["name"]) for i in ids]
@@ -116,8 +116,15 @@ def seed_pose_cov(e: dict, b: dict) -> dict | None:
         d = np.zeros(7)
         d[k] = eps[k]
         J[:, k] = ((proj(th0 + d, P) - uv).ravel() - r0) / eps[k]
-    dof = max(1, r0.size - 7)
-    sigma_px = float(np.sqrt((r0 ** 2).sum() / dof))
+    # 4〜5 点（四隅のみ等）は残差の自由度が小さいため、標準の指し方誤差（画像幅の 0.35% ≒ 15 px）を
+    # 事前分散として混ぜて過小評価を防ぐ。点数が多い（6 点以上）時は実残差のまま。
+    n_free = 6 if len(picks) < 6 else 7
+    dof = max(1, r0.size - n_free)
+    if len(picks) < 6:
+        prior_px = 0.0035 * float(max(w, h))
+        sigma_px = float(np.sqrt(((r0 ** 2).sum() + 6.0 * prior_px ** 2) / (dof + 6.0)))
+    else:
+        sigma_px = float(np.sqrt((r0 ** 2).sum() / dof))
     # 焦点距離の EXIF 探索範囲（±15%）を事前情報として組み込んだ MAP ヘシアンで共分散を出す
     prior = np.zeros((7, 7), float)
     prior[6, 6] = 1.0 / (FOCAL_LOG_SIGMA ** 2)
@@ -176,13 +183,16 @@ def face_point_sigma(pc: dict, f: dict, s: float, z: float) -> tuple[float, floa
 
 
 class FaceRegSigma:
-    """面 1 つの登録の σ。棟の目印の種のうち、どれでも点 (s, z) の σ を出して大きい方を返す。"""
+    """面 1 つの登録の σ。棟の目印の種または SfM 壁平面合わせから点 (s, z) の σ を出して大きい方を返す。"""
 
     def __init__(self, reg: dict, b: dict, f: dict):
         self.f = f
         self.seeds = []
+        self.sfm_sigmas = []
         self.note = None
-        others = [e for e in R_.entries_for(reg, b["id"]) if not e.get("via") and (e.get("source") or {}).get("kind") != "landmarks"]
+        entries = R_.entries_for(reg, b["id"])
+        others = [e for e in entries if not e.get("via")
+                  and (e.get("source") or {}).get("kind") not in ("landmarks", "sfm_lite")]
         lm = _landmark_seeds(reg, b)
         for e in lm:
             if f["id"] not in {x["face"] for x in R_.expand_entries([e], b)}:
@@ -190,7 +200,17 @@ class FaceRegSigma:
             pc = seed_pose_cov(e, b)
             if pc is not None:
                 self.seeds.append(pc)
-        if not self.seeds:
+        seen_sfm = set()
+        for e in entries:
+            src = e.get("source") or {}
+            if src.get("kind") == "sfm_lite":
+                asig = src.get("align_sigma") or {}
+                if asig.get("face") == f["id"] and "cov4" in asig:
+                    key = (asig.get("mode"), asig.get("rms_m"), tuple(asig.get("theta0", [])))
+                    if key not in seen_sfm:
+                        seen_sfm.add(key)
+                        self.sfm_sigmas.append(asig)
+        if not self.seeds and not self.sfm_sigmas:
             self.note = ("目印で登録した種が無いので、登録の σ は見積もっていない" if not lm
                          else "目印で登録した種がこの面を写していないので、登録の σ は見積もっていない")
         elif others:
@@ -198,12 +218,18 @@ class FaceRegSigma:
 
     @property
     def available(self) -> bool:
-        return bool(self.seeds)
+        return bool(self.seeds or self.sfm_sigmas)
 
     def at(self, s: float, z: float) -> tuple[float, float] | None:
-        if not self.seeds:
+        if not self.available:
             return None
         vals = [face_point_sigma(pc, self.f, s, z) for pc in self.seeds]
+        if self.sfm_sigmas:
+            from .sfm_lite import sfm_point_sigma
+            for asig in self.sfm_sigmas:
+                v = sfm_point_sigma(asig, s, z)
+                if v is not None:
+                    vals.append(v)
         vals = [v for v in vals if np.isfinite(v[0]) and np.isfinite(v[1])]
         if not vals:
             return None
@@ -219,6 +245,11 @@ class FaceRegSigma:
         return max(v[0] for v in vs), max(v[1] for v in vs)
 
     def describe(self) -> str:
-        if not self.seeds:
-            return self.note or "登録の σ なし"
-        return "種 " + "・".join(f"{pc['photo']}（目印 {pc['n_points']} 点、指し方のずれ {pc['sigma_px']:.1f} px）" for pc in self.seeds)
+        parts = []
+        if self.seeds:
+            parts.append("種 " + "・".join(f"{pc['photo']}（目印 {pc['n_points']} 点、指し方のずれ {pc['sigma_px']:.1f} px）" for pc in self.seeds))
+        if self.sfm_sigmas:
+            parts.append("SfM壁平面合わせ " + "・".join(
+                f"（{'巻尺' if a.get('mode') == 'tape' else '四隅'} {a.get('n_picks')} 点、残差 {a.get('rms_m', 0)*100:.1f} cm）"
+                for a in self.sfm_sigmas))
+        return "／".join(parts) if parts else (self.note or "登録の σ なし")

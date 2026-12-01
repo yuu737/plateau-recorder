@@ -415,7 +415,8 @@ def _solve_cv2(P3: np.ndarray, uv: np.ndarray, w: int, h: int, focal0: float, se
     uv = np.asarray(uv, np.float64).reshape(-1, 2)
     best = None
     base = None
-    facs = np.linspace(0.85, 1.15, 13) if search_focal else [1.0]
+    # 4〜5 点（四隅のみ等）では焦点距離を動かすと過適合・発散するため、EXIF の焦点距離を固定する
+    facs = np.linspace(0.85, 1.15, 13) if (search_focal and len(P3) >= 6) else [1.0]
     for fac in facs:
         f = focal0 * fac
         K = R_.K_matrix(f, w, h)
@@ -424,9 +425,9 @@ def _solve_cv2(P3: np.ndarray, uv: np.ndarray, w: int, h: int, focal0: float, se
                                                      iterationsCount=200, flags=cv2.SOLVEPNP_SQPNP)
             inl = inl.ravel().tolist() if (ok and inl is not None) else []
             if ok and len(inl) >= MIN_POINTS:
-                ok, rvec, tvec = cv2.solvePnP(P3[inl], uv[inl], K, None, flags=cv2.SOLVEPNP_SQPNP)
+                ok, rvec, tvec = R_.pnp_solve(P3[inl], uv[inl], K, None, flags=cv2.SOLVEPNP_SQPNP)
         else:
-            ok, rvec, tvec = cv2.solvePnP(P3, uv, K, None, flags=cv2.SOLVEPNP_SQPNP)
+            ok, rvec, tvec = R_.pnp_solve(P3, uv, K, None, flags=cv2.SOLVEPNP_SQPNP)
             inl = list(range(len(P3)))
         if not ok:
             continue
@@ -875,10 +876,11 @@ def register_picks(building_json: Path, picks_doc: dict, index: dict | None = No
     if gps.get("x") is not None:
         check["gps_dist_m"] = round(math.hypot(C[0] - gps["x"], C[1] - gps["y"]), 1)
     status, code, reason = "ok", None, None
+    req_inliers = 4 if (n_corr == 4 and len(P3) == 4) else MIN_INLIERS
     if sol["rms_px"] > MAX_REPROJ_FRAC * w:
         status, code, reason = "fail", "reproj", f"再投影の RMS {sol['rms_px']} px（幅の {MAX_REPROJ_FRAC:.0%}＝{MAX_REPROJ_FRAC * w:.0f} px まで）"
-    elif n_inl < MIN_INLIERS:
-        status, code, reason = "fail", "few_inliers", f"使われた対応が {n_inl} 点（{MIN_INLIERS} 点要る。外れた点を直すか足す）"
+    elif n_inl < req_inliers:
+        status, code, reason = "fail", "few_inliers", f"使われた対応が {n_inl} 点（{req_inliers} 点要る。外れた点を直すか足す）"
     elif not height_ok:
         status, code = "fail", "camera_height"
         if gref["mode"] == "auto":

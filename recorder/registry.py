@@ -295,6 +295,23 @@ def pnp_ransac(obj, img, K, dist=None, **kw):
     return ok, cv2.Rodrigues(R)[0], t.reshape(3, 1), inl
 
 
+def pnp_solve(obj, img, K, dist=None, **kw):
+    """cv2.solvePnP の軸沿い補正版（重心へ動かして回してから解く。4〜5 点の四隅 PnP でも軸沿い面で失敗しない）。"""
+    import cv2
+
+    P = np.asarray(obj, np.float64).reshape(-1, 3)
+    c = P.mean(axis=0)
+    Rc = _cond_R()
+    Q = np.ascontiguousarray((P - c) @ Rc.T).reshape(-1, 1, 3)
+    ok, rvec, tvec = cv2.solvePnP(Q, np.ascontiguousarray(img, np.float64).reshape(-1, 1, 2), K, dist, **kw)
+    if not ok:
+        return ok, rvec, tvec
+    R1, _ = cv2.Rodrigues(rvec)
+    R = R1 @ Rc
+    t = tvec.reshape(3) - R @ c
+    return ok, cv2.Rodrigues(R)[0], t.reshape(3, 1)
+
+
 def K_matrix(focal_px: float, w: int, h: int) -> np.ndarray:
     return np.array([[focal_px, 0, w / 2.0], [0, focal_px, h / 2.0], [0, 0, 1]], float)
 

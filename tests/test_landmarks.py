@@ -77,3 +77,42 @@ def test_solve_recovers_camera_with_cell_quantization():
     Cp = -sol["R"].T @ sol["t"]
     assert math.hypot(Cp[0] - C[0], Cp[1] - C[1]) < 1.2 and abs(Cp[2] - C[2]) < 1.0
     assert sol["rms_px"] < LM.MAX_REPROJ_FRAC * w and abs(sol["focal"] / focal - 1) < 0.1
+
+
+def test_solve_4_corners_fixed_focal_and_regsigma():
+    """不規則な壁向け：面の四隅 4 点だけで EXIF 焦点固定の PnP と regsigma（4 点事後分散）が動くこと。"""
+    from recorder import registry as R_
+    from recorder import regsigma as RS
+
+    b = load_building("tests/fixtures/parts_building.json")
+    f = b["faces"][0]
+    cat = [m for m in LM.catalog(b) if m["face"] == f["id"]]
+    corners = [m for m in cat if "面の端" in m["name"] and ("地面" in m["name"] or "上端" in m["name"])]
+    assert len(corners) == 4
+    p0 = np.array(f["from"], float); d = np.array(f["to"], float) - p0; L = np.linalg.norm(d); u = d / L; n = np.array([u[1], -u[0]])
+    C = np.r_[p0 + u * L / 2 + n * 24.0, 1.6]
+    yaw = math.degrees(math.atan2(-n[0], -n[1])) % 360
+    R = locate.rotation_cv(yaw, 14.0, 0.5)
+    w, h, focal = 4000, 3000, 2400.0
+    P = np.array([m["xyz"] for m in corners], float)
+    X = (P - C) @ R.T
+    uv = np.c_[focal * X[:, 0] / X[:, 2] + w / 2, focal * X[:, 1] / X[:, 2] + h / 2]
+    # 現実的な指し方誤差（約 8 px）を加える
+    rng = np.random.default_rng(7)
+    uv_noisy = uv + rng.normal(0.0, 8.0, size=uv.shape)
+    sol = LM.solve(P, uv_noisy, w, h, focal0=focal)
+    assert sol and sol["focal"] == pytest.approx(focal)
+    assert len(sol["inliers"]) == 4
+    Cp = -sol["R"].T @ sol["t"]
+    assert float(np.linalg.norm(Cp - C)) < 1.5
+
+    cam = R_.camera_dict(sol["R"], sol["t"], sol["focal"], w, h, 0.0)
+    picks_used = [{"id": m["id"], "u": float(q[0]), "v": float(q[1]), "inlier": True} for m, q in zip(corners, uv_noisy)]
+    entry = {"photo": "test_c15", "building": b["id"], "face": f["id"], "kind": "pose",
+             "image_size": [w, h], "camera": cam, "visible_faces": R_.visible_faces(b, cam),
+             "source": {"kind": "landmarks", "picks": picks_used}}
+    reg = {"entries": [entry], "not_registered": []}
+    frs = RS.FaceRegSigma(reg, b, f)
+    assert frs.available
+    sig = frs.at(L * 0.5, 5.0)
+    assert sig is not None and 0.05 < sig[0] < 2.0 and 0.05 < sig[1] < 2.0
