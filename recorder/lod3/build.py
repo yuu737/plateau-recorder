@@ -670,19 +670,151 @@ def photo_window_rects(bid: str, f: dict, min_n: int = MIN_PHOTOS) -> list[dict]
     if p is None:
         return None
     doc = json.loads(p.read_text(encoding="utf-8"))
+    sc = face_scale_sigma(f)
+    regs = face_reg_sigma(bid, f)
     out = []
     for w in doc.get("windows", []):
         if w["n_photos"] < min_n:
             continue
-        sig = {k: w.get(f"sigma_{k}") for k in ("s0", "s1", "z0", "z1")}
-        miss = [k for k, v in sig.items() if v is None]
+        ws = window_sigma(w, sc, regs)
         out.append({"face": f["id"], "src": f"facade:{f['id']}:{w['id']}", "row": "写真の窓", "photo_window": w["id"],
                     "regularized": w.get("regularized"), "source_file": p.name,
                     "s0": w["s0"], "s1": w["s1"], "z0": w["z0"], "z1": w["z1"], "kind": "window",
-                    "sigma": sig, "sigma_h": None if miss else max(sig["s0"], sig["s1"]),
-                    "sigma_v": None if miss else max(sig["z0"], sig["z1"]), "n_photos": w["n_photos"],
-                    "photo_evidence": w.get("evidence") or [], "sigma_missing": miss, "ev": {}})
+                    **ws, "n_photos": w["n_photos"], "photo_evidence": w.get("evidence") or [], "ev": {}})
     return out
+
+
+def window_sigma(w: dict, sc: dict, regs=None) -> dict:
+    """写真の窓 1 枚の確かさ（1σ）。写真どうしの食い違い（facade fuse の sigma_*）に、
+    面の縮尺の幅（11/29。柱割りの原点 s=0 から離れるほど縮尺の ± が乗る。高さは面の前の地面 z=0 から）と、
+    写真の位置合わせ（種の視点）の幅（12/1 実験 C、regsigma。鎖の写真に共通に乗る誤差）を二乗和で足す。
+    左右の縁は横の σ、上下の縁は縦の σ。2 枚以上に写らず sigma_* が無い窓は σ を出さない（sigma_missing）。"""
+    sig = {k: w.get(f"sigma_{k}") for k in ("s0", "s1", "z0", "z1")}
+    miss = [k for k, v in sig.items() if v is None]
+    ph_h = None if miss else max(sig["s0"], sig["s1"])
+    ph_v = None if miss else max(sig["z0"], sig["z1"])
+    sc_h = float(np.hypot(sc["margin"], sc["h"] * max(abs(w["s0"]), abs(w["s1"]))))
+    sc_v = float(sc["v"] * max(abs(w["z0"]), abs(w["z1"])))
+    rg = regs.window(w) if regs is not None and getattr(regs, "available", False) else None
+    rg_h, rg_v = (rg if rg else (0.0, 0.0))
+    return {"sigma": sig, "photo_sigma_h": ph_h, "photo_sigma_v": ph_v,
+            "scale_sigma_h": round(sc_h, 3), "scale_sigma_v": round(sc_v, 3), "scale_basis": sc["basis"],
+            "reg_sigma_h": round(rg_h, 3) if rg else None, "reg_sigma_v": round(rg_v, 3) if rg else None,
+            "reg_basis": (regs.describe() if regs is not None else "登録の σ は見積もっていない"),
+            "sigma_h": None if miss else round(float(np.sqrt(ph_h ** 2 + sc_h ** 2 + rg_h ** 2)), 3),
+            "sigma_v": None if miss else round(float(np.sqrt(ph_v ** 2 + sc_v ** 2 + rg_v ** 2)), 3),
+            "sigma_missing": miss}
+
+
+_REG_SIGMA_CACHE: dict = {}
+
+
+def face_reg_sigma(bid: str, f: dict):
+    """面の登録の σ（regsigma.FaceRegSigma）。台帳と棟 JSON から作り、棟・面ごとに使い回す。作れなければ None。"""
+    key = (bid, f["id"])
+    if key not in _REG_SIGMA_CACHE:
+        try:
+            from .. import regsigma
+            from ..registry import load_registry
+            from ..schema import load_building
+            b = load_building(ROOT / "data" / "buildings" / f"{bid}.json")
+            _REG_SIGMA_CACHE[key] = regsigma.FaceRegSigma(load_registry(), b, f)
+        except Exception:  # noqa: BLE001 — 台帳・棟 JSON が読めなければ、この項は足さない（書き出しは止めない）
+            _REG_SIGMA_CACHE[key] = None
+    return _REG_SIGMA_CACHE[key]
+
+
+def face_scale_sigma(f: dict) -> dict:
+    """面の縮尺の確かさ（1σ）。h＝横の縮尺の割合（柱間の ± ÷ 柱間。無ければ面の長さの ± ÷ 長さ）、
+    v＝縦の縮尺の割合（面の上端の高さの ± ÷ 高さ）、margin＝柱割りの原点（面の始まりの余白）の σ（m）。
+    どれも σ ＝ ± × SIGMA_PER_TOL。値が無ければ PLATEAU を物差しにした時の見込み 3 %（rulers.json の plateau_wall）。"""
+    def ratio(m):
+        if isinstance(m, dict) and isinstance(m.get("value"), (int, float)) and isinstance(m.get("tol"), (int, float)) and m["value"]:
+            return abs(float(m["tol"]) / float(m["value"]))
+        return None
+    bays = f.get("bays") or {}
+    rh, basis_h = ratio(bays.get("pitch")), "柱間の ±"
+    if rh is None:
+        rh, basis_h = ratio(f.get("length")), "面の長さの ±"
+    if rh is None:
+        rh, basis_h = 0.03, "見込み 3 %"
+    rv, basis_v = ratio(f.get("top_z")), "面の上端の高さの ±"
+    if rv is None:
+        rv, basis_v = 0.03, "見込み 3 %"
+    mg = (bays.get("margin_from") or {}).get("tol")
+    mg = float(mg) if isinstance(mg, (int, float)) else 0.0
+    k = Q.SIGMA_PER_TOL
+    return {"h": rh * k, "v": rv * k, "margin": mg * k, "basis": f"横＝{basis_h}（{rh * 100:.2f} %）、縦＝{basis_v}（{rv * 100:.2f} %）"}
+
+
+ATTR_SRC_JA = {"photo": "写真で確定", "web": "Web で確認", "photo_estimate": "写真で推定"}
+
+
+def building_attributes(bid: str) -> dict:
+    """建物の属性（data/attributes.json）のうち、引用をページの原文と照合できた物（verified.ok）だけ。
+    照合は scripts/verify_attributes.py（コード）。調べるのは係（AI）で、値を書くかどうかはこの照合で決まる。"""
+    f = ROOT / "data" / "attributes.json"
+    if not f.exists():
+        return {}
+    doc = json.loads(f.read_text(encoding="utf-8"))
+    return {k: m for k, m in ((doc.get("buildings") or {}).get(bid) or {}).items() if (m.get("verified") or {}).get("ok")}
+
+
+def add_building_attributes(bel, bid: str) -> dict:
+    """名称（gml:name）と建築年（bldg:yearOfConstruction）を建物に書き、出どころ・根拠・引用・照合の結果を gen 属性に書く。
+    元の PLATEAU に同じ属性があれば、そちらを残して書かない。返り値は書いた値。"""
+    at = building_attributes(bid)
+    done: dict = {}
+    nm = at.get("name")
+    if nm and bel.find(GM + "name") is None:
+        e = etree.Element(GM + "name")
+        e.text = str(nm["value"])
+        pos = 0
+        for i, ch in enumerate(bel):
+            q = etree.QName(ch)
+            if q.namespace == NS["gml"] and q.localname in ("metaDataProperty", "description", "descriptionReference", "identifier"):
+                pos = i + 1
+        bel.insert(pos, e)
+        done["name"] = nm
+    yr = at.get("year_of_construction")
+    if yr and bel.find(B + "yearOfConstruction") is None:
+        e = etree.Element(B + "yearOfConstruction")
+        e.text = str(int(yr["value"]))
+        kids = list(bel)
+        pos = None
+        for i, ch in enumerate(kids):
+            q = etree.QName(ch)
+            if q.namespace == NS["bldg"] and q.localname in ("class", "function", "usage"):
+                pos = i + 1
+        if pos is None:
+            pos = next((i for i, ch in enumerate(kids) if etree.QName(ch).namespace == NS["bldg"]), len(kids))
+        bel.insert(pos, e)
+        done["year_of_construction"] = yr
+    if not done:
+        return {}
+    pos = 0
+    for i, ch in enumerate(bel):
+        q = etree.QName(ch)
+        if q.namespace == NS["gen"] or (q.namespace in (NS["gml"], NS["core"])
+                                        and q.localname in ("description", "name", "boundedBy", "creationDate", "terminationDate")):
+            pos = i + 1
+    for key, ja in (("name", "名称"), ("year_of_construction", "建築年")):
+        m = done.get(key)
+        if not m:
+            continue
+        v = m.get("verified") or {}
+        rows = [(f"{ja}.出どころ", ATTR_SRC_JA.get(m.get("source"), str(m.get("source")))), (f"{ja}.根拠", m.get("url")),
+                (f"{ja}.引用", m.get("quote")),
+                (f"{ja}.照合", f"引用をページの原文と照合して一致（{v.get('checked_at')}、ページの sha256 {str(v.get('page_sha256'))[:12]}）"),
+                (f"{ja}.メモ", m.get("note"))]
+        for name, val in rows:
+            if not val:
+                continue
+            a = etree.Element(GEN + "stringAttribute", name=name)
+            E(GEN + "value", a, str(val))
+            bel.insert(pos, a)
+            pos += 1
+    return {k: m.get("value") for k, m in done.items()}
 
 
 def gaiheki_reports(bid: str) -> dict[str, dict]:
@@ -1372,7 +1504,7 @@ SURF_TAG = {"wall": "WallSurface", "roof": "RoofSurface", "ground": "GroundSurfa
 RULER_TEXT = ("各地物の「精度.等級」は、棟 JSON の値の ± を標準偏差とみなし（控えめな読み）、作業規程の準則の地図情報レベルの"
               "標準偏差（PLATEAU 標準製品仕様書 6.3.3：500＝水平 0.25 m・標高 0.25 m、1000＝0.70・0.33、2500＝1.75・0.66）と比べた"
               "もの。水平と標高の悪い方を採る。棟の記録の窓は柱割り・幅・上下端の ± を縁の位置に伝えた値。写真から出した窓は、"
-              "写真 1 枚ずつ面に正面化して縁を測り、写真どうしのばらつきから出した σ。建物の中での位置の確かさであり、"
+              "写真 1 枚ずつ面に正面化して縁を測り、写真どうしのばらつきに、面の縮尺の幅（柱割りの原点からの距離 × 縮尺の ± の割合）を足した σ。建物の中での位置の確かさであり、"
               "地図上の位置は PLATEAU の足元（地図情報レベル 2500）に従う。屋上・底の輪郭も足元に従うので 2500 より良くならない。"
               "± が実際に当たるか（独立に測った正解が ± に入る割合）はまだ確かめていない。")
 
@@ -1504,11 +1636,12 @@ def write_lod3(bel, b: dict, facets, insts, geo: Geo, evidence: dict, lod: str, 
                 solid_refs.append(pid2)
                 continue
             if src.get("photo_window"):
-                # 写真から出した窓：σ は写真どうしのばらつき、根拠は写真と面の画像の画素の範囲
+                # 写真から出した窓：σ は写真どうしのばらつき＋面の縮尺の幅（photo_window_rects）、根拠は写真と面の画像の画素の範囲
                 n = max(x.get("n_photos", 0) for x in o["src"])
                 photos = sorted({e["photo"] for x in o["src"] for e in x.get("photo_evidence", [])})
                 wmeta = {"face": src["face"],
-                         "note": f"写真 {n} 枚の正面化で窓を検出し、写真どうしで照合（{', '.join(x['photo_window'] for x in o['src'])}）",
+                         "note": f"写真 {n} 枚の正面化で窓を検出し、写真どうしで照合（{', '.join(x['photo_window'] for x in o['src'])}）。"
+                                 f"確かさは、写真どうしの食い違いに面の縮尺の幅を足した値（{src.get('scale_basis') or ''}）",
                          "photo_evidence": photos, "ev": {}}
                 hs = [x.get("sigma_h") for x in o["src"]]
                 vs = [x.get("sigma_v") for x in o["src"]]
@@ -1519,6 +1652,18 @@ def write_lod3(bel, b: dict, facets, insts, geo: Geo, evidence: dict, lod: str, 
                     qual["grade"] = "不明"
                 else:
                     qual["edge_sigma_h"], qual["edge_sigma_v"] = max(hs), max(vs)
+                    # 内訳：写真どうしの食い違い／面の縮尺の幅（11/29）／写真の位置合わせ（12/1）
+                    qual["photo_sigma_h"] = max(x.get("photo_sigma_h") or 0.0 for x in o["src"])
+                    qual["photo_sigma_v"] = max(x.get("photo_sigma_v") or 0.0 for x in o["src"])
+                    qual["scale_sigma_h"] = max(x.get("scale_sigma_h") or 0.0 for x in o["src"])
+                    qual["scale_sigma_v"] = max(x.get("scale_sigma_v") or 0.0 for x in o["src"])
+                    qual["scale_basis"] = src.get("scale_basis")
+                    # 写真の位置合わせ（種の視点）の幅（12/1 実験 C。sigma_h・sigma_v は 3 つの二乗和の平方根）
+                    rgh = [x.get("reg_sigma_h") for x in o["src"] if x.get("reg_sigma_h") is not None]
+                    rgv = [x.get("reg_sigma_v") for x in o["src"] if x.get("reg_sigma_v") is not None]
+                    qual["reg_sigma_h"] = max(rgh) if rgh else None
+                    qual["reg_sigma_v"] = max(rgv) if rgv else None
+                    qual["reg_basis"] = src.get("reg_basis")
                 gen_attrs(w, wmeta, qual)
                 grades[tag.lower()].append(qual["grade"])
                 evidence[oid] = {"kind": tag.lower(), "quality": qual, "source": "photos",
@@ -1591,6 +1736,9 @@ def write_lod3(bel, b: dict, facets, insts, geo: Geo, evidence: dict, lod: str, 
         E(GEN + "value", a, val)
         bel.insert(pos, a)
         pos += 1
+
+    # 建物の属性（名称・建築年）：引用を原文と照合できた物だけ（data/attributes.json）
+    add_building_attributes(bel, b["id"])
 
     # データ品質属性
     dq = bel.find(f".//{URO}DataQualityAttribute")

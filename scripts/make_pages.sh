@@ -18,6 +18,12 @@ done
 cp out/lod3/thumbs.json "$DEST/out/lod3/"
 cp -r out/lod3/thumbs "$DEST/out/lod3/"
 cp -r out/lod3_converted/3dtiles "$DEST/out/lod3_converted/"
+# 作る流れの画面（viewer/flow.html）と、そのデータ（scripts/make_flow_data.py の出力。画像は公開版の写真から作った物だけ）
+if [ -d out/flow ]; then
+  cp viewer/flow.html "$DEST/viewer/"
+  mkdir -p "$DEST/out/flow"
+  cp -r out/flow/. "$DEST/out/flow/"
+fi
 touch "$DEST/.nojekyll"
 
 cat > "$DEST/index.html" <<'HTML'

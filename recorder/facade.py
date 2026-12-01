@@ -41,6 +41,8 @@ FLOOR_M = 0.05               # σ の下限（1 画素 0.025 m と検出の揺�
 MATCH_IOU = 0.3              # 写真をまたいで同じ窓とみなす重なり（面の m で）
 BOX_LIMITS = {"w": (0.3, 12.0), "h": (0.3, 6.0)}     # 窓の箱として受け取る大きさ（m）
 TILE_PX = 1000               # 検出の切り出しの一辺（px）。縦に長い面（塔）は縦に切る
+TILE_PX_SMALL = 400          # 小さい窓のための 2 つ目の切り出し（12/1 実験 C：幅 0.8 m の窓は 1000 px の切り出しでは
+                             # 面全体を 1 つの箱と答えるだけで 1 つも拾えなかった。400 px なら拾える）。両方の箱を NMS でまとめる
 TILE_OVERLAP = 0.25
 
 
@@ -319,7 +321,7 @@ def detect(bid: str, faces: list[str] | None = None, out_root: Path | None = Non
             mask = cv2.imdecode(np.fromfile(str(fdir / meta["mask"]), np.uint8), cv2.IMREAD_GRAYSCALE) > 0
             h, w = img.shape[:2]
             bx, sc = [], []
-            for x0, y0, x1, y1 in _tiles(w, h):
+            for x0, y0, x1, y1 in [tt for side in (TILE_PX, TILE_PX_SMALL) for tt in _tiles(w, h, side=side)]:
                 tile = Image.fromarray(cv2.cvtColor(img[y0:y1, x0:x1], cv2.COLOR_BGR2RGB))
                 boxes, scores, _labels, _dev = _infer(tile, prompt, box_threshold, text_threshold)
                 for (a, b_, c, d), s in zip(boxes, scores):

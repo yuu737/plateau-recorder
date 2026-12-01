@@ -101,7 +101,8 @@ def solve(points_px: list[list[float]], points_xyz: list[list[float]], width: in
     K = np.array([[focal_px, 0, width / 2.0], [0, focal_px, height / 2.0], [0, 0, 1]], dtype=np.float64)
     dist = np.zeros(5)
     if len(points_px) >= 6:
-        ok, rvec, tvec, inl = cv2.solvePnPRansac(obj, img, K, dist, reprojectionError=25.0, iterationsCount=500, flags=cv2.SOLVEPNP_ITERATIVE)
+        from . import registry as R_          # 中で読む（registry は pose を中で読むので、上で読むと輪になる）
+        ok, rvec, tvec, inl = R_.pnp_ransac(obj, img, K, dist, reprojectionError=25.0, iterationsCount=500, flags=cv2.SOLVEPNP_ITERATIVE)
     else:
         ok, rvec, tvec = cv2.solvePnP(obj, img, K, dist, flags=cv2.SOLVEPNP_ITERATIVE)
     if not ok:

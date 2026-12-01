@@ -1,0 +1,527 @@
+<title>本部棟の実測 12/1</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap">
+<style>
+/* Layout: 1 列の野帳。上に進み具合と保存の帯、下に歩く順の区画、項目ごとに 1 枚 */
+:root {
+  --paper: #f3f6f4;
+  --card: #ffffff;
+  --ink: #1b2320;
+  --muted: #5a6862;
+  --line: #d3dcd7;
+  --field: #f8faf9;
+  --tape: #f2c200;
+  --tape-ink: #2e2500;
+  --act: #0a58a8;
+  --ok: #1d7448;
+  --warn: #9a4700;
+  --font: "BIZ UDPGothic", "Hiragino Sans", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #121816; --card: #1a221f; --ink: #e6ece9; --muted: #9babA3; --line: #2e3a35; --field: #141b18;
+    --tape: #f2c200; --tape-ink: #2e2500; --act: #72b6ff; --ok: #62d097; --warn: #ffb066;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #121816; --card: #1a221f; --ink: #e6ece9; --muted: #9babA3; --line: #2e3a35; --field: #141b18;
+  --tape: #f2c200; --tape-ink: #2e2500; --act: #72b6ff; --ok: #62d097; --warn: #ffb066;
+  color-scheme: dark;
+}
+body { background: var(--paper); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.6; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--card); }
+.gut { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.inner { max-width: 640px; margin: 0 auto; }
+
+header.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: var(--card); border-bottom: 1px solid var(--line); }
+header.bar .inner { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding-block: 10px; }
+.bar h1 { font-size: 17px; margin: 0; font-weight: 700; flex: 1 1 auto; min-width: 0; }
+.prog { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.prog b { color: var(--ink); }
+.status { flex: 1 1 100%; display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); min-width: 0; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--muted); flex: none; }
+.status[data-s="synced"] .dot { background: var(--ok); }
+.status[data-s="failed"] .dot, .status[data-s="error"] .dot, .status[data-s="slow"] .dot { background: var(--warn); }
+.status[data-s="failed"], .status[data-s="error"] { color: var(--warn); }
+button { font: inherit; cursor: pointer; }
+.btn { border: 1px solid var(--act); color: var(--act); background: transparent; border-radius: 8px; padding: 6px 12px; font-size: 14px; }
+.btn:focus-visible, input:focus-visible, .chk input:focus-visible { outline: 3px solid var(--act); outline-offset: 2px; }
+.btn.solid { background: var(--act); color: var(--card); }
+.link { border: 0; background: none; color: var(--act); text-decoration: underline; padding: 0; font-size: 13px; }
+
+main.gut { padding-block: 16px 64px; }
+main .inner { display: flex; flex-direction: column; gap: 28px; }
+.intro { display: flex; flex-direction: column; gap: 10px; }
+.intro p { margin: 0; }
+.rules { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.rules h2 { font-size: 15px; margin: 0 0 6px; }
+.rules ul { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 4px; font-size: 15px; }
+.legend { font-size: 14px; color: var(--muted); }
+
+section.sec { display: flex; flex-direction: column; gap: 12px; }
+.sec h2 { font-size: 19px; margin: 0; text-wrap: balance; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.sec h2 .min { font-size: 14px; font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.item { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.item[data-state="done"] { border-color: var(--ok); }
+.item[data-state="skip"] { border-style: dashed; }
+.ihead { display: flex; align-items: flex-start; gap: 10px; }
+.code { flex: none; background: var(--tape); color: var(--tape-ink); font-weight: 700; font-size: 14px; letter-spacing: 0.04em; border-radius: 6px; padding: 2px 8px; font-variant-numeric: tabular-nums; }
+.iname { flex: 1 1 auto; min-width: 0; font-weight: 700; font-size: 16px; line-height: 1.45; }
+.pri { font-weight: 400; font-size: 13px; color: var(--muted); margin-left: 6px; white-space: nowrap; }
+.chip { flex: none; font-size: 12px; border: 1px solid var(--line); color: var(--muted); border-radius: 999px; padding: 1px 9px; white-space: nowrap; }
+.item[data-state="done"] .chip { border-color: var(--ok); color: var(--ok); }
+.item[data-state="skip"] .chip { color: var(--warn); border-color: var(--warn); }
+.how { margin: 0; font-size: 15px; color: var(--muted); }
+
+.row { display: flex; flex-direction: column; gap: 6px; }
+.rowlabel { font-size: 13px; color: var(--muted); }
+.fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px 10px; }
+.f { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.f.wide { grid-column: 1 / -1; }
+.f label { font-size: 13px; color: var(--muted); }
+.inp { display: flex; align-items: center; border: 1px solid var(--line); border-radius: 8px; background: var(--field); }
+.inp input { flex: 1 1 auto; min-width: 0; border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 18px; padding: 8px 10px; font-variant-numeric: tabular-nums; border-radius: 8px; }
+.inp input::placeholder { color: var(--muted); opacity: 0.7; font-size: 15px; }
+.inp .u { padding-right: 10px; color: var(--muted); font-size: 14px; flex: none; }
+.calc { font-size: 14px; color: var(--ink); font-variant-numeric: tabular-nums; background: var(--field); border-radius: 8px; padding: 6px 10px; }
+.calc[hidden] { display: none; }
+.tag { margin-left: 6px; font-size: 12px; color: var(--warn); white-space: nowrap; }
+.plus { flex: none; align-self: stretch; border: 0; border-left: 1px solid var(--line); background: transparent; color: var(--act); font-size: 18px; padding: 0 12px; border-radius: 0 8px 8px 0; }
+.plus:focus-visible { outline: 3px solid var(--act); outline-offset: -3px; }
+.sum { font-size: 13px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.foot { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+.chk { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; }
+.chk input { width: 20px; height: 20px; accent-color: var(--act); }
+.note { flex: 1 1 100%; }
+
+.fig { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.fig .scroller { overflow-x: auto; }
+.fig img { display: block; width: 100%; height: auto; cursor: zoom-in; }
+.fig.zoom img { width: 230%; max-width: none; cursor: zoom-out; }
+.fig figcaption { font-size: 13px; color: var(--muted); padding: 6px 10px; }
+.end { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+.end h2 { font-size: 15px; margin: 0; }
+.end p { margin: 0; font-size: 15px; }
+#copyOut { width: 100%; min-height: 160px; font: inherit; font-size: 13px; color: var(--ink); background: var(--field); border: 1px solid var(--line); border-radius: 8px; padding: 8px; }
+@media (prefers-reduced-motion: no-preference) { .item { transition: border-color 0.2s; } }
+</style>
+
+<header class="bar gut">
+  <div class="inner">
+    <h1>本部棟の実測 12/1</h1>
+    <span class="prog" id="prog">★ <b>0</b>/0　全部 <b>0</b>/0</span>
+    <button class="btn" id="copyBtn" type="button">まとめてコピー</button>
+    <div class="status" id="status" data-s="connecting" role="status" aria-live="polite"><span class="dot"></span><span id="statusText">つないでいます…</span><button class="link" id="retryBtn" type="button" hidden>もう一度送る</button></div>
+  </div>
+</header>
+
+<main class="gut">
+  <div class="inner">
+    <div class="intro">
+      <p>確かさ（±）の答え合わせの正解を取る紙です。<b>モデルの値は載せていません。</b>答えを知らずに測るためです。打った値はその場で保存され、Claude があとで読みます。</p>
+      <div class="rules">
+        <h2>どの項目でも</h2>
+        <ul>
+          <li><b>読みごとに写真を 1 枚。</b>目盛りの読みと、巻尺の始まりが分かるように（始まりが遠い時は 2 枚）。</li>
+          <li>長さは <b>cm</b> で、小数 1 桁まで（例 91.7）。端の取り方に迷ったら、どこからどこまでかをメモ。</li>
+          <li>届かない・危ない物は「測れず」にして理由をメモ。<b>測った後で消さない。</b></li>
+          <li>人の顔・掲示物・事務室の中は写さない。</li>
+          <li>写真の印は場所の目安。現地で同じ物を見つけて測る。</li>
+          <li><b>巻尺より長い物はつなぐ。</b>地面に沿って測るなら、巻尺の端ごとに小銭や小石を置いて印にする。読みは欄の右の「＋」で区切って「150+150+82.4」のように打つ（ページが足します）。</li>
+          <li><b>長さは 2 回測る。</b>1 回目を欄に、2 回目をメモに「2回目 531.8」のように書く。つなぐ物は印を置き直して往復で。差が 1 cm を超えたら 3 回目も。</li>
+          <li>持ち物：巻尺とスマホ。小銭か小石を数個（つなぐ時の印）。</li>
+        </ul>
+      </div>
+      <p class="legend">★ 先にやる　☆ 時間が余ったら。歩く順に並べています。<b>一番大事なのは H1（階の高さ）</b>で、段の高さしか測らないので短い巻尺で全部できます。「長い・飛ばして可」の欄は、短い巻尺なら空けたままで構いません。</p>
+    </div>
+    <div id="sections"></div>
+    <div class="end">
+      <h2>帰ったら</h2>
+      <p>上の帯が「保存済み」なら、値はもう Claude に届いています。写真は別に送ってください。帯がつながっていない時は「まとめてコピー」で貼って送ってください。</p>
+      <textarea id="copyOut" readonly hidden aria-label="コピー用の文"></textarea>
+    </div>
+  </div>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var LEN = { k: "len", l: "長さ", u: "cm" }, DEP = { k: "dep", l: "奥行き", u: "cm" },
+      WID = { k: "wid", l: "幅", u: "cm" }, HGT = { k: "hgt", l: "高さ", u: "cm" };
+  function risers() { var a = []; for (var i = 1; i <= 5; i++) a.push({ k: "r" + i, l: "段の高さ " + i, u: "cm" }); return a; }
+
+  var ITEMS = {
+    F1: { name: "柱間", pri: 1, rows: 3, how: "地面まで下りている柱型 2 本の、同じ側の縁から縁（写真では右の縁から次の柱の右の縁）。どの柱かも書く。",
+          fields: [{ k: "v", l: "柱間", u: "cm" }, { k: "w", l: "どの柱", t: 1, ph: "西から 2 本目と 3 本目" }] },
+    F2: { name: "柱型の幅", pri: 1, rows: 3, how: "地面の近くで、柱型の左右の縁の間。玄関の中の柱は前に測ったので除く。",
+          fields: [{ k: "v", l: "幅", u: "cm" }, { k: "w", l: "どの柱", t: 1, ph: "西から 4 本目" }] },
+    F3: { name: "正面玄関の軒下", pri: 1, how: "軒の、面に沿った長さ（端から端）と、壁から軒の先までの出。",
+          fields: [{ k: "len", l: "長さ", u: "cm", r: "long" }, { k: "out", l: "壁からの出", u: "cm" }] },
+    F4: { name: "玄関の段", how: "段の横の幅と、段全体の奥行き。", fields: [WID, DEP] },
+    F5: { name: "玄関前の植え込み（西の端から 2 つ目の柱間の前）", how: "長さ・奥行き・地面からの縁の高さ。", fields: [LEN, DEP, HGT] },
+    F6: { name: "玄関前の植え込み（銘板の石がある方、3 つ目の柱間の左）", how: "長さ・奥行き。", fields: [LEN, DEP] },
+    F7: { name: "銘板「名城大学 本部」の石", how: "石の幅と高さ。", fields: [WID, HGT] },
+    F8: { name: "南東の大階段（東寄り、ピロティの前）", how: "横の幅と、手前の段から一番上の段までの奥行き。", fields: [{ k: "wid", l: "幅", u: "cm", r: "long" }, DEP] },
+    D1: { name: "柱間", pri: 1, rows: 2, how: "柱型 2 本の、同じ側の縁から縁。",
+          fields: [{ k: "v", l: "柱間", u: "cm" }, { k: "w", l: "どの柱", t: 1, ph: "東から 1 本目と 2 本目" }] },
+    D2: { name: "柱型の幅", pri: 1, rows: 2, how: "柱型の左右の縁の間。",
+          fields: [{ k: "v", l: "幅", u: "cm" }, { k: "w", l: "どの柱", t: 1, ph: "東から 2 本目" }] },
+    D3: { name: "2 階のガラスの幅", pri: 1, rows: 2, how: "柱型と柱型の間の、ガラスの横の幅。",
+          fields: [{ k: "v", l: "幅", u: "cm" }, { k: "w", l: "どの柱間", t: 1, ph: "東から 1 つ目" }] },
+    W1: { name: "柱間", pri: 1, rows: 2, how: "柱型 2 本の、同じ側の縁から縁。巻尺が届かなければ 2 回に分けて足す（分けた点も写真に）。",
+          fields: [{ k: "v", l: "柱間", u: "cm" }, { k: "w", l: "どの柱", t: 1, ph: "北から 1 本目と 2 本目" }] },
+    W2: { name: "柱型の幅", pri: 1, rows: 2, how: "柱型の左右の縁の間。",
+          fields: [{ k: "v", l: "幅", u: "cm" }, { k: "w", l: "どの柱", t: 1, ph: "北から 2 本目" }] },
+    W3: { name: "1 階の窓", pri: 1, rows: 2, how: "窓の幅・高さ・窓の下端の地面からの高さ。どの柱間の窓かも。",
+          fields: [WID, HGT, { k: "sill", l: "下端の高さ", u: "cm" }, { k: "w", l: "どの窓", t: 1, ph: "北から 1 番目の柱間" }] },
+    W4: { name: "通用口の前の鋼の段の板", how: "幅・奥行き。", fields: [WID, DEP] },
+    W5: { name: "西面の全長", pri: 2, how: "地面の線で、角から角まで。つないで測る（区切りの点ごとに写真）。",
+          fields: [{ k: "len", l: "全長", u: "cm" }, { k: "n", l: "つないだ回数", u: "回" }] },
+    H1: { name: "階の高さ", pri: 1, stair: 1, how: "ある階の床（踊り場）から 1 つ上の階の床までの段の数を、途中の踊り場もまたいで全部数える。段の高さを 5 段、段の上の面から次の段の上の面まで測る。",
+          fields: [{ k: "fl", l: "何階から何階", t: 1, ph: "2 階 → 3 階" }, { k: "n", l: "段の数", u: "段" }].concat(risers()) },
+    S1: { name: "外階段の外形", how: "地面で、面に沿った長さと、壁からの奥行き。", fields: [{ k: "len", l: "長さ", u: "cm", r: "long" }, DEP] },
+    H2: { name: "南の翼の階の高さ（中の階段）", pri: 2, stair: 1, how: "本部棟の中の階段（正面側の翼）で、H1 と同じ数え方。入れる時だけ。",
+          fields: [{ k: "where", l: "どの階段", t: 1, ph: "玄関の奥の階段" }, { k: "fl", l: "何階から何階", t: 1, ph: "2 階 → 3 階" }, { k: "n", l: "段の数", u: "段" }].concat(risers()) },
+    F9: { name: "正面の全長", pri: 2, how: "地面の線で、南西の角から南東の角まで。つないで測る（区切りの点ごとに写真）。",
+          fields: [{ k: "len", l: "全長", u: "cm" }, { k: "n", l: "つないだ回数", u: "回" }] }
+  };
+  var SECTIONS = [
+    { title: "正面（南、正面玄関の側）", min: "約 15 分", items: ["F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8"] },
+    { title: "デッキ（2 階の歩廊。東端の階段から上がる、中庭側）", min: "約 10 分", items: ["D1", "D2", "D3"] },
+    { title: "北の翼の西面（通用口がある道路の側）", min: "約 15 分", items: ["W1", "W2", "W3", "W4", "W5"] },
+    { title: "北端の外階段", min: "約 10 分", items: ["H1", "S1"] },
+    { title: "時間が余ったら", min: "", items: ["H2", "F9"] }
+  ];
+  var FIGS = {
+    F1: [{ src: "img/1_front.jpg", alt: "本部棟の正面の玄関のまわり。F1〜F7 の測る場所に印", cap: "正面の玄関のまわり（F1〜F7）。押すと大きくなり、横に動かせます" }],
+    F8: [{ src: "img/2_east_stairs.jpg", alt: "正面の東の端、ピロティの前の大階段。F8 の幅と奥行きに印", cap: "正面の東の端、ピロティの前の大階段（F8）" }],
+    D1: [{ src: "img/3_to_deck.jpg", alt: "本部棟の東端からデッキへ上がる階段", cap: "東端のこの階段を上がるとデッキ" },
+         { src: "img/4_deck.jpg", alt: "デッキの柱とガラス。D1〜D3 に印", cap: "デッキ（D1〜D3）" }],
+    W1: [{ src: "img/5_west.jpg", alt: "北の翼の西面。W1・W2・W4 に印", cap: "北の翼の西面（W1・W2・W4）" }],
+    W3: [{ src: "img/5b_west_window.jpg", alt: "西面の 1 階の窓。W3 の幅・高さ・下端の高さに印", cap: "西面の 1 階の窓（W3）" }],
+    H1: [{ src: "img/6_north_stairs.jpg", alt: "北端の外階段。H1 の数え方と S1 に印", cap: "北端の外階段（H1・S1）。右下は段の高さの測り方" }]
+  };
+  function buildFig(f) {
+    var fig = el("figure", "fig");
+    var sc = el("div", "scroller");
+    var img = document.createElement("img");
+    img.src = f.src; img.alt = f.alt; img.loading = "lazy"; img.decoding = "async";
+    img.addEventListener("click", function () { fig.classList.toggle("zoom"); });
+    sc.appendChild(img); fig.appendChild(sc);
+    fig.appendChild(el("figcaption", null, f.cap));
+    return fig;
+  }
+  var ORDER = [];
+  SECTIONS.forEach(function (s) { s.items.forEach(function (id) { ORDER.push(id); }); });
+
+  var KEY = "honbu-jissoku-1201";
+  var state = {};
+  ORDER.forEach(function (id) { state[id] = { f: {}, note: "", photo: false, skip: false, at: 0 }; });
+  try {
+    var saved = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (saved && typeof saved === "object") ORDER.forEach(function (id) { if (saved[id]) state[id] = normalize(saved[id]); });
+  } catch (e) {}
+
+  function normalize(d) {
+    var f = {};
+    if (d && d.f && typeof d.f === "object") Object.keys(d.f).forEach(function (k) { if (typeof d.f[k] === "string") f[k] = d.f[k]; });
+    return { f: f, note: typeof d.note === "string" ? d.note : "", photo: !!d.photo, skip: !!d.skip, at: typeof d.at === "number" ? d.at : 0 };
+  }
+  function saveLocal() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  function rowCount(it) { return it.rows || 1; }
+  function fkey(it, k, r) { return it.rows ? k + r : k; }
+
+  // ---------- 描く ----------
+  var root = document.getElementById("sections");
+  SECTIONS.forEach(function (s) {
+    var sec = el("section", "sec");
+    var h = el("h2", null, s.title);
+    if (s.min) h.appendChild(el("span", "min", s.min));
+    sec.appendChild(h);
+    s.items.forEach(function (id) {
+      (FIGS[id] || []).forEach(function (f) { sec.appendChild(buildFig(f)); });
+      sec.appendChild(buildItem(id));
+    });
+    root.appendChild(sec);
+  });
+
+  function buildItem(id) {
+    var it = ITEMS[id];
+    var card = el("article", "item"); card.id = "item-" + id;
+    var head = el("div", "ihead");
+    head.appendChild(el("span", "code", id));
+    var nm = el("div", "iname", it.name);
+    if (it.pri === 1) nm.appendChild(el("span", "pri", "★ 先に"));
+    if (it.pri === 2) nm.appendChild(el("span", "pri", "☆ 余ったら"));
+    head.appendChild(nm);
+    var chip = el("span", "chip", "まだ"); chip.id = "chip-" + id;
+    head.appendChild(chip);
+    card.appendChild(head);
+    card.appendChild(el("p", "how", it.how));
+
+    for (var r = 1; r <= rowCount(it); r++) {
+      var row = el("div", "row");
+      if (it.rows) row.appendChild(el("div", "rowlabel", r + " か所目"));
+      var grid = el("div", "fields");
+      it.fields.forEach(function (fd) {
+        var key = fkey(it, fd.k, r);
+        var wrap = el("div", "f" + (fd.t ? " wide" : ""));
+        var inputId = "in-" + id + "-" + key;
+        var lab = el("label", null, fd.l); lab.htmlFor = inputId;
+        var box = el("div", "inp");
+        var inp = document.createElement("input");
+        inp.id = inputId; inp.type = "text"; inp.autocomplete = "off";
+        if (fd.t) { inp.placeholder = fd.ph || ""; inp.enterKeyHint = "next"; }
+        else { inp.inputMode = "decimal"; inp.placeholder = "—"; inp.enterKeyHint = "next"; }
+        inp.dataset.item = id; inp.dataset.key = key;
+        inp.addEventListener("input", onField);
+        box.appendChild(inp);
+        if (fd.u) box.appendChild(el("span", "u", fd.u));
+        if (fd.r === "long") lab.appendChild(el("span", "tag", "長い・飛ばして可"));
+        wrap.appendChild(lab); wrap.appendChild(box);
+        if (!fd.t && fd.u === "cm") {
+          var plus = el("button", "plus", "＋"); plus.type = "button";
+          plus.setAttribute("aria-label", fd.l + "：巻尺をつなぐ（＋を入れる）");
+          plus.addEventListener("click", (function (target) { return function () {
+            target.value = target.value.replace(/[+＋]\s*$/, "") + "+";
+            target.dispatchEvent(new Event("input", { bubbles: true }));
+            target.focus();
+          }; })(inp));
+          box.appendChild(plus);
+          var sm = el("div", "sum"); sm.id = "sum-" + id + "-" + key; sm.hidden = true;
+          wrap.appendChild(sm);
+        }
+        grid.appendChild(wrap);
+      });
+      row.appendChild(grid);
+      card.appendChild(row);
+    }
+    if (it.stair) { var c = el("div", "calc"); c.id = "calc-" + id; c.hidden = true; card.appendChild(c); }
+
+    var foot = el("div", "foot");
+    foot.appendChild(check(id, "photo", "写真を撮った"));
+    foot.appendChild(check(id, "skip", "測れず"));
+    var nf = el("div", "f note");
+    var nid = "in-" + id + "-note";
+    var nl = el("label", null, "メモ（端の取り方・測れない理由）"); nl.htmlFor = nid;
+    var nb = el("div", "inp");
+    var ni = document.createElement("input"); ni.id = nid; ni.type = "text"; ni.autocomplete = "off";
+    ni.dataset.item = id; ni.dataset.key = "@note"; ni.addEventListener("input", onField);
+    nb.appendChild(ni); nf.appendChild(nl); nf.appendChild(nb);
+    foot.appendChild(nf);
+    card.appendChild(foot);
+    return card;
+  }
+  function check(id, which, text) {
+    var lab = el("label", "chk");
+    var c = document.createElement("input"); c.type = "checkbox"; c.id = "in-" + id + "-" + which;
+    c.dataset.item = id; c.dataset.key = "@" + which;
+    c.addEventListener("change", onField);
+    lab.appendChild(c); lab.appendChild(document.createTextNode(text));
+    return lab;
+  }
+
+  function fillItem(id) {
+    var it = ITEMS[id], st = state[id];
+    var active = document.activeElement;
+    for (var r = 1; r <= rowCount(it); r++) it.fields.forEach(function (fd) {
+      var key = fkey(it, fd.k, r), inp = document.getElementById("in-" + id + "-" + key);
+      if (inp && inp !== active) inp.value = st.f[key] || "";
+    });
+    var n = document.getElementById("in-" + id + "-note"); if (n !== active) n.value = st.note;
+    document.getElementById("in-" + id + "-photo").checked = st.photo;
+    document.getElementById("in-" + id + "-skip").checked = st.skip;
+    markItem(id);
+  }
+
+  function num(s) {
+    if (typeof s !== "string") return NaN;
+    var t = s.replace(/[０-９．＋]/g, function (ch) { return String.fromCharCode(ch.charCodeAt(0) - 0xFEE0); }).replace(/[，,]/g, ".").replace(/\s+/g, "");
+    if (t === "") return NaN;
+    var sum = 0, ok = true;
+    t.split("+").forEach(function (p) { var v = p === "" ? NaN : Number(p); if (isNaN(v)) ok = false; else sum += v; });
+    return ok ? sum : NaN;
+  }
+  function itemDone(id) {
+    var it = ITEMS[id], st = state[id];
+    if (st.skip) return "skip";
+    var rowsDone = 0, any = false;
+    for (var r = 1; r <= rowCount(it); r++) {
+      var need = 0, have = 0;
+      it.fields.forEach(function (fd) {
+        if (fd.t) return;
+        var ok = !isNaN(num(st.f[fkey(it, fd.k, r)]));
+        if (ok) any = true;
+        if (fd.r === "long") return;
+        need++; if (ok) have++;
+      });
+      if (need && have === need) rowsDone++;
+    }
+    return rowsDone > 0 ? "done" : any ? "part" : "none";
+  }
+  function markItem(id) {
+    var s = itemDone(id), card = document.getElementById("item-" + id), chip = document.getElementById("chip-" + id);
+    card.dataset.state = s;
+    chip.textContent = s === "done" ? "済み" : s === "skip" ? "測れず" : s === "part" ? "途中" : "まだ";
+    var it = ITEMS[id];
+    for (var r2 = 1; r2 <= rowCount(it); r2++) it.fields.forEach(function (fd) {
+      var key = fkey(it, fd.k, r2), sm = document.getElementById("sum-" + id + "-" + key);
+      if (!sm) return;
+      var raw = state[id].f[key] || "", segs = raw.split(/[+＋]/).length, v = num(raw);
+      if (segs > 1 && !isNaN(v)) { sm.textContent = "＝ " + (Math.round(v * 10) / 10) + " cm（" + segs + " 回つなぎ）"; sm.hidden = false; }
+      else sm.hidden = true;
+    });
+    if (it.stair) {
+      var st = state[id], n = num(st.f.n), rs = [];
+      for (var i = 1; i <= 5; i++) { var v = num(st.f["r" + i]); if (!isNaN(v)) rs.push(v); }
+      var c = document.getElementById("calc-" + id);
+      if (!isNaN(n) && rs.length) {
+        var mean = rs.reduce(function (a, b) { return a + b; }, 0) / rs.length;
+        c.textContent = "段の高さの平均 " + mean.toFixed(1) + " cm × " + n + " 段 ＝ 約 " + (mean * n / 100).toFixed(2) + " m（" + rs.length + " 段の平均）";
+        c.hidden = false;
+      } else c.hidden = true;
+    }
+  }
+  function progress() {
+    var sd = 0, sn = 0, ad = 0;
+    ORDER.forEach(function (id) {
+      var d = itemDone(id), fin = d === "done" || d === "skip";
+      if (ITEMS[id].pri === 1) { sn++; if (fin) sd++; }
+      if (fin) ad++;
+    });
+    var p = document.getElementById("prog");
+    p.textContent = "";
+    p.appendChild(document.createTextNode("★ ")); p.appendChild(el("b", null, String(sd))); p.appendChild(document.createTextNode("/" + sn + "　全部 "));
+    p.appendChild(el("b", null, String(ad))); p.appendChild(document.createTextNode("/" + ORDER.length));
+  }
+
+  function onField(ev) {
+    var t = ev.target, id = t.dataset.item, key = t.dataset.key, st = state[id];
+    if (key === "@note") st.note = t.value;
+    else if (key === "@photo") st.photo = t.checked;
+    else if (key === "@skip") st.skip = t.checked;
+    else st.f[key] = t.value;
+    st.at = Date.now();
+    saveLocal(); markItem(id); progress(); schedule(id);
+  }
+
+  ORDER.forEach(fillItem); progress();
+
+  // ---------- Claude に保存（db） ----------
+  var db = null, dirty = {}, timers = {}, busy = {}, again = {}, retried = {}, lastSaved = null, mode = "connecting";
+  ORDER.forEach(function (id) { if (state[id].at) dirty[id] = true; });
+
+  function hhmm(d) { return ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2); }
+  function anyDirty() { return ORDER.some(function (id) { return dirty[id]; }); }
+  function render() {
+    var s = mode, text;
+    if (s === "ready") s = anyDirty() ? (ORDER.some(function (id) { return busy[id] || timers[id]; }) ? "pending" : "failed") : "synced";
+    if (s === "local") text = "この端末にだけ保存しています。終わったら「まとめてコピー」で送ってください";
+    else if (s === "connecting") text = "つないでいます…（この端末には保存しています）";
+    else if (s === "slow") text = "まだつながりません。この端末には保存しています";
+    else if (s === "error") text = "つながりが切れました。この端末には保存しています。開き直すとつなぎ直します";
+    else if (s === "pending") text = "送っています…";
+    else if (s === "failed") text = "送れていない値があります（この端末には保存）";
+    else text = "保存済み（Claude が読めます）" + (lastSaved ? " " + hhmm(lastSaved) : "");
+    var box = document.getElementById("status");
+    box.dataset.s = s;
+    document.getElementById("statusText").textContent = text;
+    document.getElementById("retryBtn").hidden = s !== "failed";
+  }
+
+  function schedule(id) {
+    dirty[id] = true;
+    if (!db) { render(); return; }
+    clearTimeout(timers[id]);
+    timers[id] = setTimeout(function () { timers[id] = null; flush(id); }, 700);
+    render();
+  }
+  function flush(id) {
+    if (!db || !dirty[id]) { render(); return; }
+    if (busy[id]) { again[id] = true; return; }
+    busy[id] = true;
+    var at = state[id].at;
+    var body = JSON.parse(JSON.stringify(state[id]));
+    body.item = id; body.name = ITEMS[id].name;
+    db.doc("readings/" + id).set(body).then(function () {
+      if (state[id].at === at) dirty[id] = false;
+      lastSaved = new Date(); retried[id] = false;
+    }, function (e) {
+      if (e && e.code === "unavailable" && !retried[id]) {
+        retried[id] = true;
+        setTimeout(function () { flush(id); }, 1000 + Math.random() * 1500);
+      }
+    }).then(function () {
+      busy[id] = false;
+      if (again[id]) { again[id] = false; flush(id); }
+      render();
+    });
+  }
+  function flushAll() { ORDER.forEach(function (id) { if (dirty[id]) { retried[id] = false; flush(id); } }); render(); }
+  document.getElementById("retryBtn").addEventListener("click", flushAll);
+  window.addEventListener("online", function () { if (db) flushAll(); });
+
+  render();
+  var claudeApi = window.claude;
+  if (!claudeApi || typeof claudeApi.use !== "function") { mode = "local"; render(); }
+  else claudeApi.use("db").then(function (d) {
+    if (!d) { mode = "local"; render(); return; }
+    db = d;
+    var first = true;
+    var slow = setTimeout(function () { if (mode === "connecting") { mode = "slow"; render(); } }, 10000);
+    db.collection("readings").onSnapshot(function (snap) {
+      var focusedItem = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.item : null;
+      var remoteAt = {};
+      snap.docs.forEach(function (doc) {
+        var id = doc.id; if (!ITEMS[id]) return;
+        var data = doc.data(); if (!data) return;
+        var r = normalize(data); remoteAt[id] = r.at;
+        if (r.at > state[id].at && !dirty[id] && id !== focusedItem) { state[id] = r; fillItem(id); }
+      });
+      if (!snap.metadata.fromCache) {
+        clearTimeout(slow);
+        if (first) {
+          first = false; mode = "ready";
+          ORDER.forEach(function (id) {
+            if (state[id].at && state[id].at > (remoteAt[id] || 0)) { dirty[id] = true; flush(id); }
+            else if (state[id].at && state[id].at <= (remoteAt[id] || 0)) dirty[id] = false;
+          });
+        }
+      }
+      saveLocal(); progress(); render();
+    }, function () { clearTimeout(slow); mode = "error"; render(); });
+  }, function () { mode = "local"; render(); });
+
+  // ---------- まとめてコピー ----------
+  function exportText() {
+    var lines = ["本部棟の実測 12/1（cm）"];
+    ORDER.forEach(function (id) {
+      var it = ITEMS[id], st = state[id], parts = [];
+      for (var r = 1; r <= rowCount(it); r++) {
+        var seg = [];
+        it.fields.forEach(function (fd) { var v = (st.f[fkey(it, fd.k, r)] || "").trim(); if (v) seg.push(fd.l + " " + v); });
+        if (seg.length) parts.push((it.rows ? r + ": " : "") + seg.join("、"));
+      }
+      var tail = [];
+      if (st.skip) tail.push("測れず");
+      if (st.photo) tail.push("写真あり");
+      if (st.note.trim()) tail.push("メモ " + st.note.trim());
+      lines.push(id + " " + it.name + "｜" + (parts.length ? parts.join(" / ") : "（空）") + (tail.length ? "｜" + tail.join("、") : ""));
+    });
+    return lines.join("\n");
+  }
+  document.getElementById("copyBtn").addEventListener("click", function () {
+    var text = exportText(), out = document.getElementById("copyOut"), btn = this;
+    function fallback() { out.value = text; out.hidden = false; out.focus(); out.select(); btn.textContent = "下の文を選びました"; }
+    try {
+      navigator.clipboard.writeText(text).then(function () { btn.textContent = "コピーしました"; setTimeout(function () { btn.textContent = "まとめてコピー"; }, 2000); }, fallback);
+    } catch (e) { fallback(); }
+  });
+})();
+</script>

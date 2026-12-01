@@ -1,0 +1,131 @@
+{
+ "schema": "plateau-recorder/attributes/1",
+ "note": "建物の属性（名称・建築年）と、その出どころ・根拠の引用。scripts/verify_attributes.py が引用を今のページの原文と照合し、verified を書く。書き出し（recorder lod3 build）は verified.ok が true の値だけを CityGML に書く。調べ方と試行の記録は docs/試行_建築年_*.md・docs/試行_構造と名称_11-19.md。構造種別は Web に記述が見つからず、写真で言えるのは「非木造」までなので、ここには入れていない。",
+ "source_kinds": {
+  "photo": "写真で確定",
+  "web": "Web で確認",
+  "photo_estimate": "写真で推定"
+ },
+ "buildings": {
+  "honbu": {
+   "name": {
+    "value": "本部棟",
+    "source": "web",
+    "url": "https://www.meijo-u.ac.jp/about/campus/tempaku.html",
+    "quote": "本部棟",
+    "note": "天白キャンパスのページの施設の一覧。写真の看板「名城大学 本部」「入学センター」と合う（docs/試行_構造と名称_11-19.md）",
+    "verified": {
+     "found": true,
+     "checked_at": "2026-11-29T22:37:01",
+     "page_sha256": "67e61d454dd4bbcb0afa5abbd46b15fd60f67cfe95b3cb49504052dc5c08a530",
+     "ok": true
+    }
+   },
+   "year_of_construction": {
+    "value": 1985,
+    "source": "web",
+    "url": "https://www.meijo-u.ac.jp/100th/history/",
+    "quote": "名城大学本部棟竣工",
+    "year_heading": "1985",
+    "note": "大学の年表の 1985 年の行。Wikipedia の「1965 年 本部棟完成」は建て替え前の 2 階建ての本部館で、別の建物（docs/試行_建築年_本部棟_11-19.md）",
+    "verified": {
+     "found": true,
+     "checked_at": "2026-11-29T22:37:01",
+     "page_sha256": "afe59e6ad56d66eb0091568622cfb1043e3c37b59afabcb7717638b1ddb01a8f",
+     "year_heading_found": "1985",
+     "ok": true
+    }
+   }
+  },
+  "library": {
+   "name": {
+    "value": "名城大学附属図書館",
+    "source": "photo",
+    "url": "https://www.meijo-u.ac.jp/about/campus/tempaku.html",
+    "quote": "附属図書館",
+    "note": "外壁の文字「名城大學附屬図書館」を写真で読んだ。OpenStreetMap の名前「名城大学付属図書館」（way 163518269）、天白キャンパスのページの「附属図書館」と合う（docs/試行_構造と名称_11-19.md）",
+    "verified": {
+     "found": true,
+     "checked_at": "2026-11-29T22:37:01",
+     "page_sha256": "67e61d454dd4bbcb0afa5abbd46b15fd60f67cfe95b3cb49504052dc5c08a530",
+     "ok": true
+    }
+   },
+   "year_of_construction": {
+    "value": 1986,
+    "source": "web",
+    "url": "https://www.meijo-u.ac.jp/library/outline/organization.html",
+    "quote": "附属図書館建設工事竣工",
+    "year_heading": "1986",
+    "note": "附属図書館の組織・沿革のページの 1986 年（昭和 61 年）の行。大学の年表の 1986 年にも「附属図書館、理工学部 11 号館・12 号館竣工」（docs/試行_建築年_図書館_11-19.md）",
+    "verified": {
+     "found": true,
+     "checked_at": "2026-11-29T22:37:01",
+     "page_sha256": "14eb909dd72555ab5b24363f2d64dfff9c93d7f079a3ca153056aee15cb4c968",
+     "year_heading_found": "1986",
+     "ok": true
+    }
+   }
+  },
+  "tower75": {
+   "name": {
+    "value": "タワー75",
+    "source": "web",
+    "url": "https://www.meijo-u.ac.jp/about/campus/tempaku.html",
+    "quote": "タワー75",
+    "note": "天白キャンパスのページの施設の一覧",
+    "verified": {
+     "found": true,
+     "checked_at": "2026-11-29T22:37:01",
+     "page_sha256": "67e61d454dd4bbcb0afa5abbd46b15fd60f67cfe95b3cb49504052dc5c08a530",
+     "ok": true
+    }
+   },
+   "year_of_construction": {
+    "value": 2002,
+    "source": "web",
+    "url": "https://www.meijo-u.ac.jp/100th/history/",
+    "quote": "「タワー75，共通講義棟南」が落成",
+    "year_heading": "2002",
+    "note": "大学の年表の 2002 年の行（開学 75 周年記念事業）。年表の言葉は「落成」",
+    "verified": {
+     "found": true,
+     "checked_at": "2026-11-29T22:37:01",
+     "page_sha256": "afe59e6ad56d66eb0091568622cfb1043e3c37b59afabcb7717638b1ddb01a8f",
+     "year_heading_found": "2002",
+     "ok": true
+    }
+   }
+  },
+  "kyotsu-minami": {
+   "name": {
+    "value": "共通講義棟南",
+    "source": "web",
+    "url": "https://www.meijo-u.ac.jp/about/campus/tempaku.html",
+    "quote": "共通講義棟南",
+    "note": "天白キャンパスのページの施設の一覧",
+    "verified": {
+     "found": true,
+     "checked_at": "2026-11-29T22:37:01",
+     "page_sha256": "67e61d454dd4bbcb0afa5abbd46b15fd60f67cfe95b3cb49504052dc5c08a530",
+     "ok": true
+    }
+   },
+   "year_of_construction": {
+    "value": 2002,
+    "source": "web",
+    "url": "https://www.meijo-u.ac.jp/100th/history/",
+    "quote": "「タワー75，共通講義棟南」が落成",
+    "year_heading": "2002",
+    "note": "大学の年表の 2002 年の行（開学 75 周年記念事業）。年表の言葉は「落成」",
+    "verified": {
+     "found": true,
+     "checked_at": "2026-11-29T22:37:01",
+     "page_sha256": "afe59e6ad56d66eb0091568622cfb1043e3c37b59afabcb7717638b1ddb01a8f",
+     "year_heading_found": "2002",
+     "ok": true
+    }
+   }
+  }
+ }
+}

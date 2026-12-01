@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>スマホの写真から LOD3 が出来るまで</title>
+<style>
+  :root { --bg:#f4f3ef; --panel:#ffffff; --ink:#1f2328; --sub:#667; --line:#dcdad3; --accent:#2f6fb2;
+          --human:#b4532a; --ai:#7a4fb5; --code:#1f7a5a; --gov:#666; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--ink); font-family:"Yu Gothic UI","Meiryo",system-ui,sans-serif; }
+  #app { display:grid; grid-template-columns: 1fr 430px; grid-template-rows: 1fr auto; height:100%; }
+  #view { position:relative; min-width:0; min-height:0; overflow:hidden; grid-column:1; grid-row:1; }
+  canvas { display:block; }
+  #panel { background:var(--panel); border-left:1px solid var(--line); overflow-y:auto; overflow-x:hidden; box-sizing:border-box; padding:18px 20px 12px; font-size:15px; line-height:1.6; grid-column:2; grid-row:1 / span 2; }
+  #nav { display:flex; align-items:center; gap:12px; padding:10px 16px; border-top:1px solid var(--line); background:var(--panel); grid-column:1; grid-row:2; }
+  #dots { display:flex; gap:6px; flex:1; justify-content:center; }
+  #dots button { width:34px; height:34px; border-radius:17px; border:1px solid var(--line); background:var(--bg); color:var(--sub); font:inherit; font-size:14px; cursor:pointer; padding:0; }
+  #dots button.on { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:700; }
+  .navbtn { font:inherit; font-size:15px; padding:8px 18px; border:1px solid var(--line); background:var(--bg); color:var(--ink); border-radius:8px; cursor:pointer; }
+  .navbtn.primary { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:700; }
+  .navbtn:disabled { opacity:.35; cursor:default; }
+  .stepno { color:var(--sub); font-size:13px; letter-spacing:.06em; }
+  h1 { font-size:24px; line-height:1.35; margin:2px 0 10px; }
+  .who { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px; }
+  .who span { font-size:13px; padding:3px 10px; border-radius:12px; color:#fff; white-space:nowrap; }
+  .who .human { background:var(--human); } .who .ai { background:var(--ai); } .who .code { background:var(--code); } .who .gov { background:var(--gov); }
+  .lead { margin:0 0 12px; }
+  .big { font-size:30px; font-weight:800; line-height:1.2; font-variant-numeric:tabular-nums; }
+  .big small { font-size:15px; font-weight:400; color:var(--sub); }
+  .eq { font-size:21px; font-weight:700; margin:8px 0; font-variant-numeric:tabular-nums; }
+  .muted { color:var(--sub); font-size:13px; }
+  .ctl { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0; }
+  .ctl button { font:inherit; font-size:14px; padding:6px 11px; border:1px solid var(--line); background:var(--bg); color:var(--ink); border-radius:7px; cursor:pointer; }
+  .ctl button.on { border-color:var(--accent); background:#e8f0fa; color:var(--accent); font-weight:700; }
+  .stat { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin:10px 0; }
+  .stat div { border:1px solid var(--line); border-radius:8px; padding:8px 10px; }
+  .stat b { display:block; font-size:24px; font-variant-numeric:tabular-nums; line-height:1.2; }
+  .stat span { font-size:12px; color:var(--sub); }
+  .photos { display:grid; grid-template-columns:repeat(6, 1fr); gap:5px; margin:8px 0; }
+  .photos label { position:relative; display:block; cursor:pointer; border:2px solid transparent; border-radius:5px; overflow:hidden; aspect-ratio:1; background:#ddd; }
+  .photos img { width:100%; height:100%; object-fit:cover; display:block; }
+  .photos input { position:absolute; left:3px; top:3px; margin:0; width:15px; height:15px; }
+  .photos label.off img { opacity:.28; filter:grayscale(1); }
+  .photos label.bays { border-color:var(--ai); }
+  .photos label.other { border-color:#999; }
+  .photos label.sel { outline:3px solid var(--accent); outline-offset:-1px; }
+  .photos .tag { position:absolute; right:0; bottom:0; font-size:10px; line-height:1.3; background:var(--ai); color:#fff; padding:0 4px; border-radius:4px 0 0 0; }
+  .photos label.other .tag { background:#777; }
+  .legend { display:grid; gap:3px; margin:8px 0; font-size:13px; }
+  .legend div { display:flex; align-items:center; gap:7px; }
+  .legend i { width:13px; height:13px; flex:none; border-radius:3px; border:1px solid #0003; }
+  table { border-collapse:collapse; width:100%; margin:6px 0; font-size:14px; font-variant-numeric:tabular-nums; }
+  td, th { border-top:1px solid var(--line); padding:4px 6px; text-align:right; font-weight:normal; }
+  td:first-child, th:first-child { text-align:left; } th { color:var(--sub); font-size:12px; }
+  #tapeimg { width:100%; border-radius:8px; border:1px solid var(--line); display:block; }
+  #hud { position:absolute; left:14px; top:12px; background:#000b; color:#fff; padding:6px 11px; border-radius:7px; font-size:13px; pointer-events:none; }
+  .lbl { position:absolute; transform:translate(-50%, -50%); background:#fffe; border:1px solid #0002; border-radius:6px; padding:2px 8px; font-size:14px; font-weight:700; white-space:nowrap; pointer-events:none; font-variant-numeric:tabular-nums; }
+  .lbl.ai { background:var(--ai); color:#fff; border-color:transparent; }
+  a.link { color:var(--accent); font-weight:700; }
+  @media (max-width: 900px) { #app { grid-template-columns:1fr; grid-template-rows:50% auto 1fr; } #view { grid-row:1; } #nav { grid-row:2; }
+    #panel { grid-column:1; grid-row:3; border-left:none; border-top:1px solid var(--line); } }
+</style>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+               "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="app">
+  <div id="view"><div id="hud">読み込み中…</div></div>
+  <div id="panel"></div>
+  <div id="nav">
+    <button class="navbtn" id="prev">← 戻る</button>
+    <div id="dots"></div>
+    <button class="navbtn primary" id="next">次へ →</button>
+  </div>
+</div>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+const DIR = "../out/flow/honbu_f6/";
+const D = await (await fetch(DIR + "flow.json")).json();
+const $ = s => document.querySelector(s);
+const view = $("#view"), panel = $("#panel"), hud = $("#hud");
+
+// ---------------------------------------------------------------- 座標（データは x＝東、y＝標高、z＝南。面の中ほどを原点にする）
+const FG = D.face_geom, UP = new THREE.Vector3(0, 1, 0);
+const F0 = new THREE.Vector3(...FG.from), FD = new THREE.Vector3(...FG.dir).normalize();
+const ORG = F0.clone().addScaledVector(FD, FG.length / 2);
+const L = p => new THREE.Vector3(p[0] - ORG.x, p[1] - ORG.y, p[2] - ORG.z);
+let FN = new THREE.Vector3().crossVectors(UP, FD).normalize();            // 面の外向き（写真を撮った側）
+const refCam = D.photos.find(p => p.kind === "usable" && p.cam);
+if (FN.dot(L(refCam.cam).sub(L(FG.from))) < 0) FN.negate();
+const onFace = (s, z, off = 0) => L(FG.from).addScaledVector(FD, s).addScaledVector(UP, z).addScaledVector(FN, off);
+
+// ---------------------------------------------------------------- 画面
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+view.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color("#eef0ee");
+const camera = new THREE.PerspectiveCamera(38, 1, 0.5, 3000);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.495;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x77756c, 1.9));
+const sun = new THREE.DirectionalLight(0xffffff, 1.2); sun.position.set(-120, 260, 200); scene.add(sun);
+function resize() { const r = view.getBoundingClientRect(); renderer.setSize(r.width, r.height); camera.aspect = r.width / r.height; camera.updateProjectionMatrix(); }
+addEventListener("resize", resize); resize();
+
+const ground = new THREE.Mesh(new THREE.CircleGeometry(600, 64), new THREE.MeshLambertMaterial({ color: "#e3e1d8" }));
+ground.rotation.x = -Math.PI / 2; ground.position.y = -0.05; scene.add(ground);
+
+function geomOf(polys) {                      // [外の輪, 穴…] の並び → 三角形
+  const pos = [], nrm = [];
+  for (const rings of polys) {
+    const rs = rings.map(r => r.map(L)); const P = rs[0]; if (P.length < 3) continue;
+    const n = new THREE.Vector3();
+    for (let i = 0; i < P.length; i++) { const a = P[i], b = P[(i + 1) % P.length]; n.x += (a.y - b.y) * (a.z + b.z); n.y += (a.z - b.z) * (a.x + b.x); n.z += (a.x - b.x) * (a.y + b.y); }
+    if (n.lengthSq() < 1e-12) continue; n.normalize();
+    const e1 = Math.abs(n.y) > 0.9 ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 1, 0).cross(n).normalize();
+    const e2 = n.clone().cross(e1), to2 = p => new THREE.Vector2(p.dot(e1), p.dot(e2));
+    const tris = THREE.ShapeUtils.triangulateShape(rs[0].map(to2), rs.slice(1).map(r => r.map(to2)));
+    const all = rs.flat();
+    for (const tri of tris) for (const k of tri) { const p = all[k]; pos.push(p.x, p.y, p.z); nrm.push(n.x, n.y, n.z); }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute("normal", new THREE.Float32BufferAttribute(nrm, 3));
+  return g;
+}
+const meshOf = (polys, color, opt = {}) => {
+  const g = geomOf(polys);
+  const m = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ color, side: THREE.DoubleSide, ...opt }));
+  m.add(new THREE.LineSegments(new THREE.EdgesGeometry(g, 20), new THREE.LineBasicMaterial({ color: 0x333333, transparent: true, opacity: 0.25 })));
+  return m;
+};
+
+// ---- PLATEAU の箱（LOD1）
+const gLod1 = new THREE.Group(); gLod1.add(meshOf(D.lod1, "#cfccc2")); scene.add(gLod1);
+
+// ---- 書き出した LOD3（等級の色／作り方の色）
+const GRADE_COL = { "地図情報レベル500相当": "#1a7f4b", "地図情報レベル1000相当": "#5cb85c", "地図情報レベル2500相当": "#e6c229", "2500に届かない": "#d9534f", "±の記録なし": "#bdbdbd" };
+const TYPE_COL = { WallSurface: "#d8d2c4", RoofSurface: "#b9b4a8", OuterCeilingSurface: "#c9c4b6", OuterFloorSurface: "#c9c4b6", Door: "#f79646" };
+const gLod3 = new THREE.Group(), gAll = new THREE.Group(); scene.add(gLod3, gAll);
+const allWindows = [];
+for (const b of D.lod3) {
+  for (const s of b.surfaces) {
+    const isW = s.t === "Window";
+    const opt = isW || s.t === "Door" ? { polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 } : {};
+    if (b.key === D.building) gLod3.add(meshOf(s.polys, isW || s.t === "WallSurface" ? (GRADE_COL[s.g] || "#bdbdbd") : (TYPE_COL[s.t] || "#ccc"), opt));
+    const m = meshOf(s.polys, isW ? (s.src === "photos" ? "#1f6fb2" : "#e08a2e") : (TYPE_COL[s.t] || "#ccc"), opt);
+    gAll.add(m); if (isW) allWindows.push(s);
+  }
+}
+
+// ---- 面の上に描く物
+const quadOnFace = (s0, s1, z0, z1, off) => {
+  const g = new THREE.BufferGeometry();
+  const a = onFace(s0, z0, off), b = onFace(s1, z0, off), c = onFace(s1, z1, off), d = onFace(s0, z1, off);
+  g.setAttribute("position", new THREE.Float32BufferAttribute([a, b, c, a, c, d].flatMap(v => [v.x, v.y, v.z]), 3));
+  g.setAttribute("uv", new THREE.Float32BufferAttribute([0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1], 2));
+  g.computeVertexNormals(); return g;
+};
+const rectLines = (rects, off, color, opacity = 1) => {
+  const pos = [];
+  for (const r of rects) { const p = [onFace(r.s0, r.z0, off), onFace(r.s1, r.z0, off), onFace(r.s1, r.z1, off), onFace(r.s0, r.z1, off)];
+    for (let i = 0; i < 4; i++) pos.push(p[i].x, p[i].y, p[i].z, p[(i + 1) % 4].x, p[(i + 1) % 4].y, p[(i + 1) % 4].z); }
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  return new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color, transparent: opacity < 1, opacity }));
+};
+
+// ---- 写真：撮った位置の札と、面に正面化した画像
+const loader = new THREE.TextureLoader();
+const tex = u => { const t = loader.load(DIR + u); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+const gCams = new THREE.Group(), gFaceImgs = new THREE.Group(), gBoxes = new THREE.Group(), gWins = new THREE.Group(), gFinal = new THREE.Group(), gBays = new THREE.Group();
+scene.add(gCams, gFaceImgs, gBoxes, gWins, gFinal, gBays);
+const HUE = i => new THREE.Color().setHSL((i * 0.137) % 1, 0.75, 0.45);
+D.photos.forEach((p, i) => {
+  p.i = i; p.col = HUE(i);
+  if (p.cam) {
+    const c = L(p.cam); c.y = 0;
+    const near = D.photos.slice(0, i).filter(q => q.cam && L(q.cam).setY(0).distanceTo(c) < 9).length;      // 近くで撮った写真は並べて立てる
+    const pos = c.clone().addScaledVector(FD, ((near % 3) - 1) * 6.2).addScaledVector(UP, 3.4 + Math.floor(near / 3) * 4.7);
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: p.thumb ? tex(p.thumb) : null, color: p.thumb ? 0xffffff : 0x888888 }));
+    sp.scale.set(5.8, 5.8 * 0.75, 1); sp.position.copy(pos); gCams.add(sp); p.sprite = sp;
+    const mid = onFace((p.s0 + p.s1) / 2, (p.z0 + p.z1) / 2, 0.1);
+    const lg = new THREE.BufferGeometry().setFromPoints([c, pos, pos, mid]);
+    const ln = new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ color: 0x555555, transparent: true, opacity: 0.35 }));
+    gCams.add(ln); p.ray = ln;
+  }
+  const m = new THREE.Mesh(quadOnFace(p.s0, p.s1, p.z0, p.z1, 0), new THREE.MeshBasicMaterial({ map: tex(p.face_img), transparent: true, side: THREE.DoubleSide, depthWrite: false }));
+  gFaceImgs.add(m); p.faceMesh = m;
+});
+
+// ---- 柱の間（巻尺の縮尺）
+{
+  const pos = [], B = D.bays, z = FG.top_z + 1.2;
+  for (let k = 0; k <= B.count; k++) { const s = B.margin_from + k * B.pitch; const a = onFace(s, 0, 0.3), b = onFace(s, z, 0.3); pos.push(a.x, a.y, a.z, b.x, b.y, b.z); }
+  const a = onFace(B.margin_from, z, 0.3), b = onFace(B.margin_from + B.count * B.pitch, z, 0.3); pos.push(a.x, a.y, a.z, b.x, b.y, b.z);
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  gBays.add(new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0xb4532a })));
+}
+
+// ---------------------------------------------------------------- 3D の中の札（HTML を重ねる）
+const labels = [];
+const addLabel = (text, pos, cls = "") => { const el = document.createElement("div"); el.className = "lbl " + cls; el.textContent = text; view.appendChild(el); const o = { el, pos, on: false }; labels.push(o); return o; };
+const lblBay = addLabel(`柱の間 ${D.bays.pitch.toFixed(2)} m × ${D.bays.count}`, onFace(D.bays.margin_from + D.bays.count * D.bays.pitch / 2, FG.top_z + 2.6, 0.3));
+function placeLabels() {
+  const r = view.getBoundingClientRect();
+  for (const o of labels) {
+    if (!o.on) { o.el.style.display = "none"; continue; }
+    const v = o.pos.clone().project(camera);
+    if (v.z > 1) { o.el.style.display = "none"; continue; }
+    o.el.style.display = ""; o.el.style.left = ((v.x + 1) / 2 * r.width) + "px"; o.el.style.top = ((1 - v.y) / 2 * r.height) + "px";
+  }
+}
+
+// ---------------------------------------------------------------- 突き合わせ（recorder/facade.py の fuse_boxes と同じ計算）
+const EDGES = ["s0", "s1", "z0", "z1"], FU = D.fuse;
+const median = a => { const s = [...a].sort((x, y) => x - y), n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; };
+const iou = (a, b) => { const ix = Math.max(0, Math.min(a.s1, b.s1) - Math.max(a.s0, b.s0)), iz = Math.max(0, Math.min(a.z1, b.z1) - Math.max(a.z0, b.z0)), it = ix * iz;
+  const ua = (a.s1 - a.s0) * (a.z1 - a.z0) + (b.s1 - b.s0) * (b.z1 - b.z0) - it; return ua > 0 ? it / ua : 0; };
+function fuseBoxes(boxes) {
+  const tracks = [];
+  for (const bx of [...boxes].sort((a, b) => b.sc - a.sc)) {
+    let best = null, bi = FU.match_iou;
+    for (const t of tracks) { if (t.photos.has(bx.p)) continue; const v = iou(bx, t.center); if (v >= bi) { best = t; bi = v; } }
+    if (!best) { best = { members: [], photos: new Set(), center: { ...bx } }; tracks.push(best); }
+    best.members.push(bx); best.photos.add(bx.p);
+    for (const k of EDGES) best.center[k] = median(best.members.map(m => m[k]));
+  }
+  return tracks.map(t => {
+    const n = t.members.length, w = { n };
+    for (const k of EDGES) {
+      const v = t.members.map(m => m[k]); w[k] = median(v);
+      if (n >= 2) { const mu = v.reduce((a, b) => a + b, 0) / n, sd = Math.sqrt(v.reduce((a, b) => a + (b - mu) ** 2, 0) / (n - 1)); w["g_" + k] = Math.sqrt(sd * sd / n + FU.floor_m ** 2); }
+    }
+    return w;
+  });
+}
+// 確かさ：写真どうしの食い違いに、面の縮尺の幅（柱割りの原点からの距離ぶん）を足す。等級は公共測量の地図情報レベルの標準偏差
+const SS = D.scale_sigma;
+function sigmaOf(w) {
+  const ph = Math.max(w.g_s0, w.g_s1), pv = Math.max(w.g_z0, w.g_z1);
+  const sh = Math.hypot(SS.margin, SS.h * Math.max(Math.abs(w.s0), Math.abs(w.s1))), sv = SS.v * Math.max(Math.abs(w.z0), Math.abs(w.z1));
+  return { ph, pv, h: Math.hypot(ph, sh), v: Math.hypot(pv, sv) };
+}
+const GRADES = [["500", "#1a7f4b", "一番細かい等級（ずれ 25 cm 以内）"], ["1000", "#5cb85c", "次の等級（横 70 cm・高さ 33 cm 以内）"], ["2500", "#e6c229", "PLATEAU の基本（横 1.75 m・高さ 66 cm 以内）"], ["外", "#d9534f", "それより大きい"]];
+const gradeOf = sg => { for (const [name, h, v] of D.levels) if (sg.h <= h + 1e-9 && sg.v <= v + 1e-9) return name; return "外"; };
+const GCOL = Object.fromEntries(GRADES.map(g => [g[0], g[1]]));
+
+// ---------------------------------------------------------------- 状態
+const S = { step: 0, on: new Set(D.photos.filter(p => p.kind === "usable").map(p => p.id)), shifted: "off",   // off＝ずれた写真は使わない／raw＝ずれたまま入れる／fixed＝AI の答えで戻して入れる
+            sel: null, faceMode: "all", showFinal: false };
+const shiftOf = p => (p.kind === "bays" && S.shifted === "fixed") ? p.shift_m : 0;
+const activePhotos = () => D.photos.filter(p => S.on.has(p.id));
+function boxesNow() {
+  const act = new Map(activePhotos().map(p => [p.id, shiftOf(p)]));
+  return D.boxes.filter(b => act.has(b.p)).map(b => { const d = act.get(b.p); return d ? { ...b, s0: b.s0 + d, s1: b.s1 + d } : b; });
+}
+function setPreset(kind) {
+  const us = D.photos.filter(p => p.kind === "usable"), by = [...us].sort((a, b) => D.boxes.filter(x => x.p === b.id).length - D.boxes.filter(x => x.p === a.id).length);
+  if (kind === "usable") { S.on = new Set(us.map(p => p.id)); S.shifted = "off"; }
+  else if (kind === "n6") { S.on = new Set(by.slice(0, 6).map(p => p.id)); S.shifted = "off"; }
+  else if (kind === "n3") { S.on = new Set(by.slice(0, 3).map(p => p.id)); S.shifted = "off"; }
+  else if (kind === "raw" || kind === "fixed") { S.on = new Set(D.photos.filter(p => p.kind !== "other").map(p => p.id)); S.shifted = kind; }
+  S.preset = kind; refresh();
+}
+
+// ---------------------------------------------------------------- 3D の更新
+function clear(g) { for (const c of [...g.children]) { g.remove(c); c.geometry?.dispose(); } }
+let fusedNow = [];
+function refresh3D() {
+  const st = STEPS[S.step].id;
+  gLod1.visible = ["box", "shoot", "tape", "rectify", "detect", "fuse"].includes(st);      // 壁のコマでも、箱を下地に残す
+  gCams.visible = st === "shoot" || (st === "rectify" && !!S.sel);        // 壁に貼るコマでは、選んだ 1 枚の撮った位置だけ出す
+  gBays.visible = st === "tape"; lblBay.on = st === "tape";
+  gLod3.visible = st === "lod3"; gAll.visible = st === "all";
+  const wallSteps = ["rectify", "detect", "fuse"];
+  gFaceImgs.visible = wallSteps.includes(st);
+  // 面の画像：選んだ 1 枚、または使っている写真ぜんぶ（重ねると後ろが見えないので、選んだ物を手前に）
+  let k = 0;
+  for (const p of D.photos) {
+    const show = wallSteps.includes(st) && S.on.has(p.id) && (S.sel ? S.sel === p.id : true) || (wallSteps.includes(st) && S.sel === p.id);
+    p.faceMesh.visible = show;
+    if (show) { p.faceMesh.geometry.dispose(); p.faceMesh.geometry = quadOnFace(p.s0 + shiftOf(p), p.s1 + shiftOf(p), p.z0, p.z1, 0.12 + 0.004 * k++); }
+    p.faceMesh.material.opacity = st === "rectify" ? 1 : 0.55;
+    if (p.sprite) { const only = st === "rectify"; p.sprite.visible = only ? S.sel === p.id : true; p.ray.visible = only ? S.sel === p.id : (!S.sel || S.sel === p.id);
+      p.sprite.material.transparent = true; p.sprite.material.opacity = (!only && S.sel && S.sel !== p.id) ? 0.25 : 1; }
+  }
+  clear(gBoxes); clear(gWins); clear(gFinal);
+  if (st === "detect" || st === "fuse") {
+    const bx = boxesNow();
+    if (st === "detect") for (const p of activePhotos()) { if (S.sel && S.sel !== p.id) continue; gBoxes.add(rectLines(bx.filter(b => b.p === p.id), 0.3, p.col)); }
+    if (st === "fuse") {
+      gBoxes.add(rectLines(bx, 0.3, 0x444444, 0.18));
+      fusedNow = fuseBoxes(bx).filter(w => w.n >= FU.min_photos).map(w => ({ ...w, sg: sigmaOf(w) })).map(w => ({ ...w, grade: gradeOf(w.sg) }));
+      for (const [g] of GRADES) {
+        const ws = fusedNow.filter(w => w.grade === g); if (!ws.length) continue;
+        const pos = []; for (const w of ws) pos.push(...quadOnFace(w.s0, w.s1, w.z0, w.z1, 0.36).attributes.position.array);
+        const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+        gWins.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: GCOL[g], transparent: true, opacity: 0.72, side: THREE.DoubleSide, depthWrite: false })));
+        gWins.add(rectLines(ws, 0.38, 0x222222, 0.6));
+      }
+      if (S.showFinal) gFinal.add(rectLines(D.final, 0.44, 0x111111));
+    }
+  }
+}
+
+// ---------------------------------------------------------------- カメラ
+const faceMid = onFace(FG.length / 2, FG.top_z / 2, 0);
+const camFor = st => {
+  const far = (d, h, side = 0) => faceMid.clone().addScaledVector(FN, d).addScaledVector(UP, h).addScaledVector(FD, side);
+  if (st === "box") return [far(95, 48, -40), faceMid];
+  if (st === "shoot") return [far(104, 46, -14), faceMid.clone().addScaledVector(FN, 20).addScaledVector(UP, 4)];
+  if (st === "tape") return [far(70, 14, -6), faceMid.clone().addScaledVector(UP, 3)];
+  if (st === "lod3") return [far(78, 30, -30), faceMid];
+  if (st === "all") return [far(250, 170, -120), faceMid.clone().addScaledVector(FN, -30).addScaledVector(FD, 20).addScaledVector(UP, 20)];
+  return [far(64, 8, 0), faceMid.clone().addScaledVector(UP, 1)];
+};
+let tween = null;
+function flyTo(st, now = false) {
+  const [p, t] = camFor(st);
+  if (now) { camera.position.copy(p); controls.target.copy(t); return; }
+  tween = { p0: camera.position.clone(), t0: controls.target.clone(), p1: p, t1: t, t: 0 };
+}
+
+// ---------------------------------------------------------------- 右の説明
+const WHO = { human: "人", ai: "AI", code: "プログラム", gov: "国のデータ" };
+const who = list => `<div class="who">${list.map(([k, t]) => `<span class="${k}">${WHO[k]}：${t}</span>`).join("")}</div>`;
+const ST = D.stats, C = D.counts;
+const totalW = Object.values(C).reduce((a, c) => a + c.windows, 0), photoW = Object.values(C).reduce((a, c) => a + c.photo_windows, 0);
+// withCheck＝写真の出し入れのチェックと、AI の判定の札を出す（撮る所のコマでは出さない）
+const photoGrid = (withCheck) => `<div class="photos">${D.photos.map(p => `<label class="${withCheck && p.kind !== "usable" ? p.kind : ""} ${withCheck && !S.on.has(p.id) ? "off" : ""} ${S.sel === p.id ? "sel" : ""}" data-id="${p.id}" title="${withCheck ? (p.note || "") : ""}">
+  ${p.thumb ? `<img src="${DIR + p.thumb}" alt="">` : ""}${withCheck ? `<input type="checkbox" ${S.on.has(p.id) ? "checked" : ""}>` : ""}${!withCheck ? "" : p.kind === "bays" ? `<span class="tag">柱 ${p.bays} 本</span>` : p.kind === "other" ? `<span class="tag">不可</span>` : ""}</label>`).join("")}</div>`;
+const STEPS = [
+  { id: "box", title: "PLATEAU の建物は、窓の無い箱", who: [["gov", "LOD1"]],
+    html: () => `<p class="lead">名古屋市の PLATEAU（2022 年度）。このキャンパスの建物は、高さのある箱（LOD1）だけです。</p><p class="muted">本部棟。足元と高さは公式のデータのまま使います。</p>` },
+  { id: "shoot", title: "スマホで、歩いて撮る", who: [["human", "撮る"]],
+    html: () => `<div class="big">${ST.photos} <small>枚（この面）</small></div><p class="lead">専用の機材は使いません。スマホ 1 台で、建物のまわりを歩いて撮ります。</p>${photoGrid(false)}<p class="muted">札の位置は、写真から解いた「撮った位置」です。写真は掲示物・人名・顔を塗った公開版。</p>` },
+  { id: "tape", title: "巻尺を当てるのは 1 か所", who: [["human", "巻尺を 1 回"], ["ai", "目地を数える"], ["code", "掛け算"]],
+    html: () => `<img id="tapeimg" src="${DIR + D.tape.img}" alt="タイルに巻尺を当てた写真">
+      <div class="eq">${(D.tape.pitch_m * 100).toFixed(2)} cm × ${D.tape.tiles_per_bay} 枚 ＝ ${D.bays.pitch.toFixed(2)} m</div>
+      <p class="lead">タイル ${D.tape.n_read} 枚ぶんに巻尺を当てて、1 枚の幅を出します。柱から柱までのタイルは、AI が写真の目地に印を付けて数えます。これが建物ぜんたいの物差しになります。</p>` },
+  { id: "rectify", title: "写真を 1 枚ずつ、壁に正面から貼る", who: [["code", "正面に直す"], ["ai", "ずれた写真を見抜く"]],
+    html: () => `<p class="lead">窓がくり返す壁では、写真の位置が<b>柱何本分かずれて</b>合ってしまう事があります。プログラムには見分けられません。AI が垂れ幕や玄関を目印に見抜きます。</p>
+      <div class="stat"><div><b>${ST.usable}</b><span>使える</span></div><div><b>${ST.shifted_by_bays}</b><span>柱の本数ぶんずれ</span></div><div><b>${ST.other_unusable}</b><span>斜め・切れ端</span></div></div>
+      <div class="ctl"><button data-shift="off" class="${S.shifted === "off" ? "on" : ""}">ずれた写真は外す</button><button data-shift="raw" class="${S.shifted === "raw" ? "on" : ""}">ずれたまま貼る</button><button data-shift="fixed" class="${S.shifted === "fixed" ? "on" : ""}">AI の答えで戻す</button></div>
+      ${photoGrid(true)}<p class="muted">写真を押すと、その 1 枚だけを壁に出します。もう一度押すと全部に戻ります。</p>` },
+  { id: "detect", title: "写真ごとに、窓を箱で拾う", who: [["code", "検出器"]],
+    html: () => { const n = boxesNow().length; return `<div class="big">${n} <small>個の箱（写真 ${activePhotos().length} 枚）</small></div><p class="lead">写真 1 枚ごとに、窓らしい所を箱で拾います。色は写真ごと。拾いすぎも拾い漏れもあります。</p>${photoGrid(true)}`; } },
+  { id: "fuse", title: "写真どうしで突き合わせる", who: [["code", "突き合わせ・確かさ"]],
+    html: () => {
+      const n = fusedNow.length, bx = boxesNow().length, med = a => a.length ? median(a) : NaN;
+      const cnt = Object.fromEntries(GRADES.map(g => [g[0], fusedNow.filter(w => w.grade === g[0]).length]));
+      return `<div class="stat"><div><b>${bx}</b><span>箱</span></div><div><b>${n}</b><span>窓（2 枚以上に写った物）</span></div><div><b>${isNaN(med(fusedNow.map(w => w.sg.ph))) ? "—" : (med(fusedNow.map(w => w.sg.ph)) * 100).toFixed(0) + " cm"}</b><span>写真どうしの食い違い</span></div></div>
+      <p class="lead">同じ窓の箱を束ねます。2 枚以上の写真に写った物だけを窓にし、写真どうしの食い違いに縮尺の幅を足した物を<b>確かさ</b>にします。</p>
+      <div class="ctl"><button data-preset="usable" class="${S.preset === "usable" ? "on" : ""}">使える ${ST.usable} 枚</button><button data-preset="n6" class="${S.preset === "n6" ? "on" : ""}">6 枚だけ</button><button data-preset="n3" class="${S.preset === "n3" ? "on" : ""}">3 枚だけ</button></div>
+      <div class="ctl"><button data-preset="raw" class="${S.preset === "raw" ? "on" : ""}">ずれた ${ST.shifted_by_bays} 枚を、ずれたまま足す</button><button data-preset="fixed" class="${S.preset === "fixed" ? "on" : ""}">AI の答えで戻して足す</button></div>
+      <div class="legend">${GRADES.map(g => `<div><i style="background:${g[1]}"></i>${g[2]}：<b>${cnt[g[0]]}</b></div>`).join("")}</div>
+      <div class="ctl"><button data-final class="${S.showFinal ? "on" : ""}">並び方でそろえた ${ST.final} 枚の枠を重ねる</button></div>
+      ${photoGrid(true)}
+      ${S.preset === "raw" ? `<p class="lead"><b>ずれたまま足しても、窓の数はほとんど変わりません。</b>くり返す壁では、ずれた写真の窓が、別の柱の間の窓にそのまま重なるからです。だからプログラムは気づけません。変わるのは根拠で、窓を押した時に出る写真が、別の窓の写真になります。</p>` : ""}
+      ${S.preset === "fixed" ? `<p class="lead">AI が答えるのは「柱 2 本分」のような<b>本数</b>だけです。プログラムが柱の間隔を掛けて写真を動かすと、使える写真と同じくらい窓に重なります。</p>` : ""}
+      <p class="muted">黒い枠は、同じ段は同じ幅・同じ列は縁がそろう、という仮定で整えた後の窓（${ST.final} 枚、捨てた箱の束 ${ST.dropped}）。色の付いた窓は、この画面でいま計算した物です。</p>`; } },
+  { id: "lod3", title: "PLATEAU の仕様で、LOD3 に書き出す", who: [["code", "CityGML・検査"]],
+    html: () => `<p class="lead">窓を壁に彫り、PLATEAU の標準仕様（CityGML 2.0＋i-UR 3.1）で書き出します。色は窓 1 枚ずつの確かさです。</p>
+      <div class="legend">${[["地図情報レベル500相当", "一番細かい等級"], ["地図情報レベル1000相当", "次の等級"], ["地図情報レベル2500相当", "PLATEAU の基本"], ["2500に届かない", "基本に届かない"]].map(([k, t]) => `<div><i style="background:${GRADE_COL[k]}"></i>${t}</div>`).join("")}</div>
+      <p><a class="link" href="index.html?lod=30">表示画面を開く（窓を押すと根拠の写真）→</a></p>` },
+  { id: "all", title: "ほかの面と 3 棟は、AI が数えて並べる", who: [["ai", "段と列を数える"], ["code", "巻尺の縮尺で並べる"]],
+    html: () => `<div class="big">${totalW} <small>枚の窓（4 棟）</small></div>
+      <div class="legend"><div><i style="background:#1f6fb2"></i>写真どうしで突き合わせた窓：<b>${photoW}</b>（本部棟の正面）</div><div><i style="background:#e08a2e"></i>AI が段と列を数え、プログラムが並べた窓：<b>${totalW - photoW}</b></div></div>
+      <table><tr><th>棟</th><th>窓</th><th>うち突き合わせ</th></tr>${D.lod3.map(b => `<tr><td>${b.name}</td><td>${C[b.key].windows}</td><td>${C[b.key].photo_windows}</td></tr>`).join("")}</table>
+      <p class="muted">ここまでの作り方（箱を拾って突き合わせる）で作ったのは、いまは本部棟の正面だけです。ほかの面の窓は、AI が写真から段と列を数え、プログラムが同じ物差しで並べています。</p>` },
+];
+
+function renderPanel() {
+  const st = STEPS[S.step];
+  panel.innerHTML = `<div class="stepno">${S.step + 1} / ${STEPS.length}</div><h1>${st.title}</h1>${who(st.who)}${st.html()}`;
+  panel.querySelectorAll(".photos label").forEach(el => {
+    const id = el.dataset.id, cb = el.querySelector("input");
+    if (cb) cb.addEventListener("click", e => { e.stopPropagation(); if (cb.checked) S.on.add(id); else S.on.delete(id); S.preset = null; refresh(); });
+    el.addEventListener("click", e => { if (e.target === cb) return; e.preventDefault(); S.sel = S.sel === id ? null : id; refresh(); });
+  });
+  panel.querySelectorAll("[data-shift]").forEach(b => b.addEventListener("click", () => {
+    S.shifted = b.dataset.shift; const bays = D.photos.filter(p => p.kind === "bays");
+    for (const p of bays) { if (S.shifted === "off") S.on.delete(p.id); else S.on.add(p.id); }
+    S.preset = null; refresh(); }));
+  panel.querySelectorAll("[data-preset]").forEach(b => b.addEventListener("click", () => setPreset(b.dataset.preset)));
+  panel.querySelector("[data-final]")?.addEventListener("click", () => { S.showFinal = !S.showFinal; refresh(); });
+}
+function refresh() { refresh3D(); renderPanel(); hud.textContent = `${S.step + 1}／${STEPS.length}　${STEPS[S.step].title}`; }
+function go(i, now = false) {
+  S.step = Math.max(0, Math.min(STEPS.length - 1, i)); S.sel = null;
+  $("#prev").disabled = S.step === 0; $("#next").disabled = S.step === STEPS.length - 1;
+  document.querySelectorAll("#dots button").forEach((b, k) => b.classList.toggle("on", k === S.step));
+  flyTo(STEPS[S.step].id, now); refresh();
+}
+STEPS.forEach((s, i) => { const b = document.createElement("button"); b.textContent = i + 1; b.title = s.title; b.addEventListener("click", () => go(i)); $("#dots").appendChild(b); });
+$("#prev").addEventListener("click", () => go(S.step - 1)); $("#next").addEventListener("click", () => go(S.step + 1));
+addEventListener("keydown", e => { if (e.target.tagName === "INPUT") return; if (e.key === "ArrowRight" || e.key === "PageDown") go(S.step + 1); if (e.key === "ArrowLeft" || e.key === "PageUp") go(S.step - 1); });
+
+S.preset = "usable";
+const first = Math.max(1, Math.min(STEPS.length, parseInt(new URLSearchParams(location.search).get("step") || "1", 10))) - 1;
+go(first, true);
+
+// 確かめ用（開発者ツールから）：__flow.fuse() で、いまの写真での突き合わせの数を返す
+window.__flow = { D, S, go, setPreset, fuse: () => { const f = fuseBoxes(boxesNow()); return { boxes: boxesNow().length, tracks: f.length, n2: f.filter(w => w.n >= 2).length }; }, fused: () => fusedNow };
+
+let last = performance.now();
+renderer.setAnimationLoop(now => {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (tween) { tween.t = Math.min(1, tween.t + dt / 0.9); const k = tween.t < 0.5 ? 2 * tween.t * tween.t : 1 - (-2 * tween.t + 2) ** 2 / 2;
+    camera.position.lerpVectors(tween.p0, tween.p1, k); controls.target.lerpVectors(tween.t0, tween.t1, k); if (tween.t >= 1) tween = null; }
+  controls.update(); renderer.render(scene, camera); placeLabels();
+});
+</script>
+</body>
+</html>

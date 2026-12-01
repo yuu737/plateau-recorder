@@ -36,7 +36,21 @@ def test_photo_windows_need_two_photos_and_carry_sigma(root):
     (root / "data/window_source.json").write_text(json.dumps({"faces": {"b1/f6": {"use": "photos"}}}), encoding="utf-8")
     r = build.photo_window_rects("b1", FACE)
     assert [x["photo_window"] for x in r] == ["w001"]
-    assert r[0]["sigma_h"] == pytest.approx(0.06) and r[0]["sigma_v"] == pytest.approx(0.07)
+    # 写真どうしの食い違い（縁ごとの σ の大きい方）は内訳として残す
+    assert r[0]["photo_sigma_h"] == pytest.approx(0.06) and r[0]["photo_sigma_v"] == pytest.approx(0.07)
+    # 確かさは、それに面の縮尺の幅を足した物（11/29）。縮尺の記録が無い面は PLATEAU の見込み 3 %（σ はその半分）× 原点からの距離
+    k = 0.03 * quality.SIGMA_PER_TOL
+    assert r[0]["scale_sigma_h"] == pytest.approx(k * 5.3, abs=1e-3) and r[0]["scale_sigma_v"] == pytest.approx(k * 8.75, abs=1e-3)
+    assert r[0]["sigma_h"] == pytest.approx((0.06 ** 2 + (k * 5.3) ** 2) ** 0.5, abs=1e-3)
+    assert r[0]["sigma_v"] == pytest.approx((0.07 ** 2 + (k * 8.75) ** 2) ** 0.5, abs=1e-3)
+    # 巻尺の鎖で柱間を決めた面は、その ± の割合と、柱割りの原点（始まりの余白）の ± を使う
+    f2 = {**FACE, "bays": {"pitch": {"value": 5.0, "tol": 0.05}, "margin_from": {"value": 0.5, "tol": 0.08}},
+          "top_z": {"value": 20.0, "tol": 0.2}}
+    sc = build.face_scale_sigma(f2)
+    assert sc["h"] == pytest.approx(0.01 * quality.SIGMA_PER_TOL) and sc["v"] == pytest.approx(0.01 * quality.SIGMA_PER_TOL)
+    assert sc["margin"] == pytest.approx(0.08 * quality.SIGMA_PER_TOL)
+    r2 = build.photo_window_rects("b1", f2)
+    assert r2[0]["sigma_h"] < r[0]["sigma_h"] and r2[0]["sigma_h"] > r2[0]["photo_sigma_h"]
     assert r[0]["source_file"] == "final.json" and r[0]["kind"] == "window"
     assert build.photo_window_rects("b1", {**FACE, "id": "f9"}) is None       # その面に無ければ棟 JSON の窓のまま
 
@@ -73,3 +87,36 @@ def test_unusable_photos_are_excluded(tmp_path, monkeypatch):
 def test_new_lineage_keys_have_codes():
     for k in ("photo_multi", "claude_read"):
         assert quality.LINEAGE_CODE[k] == "801" and k in quality.LINEAGE_RANK
+
+
+def test_building_attributes_only_when_quote_verified(root):
+    """名称と建築年は、引用を原文と照合できた値（verified.ok）だけを書く。書く場所は CityGML の並びどおり。"""
+    from lxml import etree
+    NS = build.NS
+    bel = etree.Element(build.B + "Building")
+    for ns, tag in (("core", "creationDate"), ("bldg", "class"), ("bldg", "usage"), ("bldg", "measuredHeight")):
+        etree.SubElement(bel, "{%s}%s" % (NS[ns], tag))
+    doc = {"buildings": {"b1": {
+        "name": {"value": "本部棟", "source": "web", "url": "https://example.org/a", "quote": "本部棟",
+                 "verified": {"ok": True, "checked_at": "2026-11-29T00:00:00", "page_sha256": "abc"}},
+        "year_of_construction": {"value": 1985, "source": "web", "url": "https://example.org/b", "quote": "本部棟竣工",
+                                 "verified": {"ok": False}}}}}
+    (root / "data").mkdir(parents=True, exist_ok=True)
+    (root / "data/attributes.json").write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
+    done = build.add_building_attributes(bel, "b1")
+    assert done == {"name": "本部棟"}                                   # 照合できていない建築年は書かない
+    tags = [etree.QName(c).localname for c in bel]
+    assert tags[0] == "name" and bel[0].text == "本部棟"
+    assert "yearOfConstruction" not in tags
+    gens = {c.get("name"): c[0].text for c in bel if etree.QName(c).namespace == NS["gen"]}
+    assert gens["名称.出どころ"] == "Web で確認" and gens["名称.引用"] == "本部棟" and "照合して一致" in gens["名称.照合"]
+    assert tags.index("stringAttribute") > tags.index("creationDate") and tags.index("class") > tags.index("stringAttribute")
+    # 照合できたら建築年も書く。場所は bldg:usage の後・bldg:measuredHeight の前
+    doc["buildings"]["b1"]["year_of_construction"]["verified"] = {"ok": True, "checked_at": "t", "page_sha256": "def"}
+    (root / "data/attributes.json").write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
+    done = build.add_building_attributes(bel, "b1")
+    assert done == {"year_of_construction": 1985}                      # 名称はもうあるので二重に書かない
+    tags = [etree.QName(c).localname for c in bel]
+    assert tags.index("usage") < tags.index("yearOfConstruction") < tags.index("measuredHeight")
+    assert bel[tags.index("yearOfConstruction")].text == "1985"
+    assert build.add_building_attributes(bel, "b9") == {}              # 記録の無い棟は何も書かない

@@ -420,7 +420,7 @@ def _solve_cv2(P3: np.ndarray, uv: np.ndarray, w: int, h: int, focal0: float, se
         f = focal0 * fac
         K = R_.K_matrix(f, w, h)
         if len(P3) >= 6:
-            ok, rvec, tvec, inl = cv2.solvePnPRansac(P3, uv, K, None, reprojectionError=MAX_REPROJ_FRAC * w,
+            ok, rvec, tvec, inl = R_.pnp_ransac(P3, uv, K, None, reprojectionError=MAX_REPROJ_FRAC * w,
                                                      iterationsCount=200, flags=cv2.SOLVEPNP_SQPNP)
             inl = inl.ravel().tolist() if (ok and inl is not None) else []
             if ok and len(inl) >= MIN_POINTS:
@@ -855,6 +855,22 @@ def register_picks(building_json: Path, picks_doc: dict, index: dict | None = No
         edge_ok = st["inlier"] >= EDGE_MIN_INLIER or st["grad"] >= EDGE_MIN_GRAD
     except Exception as ex:                                  # 写真が読めない時は検算を飛ばす
         check["warnings"].append(f"縁の検算を飛ばした: {ex}")
+    # 端の確かめ（12/1 実験 C）：写真に面の端が写っていれば、それが棟 JSON の端と合うか（柱割りの何本目かの取り違え）
+    end_bad = None
+    try:
+        from . import slip as SL
+        if SL.enabled():
+            tmp = {"photo": rec["id"], "building": b["id"], "face": rec.get("face") or picks_doc.get("face"), "kind": "pose",
+                   "file": rec.get("file"), "image_size": [w, h], "camera": cam}
+            fe = SL._face_entries(tmp, b)
+            pf = SL._primary_face(tmp, fe)
+            if pf is not None and pf in R_.periodic_faces(b):
+                ec = SL.end_check(tmp, b, face_id=pf)
+                check["end_check"] = SL._brief(ec)
+                if ec["status"] in ("slip", "conflict"):
+                    end_bad = ec
+    except Exception as ex:  # noqa: BLE001
+        check["warnings"].append(f"端の確かめを飛ばした: {ex}")
     gps = rec.get("gps") or {}
     if gps.get("x") is not None:
         check["gps_dist_m"] = round(math.hypot(C[0] - gps["x"], C[1] - gps["y"]), 1)
@@ -875,6 +891,10 @@ def register_picks(building_json: Path, picks_doc: dict, index: dict | None = No
     elif pitch_bad:
         status, code = "fail", "pitch_check"
         reason = f"消失点の仰角 {check['tilt_from_vp']['pitch']}° と PnP の仰角 {check['pitch']}° が {PITCH_FAIL_DEG}° 以上違う（対応の取り違えか、点が一直線に近い）"
+    elif end_bad is not None:
+        status, code = "fail", "end_check"
+        reason = (f"写真に写る面 {end_bad['face']} の端が、棟 JSON の端と {end_bad.get('d_m', 0):+.2f} m 食い違う"
+                  f"（{end_bad['status']}、許す幅 {end_bad.get('tol_m')} m）。柱型の数え違い（何本目か）を疑う")
     elif not edge_ok:
         status, code = "fail", "edge_check"
         reason = (f"解いた視点で模型の線が写真の縁に乗らない（乗った割合 {check.get('edge_inlier')}、勾配 {check.get('edge_grad')}。"

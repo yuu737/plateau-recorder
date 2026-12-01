@@ -226,6 +226,13 @@ def main(argv: list[str] | None = None) -> int:
     q.add_argument("--photos", default=None, help="試す写真 id（カンマ区切り。頭だけでも可。省略で棟の未登録全部）")
     q.add_argument("--registry", default=None)
 
+    q = psub.add_parser("slip-check", help="登録済みの写真が、くり返す壁で柱割り何本分もすべっていないかを、写真に写る面の端で"
+                                           "確かめる（12/1 実験 C）。--apply で、直せる物は直し、使えない物は台帳から外す")
+    q.add_argument("building", help="棟 JSON")
+    q.add_argument("--photos", default=None, help="確かめる写真 id（カンマ区切り。頭だけでも可。省略で棟の登録全部）")
+    q.add_argument("--apply", action="store_true", help="台帳を書き換える（既定は確かめて表示するだけ）")
+    q.add_argument("--registry", default=None)
+
     q = psub.add_parser("register-sfm", help="平面の鎖で載らない写真（中庭・ピロティ・段・デッキ）を、写真どうしの対応だけでまとめて"
                                              "解き（COLMAP の SfM）、登録済みの写真に合わせて世界座標で登録する（kind pose）")
     q.add_argument("building", help="棟 JSON")
@@ -948,6 +955,24 @@ def _photos(a) -> int:
         for pid, why in sorted(res["failed"].items()):
             print(f"  {pid[:40]:<40} {why}")
         print(f"台帳: {rp}")
+        return 0
+    if a.photos_cmd == "slip-check":
+        from . import registry, slip
+        from .schema import load_building
+
+        rp = Path(a.registry) if a.registry else registry.REGISTRY_PATH
+        reg = registry.load_registry(rp)
+        b = load_building(Path(a.building))
+        rows = slip.check_registry(reg, b, photos=[p.strip() for p in a.photos.split(",")] if a.photos else None, apply=a.apply)
+        dist: dict[str, int] = {}
+        for r in rows:
+            dist[r["status"]] = dist.get(r["status"], 0) + 1
+        print(f"確かめた登録 {len(rows)} 件：{dist}")
+        if a.apply:
+            registry.save_registry(reg, rp, label="slip-check")
+            print(f"台帳を書き換えた: {rp}（外した写真は register-chain でやり直す）")
+        else:
+            print("（表示だけ。台帳を書き換えるには --apply）")
         return 0
     if a.photos_cmd == "register-sfm":
         from . import registry, sfm

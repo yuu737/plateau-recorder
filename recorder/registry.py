@@ -265,6 +265,36 @@ def world_to_plane(frame: dict, P) -> np.ndarray:
     return np.stack([q @ u, q @ nv, P[..., 2]], axis=-1)
 
 
+# PnP の数値の条件（12/1 実験 C）：OpenCV 4.12 の solvePnPRansac は、3D の点が全部同じ y（東西にぴったり沿った面）や
+# 同じ x に乗ると、どの解き方でも必ず失敗する（座標を 1.9° 回すだけで解ける）。点を重心へ動かし、決まった角度で回してから
+# 解いて、元の座標に戻す（大きな平面直角座標の値で解くより数値も安定する）。
+_PNP_COND_R = None
+
+
+def _cond_R() -> np.ndarray:
+    global _PNP_COND_R
+    if _PNP_COND_R is None:
+        import cv2
+        _PNP_COND_R = cv2.Rodrigues(np.array([0.31, -0.23, 0.27]))[0]
+    return _PNP_COND_R
+
+
+def pnp_ransac(obj, img, K, dist=None, **kw):
+    """cv2.solvePnPRansac と同じ引数・返り値（ok, rvec, tvec, inliers）。中で点を重心へ動かして回してから解く。"""
+    import cv2
+    P = np.asarray(obj, np.float64).reshape(-1, 3)
+    c = P.mean(axis=0)
+    Rc = _cond_R()
+    Q = np.ascontiguousarray((P - c) @ Rc.T).reshape(-1, 1, 3)
+    ok, rvec, tvec, inl = cv2.solvePnPRansac(Q, np.ascontiguousarray(img, np.float64).reshape(-1, 1, 2), K, dist, **kw)
+    if not ok:
+        return ok, rvec, tvec, inl
+    R1, _ = cv2.Rodrigues(rvec)
+    R = R1 @ Rc
+    t = tvec.reshape(3) - R @ c
+    return ok, cv2.Rodrigues(R)[0], t.reshape(3, 1), inl
+
+
 def K_matrix(focal_px: float, w: int, h: int) -> np.ndarray:
     return np.array([[focal_px, 0, w / 2.0], [0, focal_px, h / 2.0], [0, 0, 1]], float)
 
@@ -933,6 +963,13 @@ def _landmark_s(b: dict, entry: dict) -> dict[str, list[float]] | None:
 
 def anchor_check(entry: dict, b: dict) -> dict:
     """登録が周期の面の「何本目」を決められるか。返り値 {"ok", "code", "reason", "by"}。"""
+    # 端の確かめ（slip.verify、12/1 実験 C）で、写真に写る面の端が棟 JSON の端と合った・柱間の倍数で直した登録は、
+    # 写真の画素そのもので何本目かが決まっている（下の「視野に入る面」「鎖の内点」の確かめより強い）
+    chk = entry.get("check") if isinstance(entry.get("check"), dict) else {}
+    sl = chk.get("slip") if isinstance(chk.get("slip"), dict) else None
+    if sl and sl.get("status") in ("ok_end", "corrected"):
+        return {"ok": True, "code": "anchored_by_end",
+                "reason": f"写真に写る面の端が棟 JSON の端と合う（端の確かめ：{sl['status']}）", "by": (sl.get("end") or {}).get("face")}
     per = periodic_faces(b)
     fmap = {f["id"]: f for f in b.get("faces", []) if f.get("from") and f.get("to")}
     if not per:

@@ -171,7 +171,7 @@ def solve_pose(img_pts: np.ndarray, obj_pts: np.ndarray, focal_px: float, w: int
     obj = np.ascontiguousarray(obj_pts, np.float64).reshape(-1, 1, 3)
     img = np.ascontiguousarray(img_pts, np.float64).reshape(-1, 1, 2)
     try:
-        ok, rvec, tvec, inl = cv2.solvePnPRansac(obj, img, K, None, reprojectionError=ransac_px, iterationsCount=3000,
+        ok, rvec, tvec, inl = R_.pnp_ransac(obj, img, K, None, reprojectionError=ransac_px, iterationsCount=3000,
                                                  confidence=0.999, flags=cv2.SOLVEPNP_SQPNP)
     except cv2.error as ex:
         return {"ok": False, "reason": f"PnP が解けない（{str(ex).splitlines()[-1][:60]}）", "code": "pnp_fail"}
@@ -365,13 +365,17 @@ def register_chain(building_json: Path, reg: dict, index: dict | None = None, ca
         recs = [r for r in recs if any(r["id"].startswith(p) for p in photos)]
     pairs: dict = {}
     rounds, failed = [], {}
+    refused: set[str] = set()                        # 台帳が断った写真（試し直さない）
+    from . import slip as SL                         # くり返す壁のすべりの確かめ（12/1 実験 C）
+    slip_cache = SL.PatchCache() if SL.enabled() else None
     for rnd in range(1, max_rounds + 1):
         done_ids = {e["photo"] for e in R_.entries_for(reg, b["id"])}
         regd = [e for e in R_.entries_for(reg, b["id"]) if Path(R_.photo_path(e)).exists()]
         reg_photos = {}
         for e in regd:
             reg_photos.setdefault(e["photo"], e)
-        todo = [r for r in recs if r["id"] not in done_ids and r["id"] not in R_.excluded_ids(reg, b["id"])]   # photos exclude の写真は試さない
+        todo = [r for r in recs if r["id"] not in done_ids and r["id"] not in R_.excluded_ids(reg, b["id"])   # photos exclude の写真は試さない
+                and r["id"] not in refused]
         if not todo or not reg_photos:
             break
         scored = []
@@ -395,7 +399,23 @@ def register_chain(building_json: Path, reg: dict, index: dict | None = None, ca
             except ChainFail as ex:
                 failed[r["id"]] = (ex.code, str(ex))
                 continue
-            R_.upsert(reg, e)
+            if slip_cache is not None:
+                e2, srec = SL.verify(e, b, refs_verified=True, cache=slip_cache)
+                if e2 is None:
+                    failed[r["id"]] = ("slip_" + srec["status"], srec.get("reason") or srec["status"])
+                    continue
+                e2.setdefault("check", {})["slip"] = srec
+                if srec["status"] == "corrected":
+                    log(f"  すべりを直した: {e2['photo'][:40]} 面 {srec['end']['face']} に沿って {srec['shift_m']:+.2f} m"
+                        f"（柱 {srec.get('bays')} 本分。見えている端と棟 JSON の端の差 {srec['end'].get('d_m'):+.2f} m）")
+                e = e2
+            if not R_.upsert(reg, e):
+                # 台帳が断った（周期の面で原点が曖昧・外した写真）。理由は not_registered にある。次の周で試し直さない
+                n = next((x for x in reg.get("not_registered", []) if x.get("building") == b["id"] and x.get("photo") == e["photo"]), {})
+                failed[r["id"]] = (n.get("anchor_code") or n.get("excluded_code") or "refused",
+                                   n.get("anchor_reason") or n.get("excluded_reason") or "台帳が登録を断った")
+                refused.add(r["id"])
+                continue
             failed.pop(r["id"], None)
             added.append(e)
             reg_photos[e["photo"]] = e
