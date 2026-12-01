@@ -641,7 +641,8 @@ def _verify_candidate_on_view(gray: np.ndarray, bgr: np.ndarray, mask: np.ndarra
     rx0, ry1 = m_to_px(meta, out["s0"], out["z0"])
     rx1, ry0 = m_to_px(meta, out["s1"], out["z1"])
     r0x, r0y, r1x, r1y = int(round(rx0)), int(round(ry0)), int(round(rx1)), int(round(ry1))
-    rpad = int(round(0.25 * ppm))
+    # 狭い連窓でも隣の窓に掛からないよう、周囲の壁参照帯は窓サイズに比例して絞る
+    rpad = max(4, int(round(min(0.25, 0.35 * min(nw, nh)) * ppm)))
     if r0x < 2 or r0y < 2 or r1x > W - 2 or r1y > H - 2 or r1x - r0x < 8 or r1y - r0y < 8:
         return None
     inner_g = gray[r0y + 2:r1y - 2, r0x + 2:r1x - 2]
