@@ -27,6 +27,58 @@ def _landmark_seeds(reg: dict, b: dict) -> list[dict]:
             if not e.get("via") and (e.get("source") or {}).get("kind") == "landmarks" and (e.get("camera") or {}).get("R_cv")]
 
 
+def _model_pose_cov(b: dict, ids: list[str], P0: np.ndarray, th0: np.ndarray,
+                    pinv_J: np.ndarray, proj) -> np.ndarray:
+    """目印の 3D 座標が持つ模型の不確かさ（面の長さ・柱割り・上端の高さの 1σ）が
+    種写真の PnP 解 θ に与える一次誤差伝播による共分散 Σ_model。
+    面の長さ（PLATEAU の箱）などの系統誤差は画素残差のランダムノイズだけでは過小評価されるため。"""
+    import copy
+
+    from .landmarks import catalog
+    from .lod3 import quality as Q
+
+    cov_m = np.zeros((7, 7), float)
+    r_base = proj(th0, P0).ravel()
+
+    def add_perturbation(b2: dict) -> None:
+        cat2 = {m["id"]: m for m in catalog(b2)}
+        if not all(i in cat2 for i in ids):
+            return
+        P2 = np.array([cat2[i]["xyz"] for i in ids], float)
+        dr = proj(th0, P2).ravel() - r_base
+        if np.linalg.norm(dr) > 1e-6:
+            dth = -pinv_J @ dr
+            cov_m[:] += np.outer(dth, dth)
+
+    for fi, f in enumerate(b.get("faces") or []):
+        # 1) 面の長さ（PLATEAU の箱の誤差：面の端 L の目印が動く）
+        sL = Q.sigma_of(f.get("length"))
+        if sL and f.get("from") and f.get("to"):
+            b2 = copy.deepcopy(b)
+            f2 = b2["faces"][fi]
+            A, B = np.array(f2["from"], float), np.array(f2["to"], float)
+            u = (B - A) / (np.linalg.norm(B - A) or 1.0)
+            f2["to"] = (B + u * sL).tolist()
+            if isinstance(f2.get("length"), dict) and f2["length"].get("value") is not None:
+                f2["length"]["value"] = float(f2["length"]["value"]) + sL
+            add_perturbation(b2)
+        # 2) 柱割り（margin_from・pitch・pier_width）
+        bays = f.get("bays") or {}
+        for bk in ("margin_from", "pitch", "pier_width"):
+            sb = Q.sigma_of(bays.get(bk))
+            if sb and isinstance(bays.get(bk), dict) and bays[bk].get("value") is not None:
+                b2 = copy.deepcopy(b)
+                b2["faces"][fi]["bays"][bk]["value"] = float(bays[bk]["value"]) + sb
+                add_perturbation(b2)
+        # 3) 面の上端の高さ（top_z）
+        sz = Q.sigma_of(f.get("top_z"))
+        if sz and isinstance(f.get("top_z"), dict) and f["top_z"].get("value") is not None:
+            b2 = copy.deepcopy(b)
+            b2["faces"][fi]["top_z"]["value"] = float(f["top_z"]["value"]) + sz
+            add_perturbation(b2)
+    return cov_m
+
+
 def seed_pose_cov(e: dict, b: dict) -> dict | None:
     """種の視点の共分散。返り値 {"theta": 7, "cov": 7×7, "sigma_px", "n_points", "w", "h"} か None。"""
     import cv2
@@ -37,7 +89,8 @@ def seed_pose_cov(e: dict, b: dict) -> dict | None:
              and p.get("u") is not None and p.get("v") is not None]
     if len(picks) < 5:
         return None
-    P = np.array([cat[p["id"]]["xyz"] for p in picks], float)
+    ids = [p["id"] for p in picks]
+    P = np.array([cat[i]["xyz"] for i in ids], float)
     uv = np.array([[p["u"], p["v"]] for p in picks], float)
     cam = e["camera"]
     w, h = cam.get("image_size") or e.get("image_size")
@@ -58,10 +111,14 @@ def seed_pose_cov(e: dict, b: dict) -> dict | None:
         d = np.zeros(7)
         d[k] = eps[k]
         J[:, k] = ((proj(th0 + d, P) - uv).ravel() - r0) / eps[k]
+    jtj_inv = np.linalg.pinv(J.T @ J)
     dof = max(1, r0.size - 7)
     sigma_px = float(np.sqrt((r0 ** 2).sum() / dof))
-    cov = sigma_px ** 2 * np.linalg.pinv(J.T @ J)
-    return {"theta": th0, "cov": cov, "sigma_px": sigma_px, "n_points": len(picks), "w": int(w), "h": int(h), "photo": e["photo"]}
+    cov_px = sigma_px ** 2 * jtj_inv
+    cov_model = _model_pose_cov(b, ids, P, th0, jtj_inv @ J.T, proj)
+    cov = cov_px + cov_model
+    return {"theta": th0, "cov": cov, "cov_px": cov_px, "cov_model": cov_model,
+            "sigma_px": sigma_px, "n_points": len(picks), "w": int(w), "h": int(h), "photo": e["photo"]}
 
 
 def face_point_sigma(pc: dict, f: dict, s: float, z: float) -> tuple[float, float]:

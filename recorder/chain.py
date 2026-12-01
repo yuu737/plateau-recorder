@@ -38,6 +38,93 @@ MAX_SIDE = 2000          # 特徴点を取る時に縮める長辺（px）
 N_FEATURES = 12000
 MIN_SPREAD = 0.04        # 内点が新しい写真の枠のこの割合（外接矩形の面積）未満に固まっていたら登録しない（タイルの繰り返しの誤対応）
 MIN_OVERLAP = 30         # register-chain：登録済みとの良い対応がこれ未満の写真は試さない
+CONSISTENCY_PPM = 20.0   # 親写真との正面化エッジ一致確認の解像度（px/m）
+CONSISTENCY_MIN_OV_M2 = 8.0
+CONSISTENCY_MIN_RESP = 0.08
+CONSISTENCY_MAX_SHIFT_M = 0.50
+
+
+def _edge_warp_for_face(e: dict, f: dict, rect: tuple[float, float, float, float],
+                        ppm: float = CONSISTENCY_PPM) -> tuple[np.ndarray, np.ndarray] | tuple[None, None]:
+    """写真 1 枚を面 f に低解像度で正面化し、Sobel エッジ強度と有効マスクを返す（親との一致確認用）。"""
+    import cv2
+
+    from . import coverage as CV
+
+    S, Z = CV.pixel_grid(rect, ppm)
+    tm = CV.trim_masks(e, f, S, Z)
+    usable = tm["usable"]
+    if int(usable.sum()) < 100:
+        return None, None
+    img = CV._load_photo(e)
+    if img is None:
+        return None, None
+    warped = CV.warp_to_face(img, e, f, rect, ppm, tm["median"])
+    gray = cv2.cvtColor(warped, cv2.COLOR_BGR2GRAY).astype(np.float32)
+    gx = cv2.Sobel(gray, cv2.CV_32F, 1, 0, ksize=3)
+    gy = cv2.Sobel(gray, cv2.CV_32F, 0, 1, ksize=3)
+    em = np.hypot(gx, gy)
+    ue = cv2.erode(usable.astype(np.uint8), np.ones((7, 7), np.uint8)) > 0
+    em[~ue] = 0.0
+    return em, ue
+
+
+def _check_via_consistency(cand_e: dict, via_ids: list[str], reg: dict, b: dict,
+                           edge_cache: dict) -> tuple[bool, dict]:
+    """新しく解けた鎖写真 cand_e が、親写真（via）と正面化エッジの位相相関で一致するか確かめる。
+    カメラの高さ沈み込みや傾きによる『上へ行くほど伸びる歪み』を登録の時点で弾く（黙って間違えない）。"""
+    import cv2
+
+    from . import facade as F_
+
+    cand_faces = {x["face"]: x for x in R_.expand_entries([cand_e], b)}
+    fmap = {f["id"]: f for f in b.get("faces", [])}
+    best = None
+    checked = 0
+    for fid, ce in cand_faces.items():
+        f = fmap.get(fid)
+        rect = F_.face_rect(b, f) if f else None
+        if rect is None:
+            continue
+        for vid in via_ids:
+            v_ents = [x for x in _via_entries(reg, b, vid) if x["face"] == fid]
+            if not v_ents:
+                continue
+            vkey = (vid, fid)
+            if vkey not in edge_cache:
+                edge_cache[vkey] = _edge_warp_for_face(v_ents[0], f, rect)
+            emV, mV = edge_cache[vkey]
+            if emV is None:
+                continue
+            ckey = (cand_e["photo"], fid, id(cand_e))
+            if ckey not in edge_cache:
+                edge_cache[ckey] = _edge_warp_for_face(ce, f, rect)
+            emC, mC = edge_cache[ckey]
+            if emC is None:
+                continue
+            ov = mV & mC
+            ov_m2 = float(ov.sum()) / (CONSISTENCY_PPM ** 2)
+            if ov_m2 < CONSISTENCY_MIN_OV_M2:
+                continue
+            checked += 1
+            ys, xs = np.nonzero(ov)
+            ya, yb, xa, xb = int(ys.min()), int(ys.max()) + 1, int(xs.min()), int(xs.max()) + 1
+            a = emV[ya:yb, xa:xb].copy()
+            a[~ov[ya:yb, xa:xb]] = 0.0
+            c = emC[ya:yb, xa:xb].copy()
+            c[~ov[ya:yb, xa:xb]] = 0.0
+            (dx, dy), resp = cv2.phaseCorrelate(a, c)
+            rec = {"via": vid, "face": fid, "ov_m2": round(ov_m2, 1), "resp": round(float(resp), 3),
+                   "ds_m": round(float(dx / CONSISTENCY_PPM), 2), "dz_m": round(float(dy / CONSISTENCY_PPM), 2)}
+            if best is None or rec["resp"] > best["resp"]:
+                best = rec
+    if checked == 0 or best is None:
+        return True, {"status": "skipped_no_overlap"}
+    ok = (best["resp"] >= CONSISTENCY_MIN_RESP
+          and abs(best["ds_m"]) <= CONSISTENCY_MAX_SHIFT_M
+          and abs(best["dz_m"]) <= CONSISTENCY_MAX_SHIFT_M)
+    best["status"] = "ok" if ok else "mismatch"
+    return ok, best
 
 
 class ChainFail(ValueError):
@@ -368,6 +455,7 @@ def register_chain(building_json: Path, reg: dict, index: dict | None = None, ca
     refused: set[str] = set()                        # 台帳が断った写真（試し直さない）
     from . import slip as SL                         # くり返す壁のすべりの確かめ（12/1 実験 C）
     slip_cache = SL.PatchCache() if SL.enabled() else None
+    edge_cache: dict = {}                            # 親写真との正面化エッジ一致確認のキャッシュ
     for rnd in range(1, max_rounds + 1):
         done_ids = {e["photo"] for e in R_.entries_for(reg, b["id"])}
         regd = [e for e in R_.entries_for(reg, b["id"]) if Path(R_.photo_path(e)).exists()]
@@ -394,21 +482,41 @@ def register_chain(building_json: Path, reg: dict, index: dict | None = None, ca
                 failed[r["id"]] = ("no_overlap", f"登録済みの写真との良い対応が最大 {best} 点（{MIN_OVERLAP} 点未満）。重なる写真が無い")
                 continue
             via = [pid for n, pid in ov[:n_via] if n >= MIN_OVERLAP]
-            try:
-                e = register_via(r["id"], building_json, via, reg, idx, cache, by="register-chain")
-            except ChainFail as ex:
-                failed[r["id"]] = (ex.code, str(ex))
-                continue
-            if slip_cache is not None:
-                e2, srec = SL.verify(e, b, refs_verified=True, cache=slip_cache)
-                if e2 is None:
-                    failed[r["id"]] = ("slip_" + srec["status"], srec.get("reason") or srec["status"])
+            # 複数の via を混ぜると写真間のわずかな歪みの差で RMS が超えることがある。
+            # 複数で失敗した時は重なりの多い単体 via も順に試す（品質の基準は緩めない）。
+            trials = [via] + ([[v] for v in via] if len(via) > 1 else [])
+            e, last_fail = None, None
+            for tvia in trials:
+                try:
+                    cand_e = register_via(r["id"], building_json, tvia, reg, idx, cache, by="register-chain")
+                except ChainFail as ex:
+                    last_fail = last_fail or (ex.code, str(ex))
                     continue
-                e2.setdefault("check", {})["slip"] = srec
-                if srec["status"] == "corrected":
-                    log(f"  すべりを直した: {e2['photo'][:40]} 面 {srec['end']['face']} に沿って {srec['shift_m']:+.2f} m"
-                        f"（柱 {srec.get('bays')} 本分。見えている端と棟 JSON の端の差 {srec['end'].get('d_m'):+.2f} m）")
-                e = e2
+                if slip_cache is not None:
+                    e2, srec = SL.verify(cand_e, b, refs_verified=True, cache=slip_cache)
+                    if e2 is None:
+                        last_fail = last_fail or ("slip_" + srec["status"], srec.get("reason") or srec["status"])
+                        continue
+                    e2.setdefault("check", {})["slip"] = srec
+                    if srec["status"] == "corrected":
+                        log(f"  すべりを直した: {e2['photo'][:40]} 面 {srec['end']['face']} に沿って {srec['shift_m']:+.2f} m"
+                            f"（柱 {srec.get('bays')} 本分。見えている端と棟 JSON の端の差 {srec['end'].get('d_m'):+.2f} m）")
+                    cand_e = e2
+                if slip_cache is not None:
+                    cok, crec = _check_via_consistency(cand_e, tvia, reg, b, edge_cache)
+                    if not cok:
+                        last_fail = last_fail or (
+                            "via_mismatch",
+                            f"親写真 {crec['via']} と正面化エッジが一致しない（resp {crec['resp']}、ずれ s {crec['ds_m']:+.2f} m・z {crec['dz_m']:+.2f} m）",
+                        )
+                        continue
+                    cand_e.setdefault("check", {})["via_consistency"] = crec
+                e = cand_e
+                via = tvia
+                break
+            if e is None:
+                failed[r["id"]] = last_fail or ("pnp_fail", "鎖の登録に失敗")
+                continue
             if not R_.upsert(reg, e):
                 # 台帳が断った（周期の面で原点が曖昧・外した写真）。理由は not_registered にある。次の周で試し直さない
                 n = next((x for x in reg.get("not_registered", []) if x.get("building") == b["id"] and x.get("photo") == e["photo"]), {})

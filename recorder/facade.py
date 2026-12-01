@@ -302,7 +302,7 @@ def detect(bid: str, faces: list[str] | None = None, out_root: Path | None = Non
     import cv2
     from PIL import Image
 
-    from .windows import MODEL_ID, MODEL_LICENSE, _infer, nms
+    from .windows import MODEL_ID, MODEL_LICENSE, _infer_batch, nms
 
     root = (out_root or OUT_ROOT) / bid
     res = {"building": bid, "model": MODEL_ID, "license": MODEL_LICENSE, "prompt": prompt,
@@ -321,14 +321,21 @@ def detect(bid: str, faces: list[str] | None = None, out_root: Path | None = Non
             mask = cv2.imdecode(np.fromfile(str(fdir / meta["mask"]), np.uint8), cv2.IMREAD_GRAYSCALE) > 0
             h, w = img.shape[:2]
             bx, sc = [], []
-            for x0, y0, x1, y1 in [tt for side in (TILE_PX, TILE_PX_SMALL) for tt in _tiles(w, h, side=side)]:
+            # 使える画素（mask）がほぼ無い灰色の切り出しはスキップし、残りをサイズ別にまとめてバッチ推論する
+            tile_coords = [tt for side in (TILE_PX, TILE_PX_SMALL) for tt in _tiles(w, h, side=side)
+                           if mask[tt[1]:tt[3], tt[0]:tt[2]].mean() >= 0.05]
+            by_size: dict[tuple[int, int], list[tuple[tuple[int, int, int, int], object]]] = {}
+            for x0, y0, x1, y1 in tile_coords:
                 tile = Image.fromarray(cv2.cvtColor(img[y0:y1, x0:x1], cv2.COLOR_BGR2RGB))
-                boxes, scores, _labels, _dev = _infer(tile, prompt, box_threshold, text_threshold)
-                for (a, b_, c, d), s in zip(boxes, scores):
-                    if (c - a) * (d - b_) > 0.25 * (x1 - x0) * (y1 - y0):
-                        continue        # 切り出し全体を 1 つの窓と取った箱
-                    bx.append([a + x0, b_ + y0, c + x0, d + y0])
-                    sc.append(float(s))
+                by_size.setdefault((x1 - x0, y1 - y0), []).append(((x0, y0, x1, y1), tile))
+            for items in by_size.values():
+                batch_res, _dev = _infer_batch([t for _, t in items], prompt, box_threshold, text_threshold)
+                for ((x0, y0, x1, y1), _), (boxes, scores, _labels) in zip(items, batch_res):
+                    for (a, b_, c, d), s in zip(boxes, scores):
+                        if (c - a) * (d - b_) > 0.25 * (x1 - x0) * (y1 - y0):
+                            continue        # 切り出し全体を 1 つの窓と取った箱
+                        bx.append([a + x0, b_ + y0, c + x0, d + y0])
+                        sc.append(float(s))
             keep = nms(bx, sc) if bx else []
             ppm = meta["px_per_m"]
             for k in keep:
@@ -492,8 +499,219 @@ def refine_window(gray: np.ndarray, mask: np.ndarray, meta: dict, w: dict) -> di
     return out
 
 
+RECOVER_CONTRAST = 15.0   # 候補窓の内側が周囲の壁よりこれ以上暗いことを求める（0〜255）
+RECOVER_MAX_GREEN = 8.0   # 緑の超過（G - max(R,B)）がこれ超は木の葉とみなし採用しない
+RECOVER_MAX_SD = 0.35     # 候補を複数写真で確認した時、縁のばらつき (sd) がこれ超は一致しないとみなす
+
+
+def _gaiheki_candidates(bid: str, fid: str) -> list[dict]:
+    """外壁の読み係（data/reports/<棟>/gaiheki_<面>.json）の段×列から、窓の候補矩形を作る。
+    あくまで『確認する場所の候補』であり、これだけで窓は作らない（実写真で複数枚確認できた物だけ採用する）。"""
+    p = Path("data") / "reports" / bid / f"gaiheki_{fid}.json"
+    if not p.exists():
+        return []
+    try:
+        g = json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return []
+    cols_doc = g.get("columns") or {}
+    col_ranges: list[tuple[float, float]] = []
+    if isinstance(cols_doc.get("edges_m"), list) and cols_doc["edges_m"]:
+        for c in cols_doc["edges_m"]:
+            if c.get("s0") is not None and c.get("s1") is not None:
+                col_ranges.append((float(c["s0"]), float(c["s1"])))
+    elif isinstance(cols_doc.get("centers_read"), list) and cols_doc["centers_read"]:
+        ww = float(cols_doc.get("window_width_m") or (float(cols_doc.get("pitch") or 3.0) * 0.6))
+        for sc in cols_doc["centers_read"]:
+            col_ranges.append((float(sc) - ww / 2, float(sc) + ww / 2))
+    elif cols_doc.get("count") and cols_doc.get("s_first_center") is not None and cols_doc.get("pitch"):
+        cnt = int(cols_doc["count"])
+        s0c = float(cols_doc["s_first_center"])
+        pitch = float(cols_doc["pitch"])
+        ww = float(cols_doc.get("window_width_m") or (pitch * 0.6))
+        for i in range(cnt):
+            sc = s0c + i * pitch
+            col_ranges.append((sc - ww / 2, sc + ww / 2))
+    if not col_ranges:
+        return []
+    excl = []
+    for ex in g.get("exceptions") or []:
+        if isinstance(ex, dict) and all(ex.get(k) is not None for k in ("s0", "s1", "z0", "z1")):
+            excl.append({"s0": float(ex["s0"]), "s1": float(ex["s1"]), "z0": float(ex["z0"]), "z1": float(ex["z1"])})
+    cands = []
+    for r in g.get("rows") or []:
+        if not isinstance(r, dict) or r.get("kind") != "window":
+            continue
+        if r.get("z0") is None or r.get("z1") is None:
+            continue
+        z0, z1 = float(r["z0"]), float(r["z1"])
+        if z1 - z0 < BOX_LIMITS["h"][0]:
+            continue
+        for s0, s1 in col_ranges:
+            if s1 - s0 < BOX_LIMITS["w"][0]:
+                continue
+            area = (s1 - s0) * (z1 - z0)
+            if any(max(0.0, min(s1, ex["s1"]) - max(s0, ex["s0"])) * max(0.0, min(z1, ex["z1"]) - max(z0, ex["z0"])) > 0.5 * area
+                   for ex in excl):
+                continue
+            cands.append({"s0": s0, "s1": s1, "z0": z0, "z1": z1, "source": "gaiheki"})
+    return cands
+
+
+def _detected_grid_candidates(refined: list[dict]) -> list[dict]:
+    """既に 2 枚以上で確認された窓の段×列の格子から、抜けている格子点を候補にする（読み係が無い場合にも効く）。"""
+    if len(refined) < 4:
+        return []
+    rows: list[list[dict]] = []
+    for w in sorted(refined, key=lambda x: (x["z0"] + x["z1"]) / 2):
+        zc = (w["z0"] + w["z1"]) / 2
+        if rows and abs(zc - float(np.median([(x["z0"] + x["z1"]) / 2 for x in rows[-1]]))) <= ROW_TOL_M:
+            rows[-1].append(w)
+        else:
+            rows.append([w])
+    cols: list[list[dict]] = []
+    for w in sorted(refined, key=lambda x: (x["s0"] + x["s1"]) / 2):
+        sc = (w["s0"] + w["s1"]) / 2
+        wd = w["s1"] - w["s0"]
+        if cols and abs(sc - float(np.median([(x["s0"] + x["s1"]) / 2 for x in cols[-1]]))) <= 0.45 * wd:
+            cols[-1].append(w)
+        else:
+            cols.append([w])
+    row_z = [(float(np.median([x["z0"] for x in r])), float(np.median([x["z1"] for x in r]))) for r in rows if len(r) >= 2]
+    col_s = [(float(np.median([x["s0"] for x in c])), float(np.median([x["s1"] for x in c]))) for c in cols if len(c) >= 2]
+    if len(row_z) < 2 or len(col_s) < 2:
+        return []
+    return [{"s0": s0, "s1": s1, "z0": z0, "z1": z1, "source": "grid"} for z0, z1 in row_z for s0, s1 in col_s]
+
+
+def _verify_candidate_on_view(gray: np.ndarray, bgr: np.ndarray, mask: np.ndarray, meta: dict, cand: dict) -> dict | None:
+    """1 枚の正面化画像上で候補矩形 cand に実物の窓（4 辺の明暗の縁＋暗い開口＋木でない）があるかを確かめる。"""
+    import cv2
+
+    H, W = gray.shape
+    ppm = meta["px_per_m"]
+    x0, y1 = m_to_px(meta, cand["s0"], cand["z0"])
+    x1, y0 = m_to_px(meta, cand["s1"], cand["z1"])
+    ix0, iy0, ix1, iy1 = int(round(x0)), int(round(y0)), int(round(x1)), int(round(y1))
+    pad = int(round(0.15 * ppm))
+    if ix0 - pad < 0 or iy0 - pad < 0 or ix1 + pad > W or iy1 + pad > H:
+        return None
+    if ix1 - ix0 < 10 or iy1 - iy0 < 10:
+        return None
+    if mask[iy0:iy1, ix0:ix1].mean() < 0.9 or mask[iy0 - pad:iy1 + pad, ix0 - pad:ix1 + pad].mean() < 0.7:
+        return None
+
+    cw, ch = cand["s1"] - cand["s0"], cand["z1"] - cand["z0"]
+    g = cv2.GaussianBlur(gray.astype(np.float32), (0, 0), 1.5)
+    g[~mask] = np.nan
+    sh_out, sh_in = min(0.45, 0.35 * cw), min(0.35, 0.30 * cw)
+    sv_out, sv_in = min(0.45, 0.35 * ch), min(0.35, 0.30 * ch)
+
+    out = {}
+    cx0, cx1 = int(x0 + 0.15 * (x1 - x0)), int(x1 - 0.15 * (x1 - x0))
+    if 0 <= cx0 < cx1 <= W:
+        with np.errstate(all="ignore"):
+            prof = np.nanmean(g[:, cx0:cx1], axis=1)
+        y, s = _edge_1d(prof, max(0, int(y0 - sv_out * ppm)), min(H, int(y0 + sv_in * ppm)), -1)
+        if y is not None and s >= MIN_EDGE:
+            out["z1"] = meta["origin_m"]["z_top"] - (y + 0.5) / ppm
+        y, s = _edge_1d(prof, max(0, int(y1 - sv_in * ppm)), min(H, int(y1 + sv_out * ppm)), +1)
+        if y is not None and s >= MIN_EDGE:
+            out["z0"] = meta["origin_m"]["z_top"] - (y + 0.5) / ppm
+
+    cy0, cy1 = int(y0 + 0.15 * (y1 - y0)), int(y1 - 0.15 * (y1 - y0))
+    if 0 <= cy0 < cy1 <= H:
+        with np.errstate(all="ignore"):
+            prof = np.nanmean(g[cy0:cy1, :], axis=0)
+        x, s = _edge_1d(prof, max(0, int(x0 - sh_out * ppm)), min(W, int(x0 + sh_in * ppm)), -1)
+        if x is not None and s >= MIN_EDGE:
+            out["s0"] = meta["origin_m"]["s"] + (x + 0.5) / ppm
+        x, s = _edge_1d(prof, max(0, int(x1 - sh_in * ppm)), min(W, int(x1 + sh_out * ppm)), +1)
+        if x is not None and s >= MIN_EDGE:
+            out["s1"] = meta["origin_m"]["s"] + (x + 0.5) / ppm
+
+    if len(out) < 4:
+        return None
+    nw, nh = out["s1"] - out["s0"], out["z1"] - out["z0"]
+    if not (0.55 * cw <= nw <= 1.45 * cw and 0.55 * ch <= nh <= 1.45 * ch):
+        return None
+    if not (BOX_LIMITS["w"][0] <= nw <= BOX_LIMITS["w"][1] and BOX_LIMITS["h"][0] <= nh <= BOX_LIMITS["h"][1]):
+        return None
+
+    rx0, ry1 = m_to_px(meta, out["s0"], out["z0"])
+    rx1, ry0 = m_to_px(meta, out["s1"], out["z1"])
+    r0x, r0y, r1x, r1y = int(round(rx0)), int(round(ry0)), int(round(rx1)), int(round(ry1))
+    rpad = int(round(0.25 * ppm))
+    if r0x < 2 or r0y < 2 or r1x > W - 2 or r1y > H - 2 or r1x - r0x < 8 or r1y - r0y < 8:
+        return None
+    inner_g = gray[r0y + 2:r1y - 2, r0x + 2:r1x - 2]
+    ring = np.zeros_like(mask)
+    ring[max(0, r0y - rpad):min(H, r1y + rpad), max(0, r0x - rpad):min(W, r1x + rpad)] = True
+    ring[max(0, r0y - 2):min(H, r1y + 2), max(0, r0x - 2):min(W, r1x + 2)] = False
+    ring &= mask
+    if ring.sum() < 20 or inner_g.size < 20:
+        return None
+    contrast = float(np.median(gray[ring]) - np.median(inner_g))
+    patch = bgr[r0y + 2:r1y - 2, r0x + 2:r1x - 2].astype(np.float32)
+    green_excess = float(np.mean(patch[:, :, 1] - np.maximum(patch[:, :, 0], patch[:, :, 2])))
+    if contrast < RECOVER_CONTRAST or green_excess > RECOVER_MAX_GREEN:
+        return None
+    return {**out, "photo": meta["photo"], "px": [round(rx0, 1), round(ry0, 1), round(rx1, 1), round(ry1, 1)]}
+
+
+def recover_windows(bid: str, fid: str, fdir: Path, fused_wins: list[dict], refined_wins: list[dict],
+                    min_n: int = 2) -> list[dict]:
+    """検出器が見落とした窓を、候補（1 枚検出・読み係の段×列・既存窓の格子）ごとに複数の実写真で
+    4 辺の縁と明暗差を確かめ、min_n 枚以上で一致した窓だけを返す。"""
+    import cv2
+
+    bad = unusable_photos(bid, fid)
+    views_list = []
+    for mj in sorted(fdir.glob("*.json")):
+        if mj.name in RESULT_FILES:
+            continue
+        meta = json.loads(mj.read_text(encoding="utf-8"))
+        if "image" not in meta or "origin_m" not in meta or meta["photo"] in bad:
+            continue
+        bgr = cv2.imdecode(np.fromfile(str(fdir / meta["image"]), np.uint8), cv2.IMREAD_COLOR)
+        if bgr is None:
+            continue
+        gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
+        mask = cv2.imdecode(np.fromfile(str(fdir / meta["mask"]), np.uint8), cv2.IMREAD_GRAYSCALE) > 0
+        views_list.append((gray, bgr, mask, meta))
+    if len(views_list) < min_n:
+        return []
+
+    cands = ([{"s0": w["s0"], "s1": w["s1"], "z0": w["z0"], "z1": w["z1"], "source": "fused_n1"}
+              for w in fused_wins if w.get("n_photos", 0) == 1]
+             + _gaiheki_candidates(bid, fid)
+             + _detected_grid_candidates(refined_wins))
+    recovered: list[dict] = []
+    for c in cands:
+        if any(iou_m(c, w) >= MATCH_IOU for w in refined_wins) or any(iou_m(c, w) >= MATCH_IOU for w in recovered):
+            continue
+        hits = [v for gray, bgr, mask, meta in views_list
+                if (v := _verify_candidate_on_view(gray, bgr, mask, meta, c)) is not None]
+        if len(hits) < min_n:
+            continue
+        sds = {k: float(np.std([h[k] for h in hits], ddof=1)) for k in EDGES}
+        if max(sds.values()) > RECOVER_MAX_SD:
+            continue
+        w = {"id": f"r{len(recovered) + 1:03d}", "n_photos": len(hits), "recovered_from": c["source"],
+             "detector": {k: round(float(c[k]), 3) for k in EDGES}, "refined": {k: True for k in EDGES}}
+        for k in EDGES:
+            vals = [h[k] for h in hits]
+            w[k] = round(float(np.median(vals)), 3)
+            w[f"sigma_{k}"] = round(float(np.sqrt(sds[k] ** 2 / len(hits) + FLOOR_M ** 2)), 3)
+            w[f"n_{k}"] = len(hits)
+        w["evidence"] = [{"photo": h["photo"], "px": h["px"], "score": 0.0, "via": c["source"]} for h in hits]
+        recovered.append(w)
+    return recovered
+
+
 def refine(bid: str, faces: list[str] | None = None, out_root: Path | None = None, min_n: int = 2) -> dict:
     """fused.json の窓（写真 min_n 枚以上）の縁を、写真ごとに凹みの外形へ寄せ、写真どうしで中央値と σ を出し直す。
+    検出器が見落とした窓も、候補（1 枚検出・読み係の段×列・既存窓の格子）を複数写真の実画像で確かめて補う。
     写真が縁を見つけられなかった縁は、検出器の縁のまま（refined に False）。refined.json に書く。"""
     import cv2
 
@@ -538,8 +756,11 @@ def refine(bid: str, faces: list[str] | None = None, out_root: Path | None = Non
                     r["refined"][k] = False
             r["evidence"] = w["evidence"]
             out.append(r)
+        rec = recover_windows(bid, fdir.name, fdir, wins, out, min_n=min_n)
+        out.extend(rec)
         doc = {"face": fdir.name, "made_at": datetime.now().isoformat(timespec="seconds"), "windows": out,
-               "summary": {"windows": len(out), "edges_refined": {k: sum(1 for x in out if x["refined"][k]) for k in EDGES},
+               "summary": {"windows": len(out), "recovered": len(rec),
+                           "edges_refined": {k: sum(1 for x in out if x["refined"][k]) for k in EDGES},
                            "sigma_median_m": {k: _med([x[f"sigma_{k}"] for x in out]) for k in EDGES}}}
         (fdir / "refined.json").write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")
         res["faces"].append({"face": fdir.name, **doc["summary"]})

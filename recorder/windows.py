@@ -139,44 +139,72 @@ def _load_model(device: str | None = None):
     from transformers import AutoModelForZeroShotObjectDetection, AutoProcessor
 
     dev = device or ("cuda" if torch.cuda.is_available() else "cpu")
-    proc = AutoProcessor.from_pretrained(MODEL_ID)
-    model = AutoModelForZeroShotObjectDetection.from_pretrained(MODEL_ID).to(dev).eval()
+    # キャッシュがあればネットワーク問い合わせ（オフライン時のリトライ待ち）を避ける
+    try:
+        proc = AutoProcessor.from_pretrained(MODEL_ID, local_files_only=True)
+        model = AutoModelForZeroShotObjectDetection.from_pretrained(MODEL_ID, local_files_only=True).to(dev).eval()
+    except OSError:
+        proc = AutoProcessor.from_pretrained(MODEL_ID)
+        model = AutoModelForZeroShotObjectDetection.from_pretrained(MODEL_ID).to(dev).eval()
     _MODEL = (proc, model, dev)
     return _MODEL
 
 
 def _infer(pil_img, prompt: str, box_threshold: float, text_threshold: float, device: str | None = None):
+    res, dev = _infer_batch([pil_img], prompt, box_threshold, text_threshold, device=device, batch_size=1)
+    boxes, scores, labels = res[0]
+    return boxes, scores, labels, dev
+
+
+def _infer_batch(pil_imgs: list, prompt: str, box_threshold: float, text_threshold: float,
+                 device: str | None = None, batch_size: int = 4):
+    """複数枚の切り出し画像をバッチでまとめて Grounding DINO 推論する（GPU 稼働率向上）。
+    返り値: ([(boxes, scores, labels), ...], dev)。"""
     import torch
 
+    if not pil_imgs:
+        return [], "cpu"
     proc, model, dev = _load_model(device)
-    inputs = proc(images=pil_img, text=prompt, return_tensors="pt").to(dev)
-    try:
-        with torch.no_grad():
-            outputs = model(**inputs)
-    except torch.cuda.OutOfMemoryError:
-        # GPU を他の係と共有している。落ちたら CPU に移して続ける
-        global _MODEL
-        torch.cuda.empty_cache()
-        model = model.to("cpu")
-        _MODEL = (proc, model, "cpu")
-        dev = "cpu"
-        inputs = proc(images=pil_img, text=prompt, return_tensors="pt")
-        with torch.no_grad():
-            outputs = model(**inputs)
-    size = [(pil_img.height, pil_img.width)]
-    try:
-        res = proc.post_process_grounded_object_detection(outputs, inputs.input_ids, threshold=box_threshold,
-                                                          text_threshold=text_threshold, target_sizes=size)[0]
-    except TypeError:
-        res = proc.post_process_grounded_object_detection(outputs, inputs.input_ids, box_threshold=box_threshold,
-                                                          text_threshold=text_threshold, target_sizes=size)[0]
-    labels = res.get("text_labels") or res.get("labels")
-    out = ([[float(v) for v in b] for b in res["boxes"].cpu().tolist()], [float(s) for s in res["scores"].cpu().tolist()],
-           [str(l) for l in labels], dev)
-    del outputs, inputs
+    out = []
+    bs = max(1, int(batch_size)) if dev == "cuda" else 1
+    i = 0
+    while i < len(pil_imgs):
+        chunk = pil_imgs[i:i + bs]
+        texts = [prompt] * len(chunk)
+        try:
+            inputs = proc(images=chunk, text=texts, return_tensors="pt", padding=True).to(dev)
+            with torch.no_grad():
+                outputs = model(**inputs)
+        except torch.cuda.OutOfMemoryError:
+            torch.cuda.empty_cache()
+            if bs > 1:
+                bs = max(1, bs // 2)
+                continue
+            # バッチ 1 でも OOM なら CPU に移して続ける
+            global _MODEL
+            model = model.to("cpu")
+            _MODEL = (proc, model, "cpu")
+            dev = "cpu"
+            inputs = proc(images=chunk, text=texts, return_tensors="pt", padding=True)
+            with torch.no_grad():
+                outputs = model(**inputs)
+        sizes = [(im.height, im.width) for im in chunk]
+        try:
+            results = proc.post_process_grounded_object_detection(outputs, inputs.input_ids, threshold=box_threshold,
+                                                                  text_threshold=text_threshold, target_sizes=sizes)
+        except TypeError:
+            results = proc.post_process_grounded_object_detection(outputs, inputs.input_ids, box_threshold=box_threshold,
+                                                                  text_threshold=text_threshold, target_sizes=sizes)
+        for res in results:
+            labels = res.get("text_labels") or res.get("labels")
+            out.append(([[float(v) for v in b] for b in res["boxes"].cpu().tolist()],
+                        [float(s) for s in res["scores"].cpu().tolist()],
+                        [str(l) for l in labels]))
+        del outputs, inputs
+        i += len(chunk)
     if dev == "cuda":
         torch.cuda.empty_cache()
-    return out
+    return out, dev
 
 
 def _photo(photo_id: str, index: dict | None = None) -> dict:

@@ -168,3 +168,21 @@ def test_register_chain_loop(world):
     assert "corner" in res["rounds"][0]["photos"] and res["added"] == 1
     assert "north" in res["failed"]
     assert any(n["photo"] == "north" and n.get("chain_code") for n in reg["not_registered"])
+
+
+def test_via_consistency_accepts_good_and_rejects_shifted(world):
+    """親写真との正面化エッジ位相相関：正しい視点は通り、大きくずれた偽視点は弾かれる。"""
+    import copy
+
+    b, bj, idx, reg, cache = world
+    e = chain.register_via("corner", bj, ["viaS", "viaE"], reg, idx, cache)
+    edge_cache = {}
+    ok, rec = chain._check_via_consistency(e, ["viaS"], reg, b, edge_cache)
+    assert ok and rec["status"] == "ok" and rec["resp"] >= chain.CONSISTENCY_MIN_RESP
+    # カメラ位置を z 方向に 2 m ずらした偽の視点は弾かれる
+    bad = copy.deepcopy(e)
+    R = np.array(bad["camera"]["R_cv"], float)
+    C = np.array(bad["camera"]["camera_xyz"], float) + np.array([0.0, 0.0, 2.0])
+    bad["camera"] = registry.camera_dict(R, -R @ C, F, W, H, 0.0)
+    ok2, rec2 = chain._check_via_consistency(bad, ["viaS"], reg, b, edge_cache)
+    assert not ok2 and rec2["status"] == "mismatch"
