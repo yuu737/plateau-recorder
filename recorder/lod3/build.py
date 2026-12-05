@@ -1605,7 +1605,7 @@ def write_lod3(bel, b: dict, facets, insts, geo: Geo, evidence: dict, lod: str, 
         rids = gml_polygon(sm, rs, geo, pid)
         solid_refs.append(pid)
         if f.kind == "wall" and f.meta.get("face"):
-            tex_polys.append({"face": f.meta["face"], "pid": pid, "rids": rids, "rings": rs})
+            tex_polys.append({"face": f.meta["face"], "pid": pid, "rids": rids, "rings": rs, "kind": "wall"})
         if f.kind == "roof":
             roof_rings.append({"pid": pid, "rids": rids, "rings": rs})
         # 開口
@@ -1632,7 +1632,7 @@ def write_lod3(bel, b: dict, facets, insts, geo: Geo, evidence: dict, lod: str, 
                 pid2 = "poly_" + uid(bid, "open", j)
                 rids2 = gml_polygon(smm, rs2, geo, pid2)
                 if f.meta.get("face"):
-                    tex_polys.append({"face": f.meta["face"], "pid": pid2, "rids": rids2, "rings": rs2})
+                    tex_polys.append({"face": f.meta["face"], "pid": pid2, "rids": rids2, "rings": rs2, "kind": "opening"})
                 solid_refs.append(pid2)
                 continue
             if src.get("photo_window"):
@@ -1676,7 +1676,7 @@ def write_lod3(bel, b: dict, facets, insts, geo: Geo, evidence: dict, lod: str, 
                 pid2 = "poly_" + uid(bid, "open", j)
                 rids2 = gml_polygon(smm, rs2, geo, pid2)
                 if f.meta.get("face"):
-                    tex_polys.append({"face": f.meta["face"], "pid": pid2, "rids": rids2, "rings": rs2})
+                    tex_polys.append({"face": f.meta["face"], "pid": pid2, "rids": rids2, "rings": rs2, "kind": "opening"})
                 solid_refs.append(pid2)
                 continue
             # 根拠は「この窓の縁を実際に動かした値」だけ（使われない柱型の幅などは出さない）
@@ -1709,7 +1709,7 @@ def write_lod3(bel, b: dict, facets, insts, geo: Geo, evidence: dict, lod: str, 
             pid2 = "poly_" + uid(bid, "open", j)
             rids2 = gml_polygon(smm, rs2, geo, pid2)
             if f.meta.get("face"):
-                tex_polys.append({"face": f.meta["face"], "pid": pid2, "rids": rids2, "rings": rs2})
+                tex_polys.append({"face": f.meta["face"], "pid": pid2, "rids": rids2, "rings": rs2, "kind": "opening"})
             solid_refs.append(pid2)
         new.append(bb)
 
@@ -1791,19 +1791,23 @@ def write_wall_textures(bn: str, b: dict, tex_polys: list, atlas) -> tuple[dict,
         ppm = WT.face_ppm(rect, WT.PPM, atlas.page, atlas.margin)
         key = (bn, fid, tuple(round(x, 4) for x in rect), round(ppm, 4))
         if key not in _FACE_TEX:              # 面の質感は LOD3 の区分によらないので、一斉に書き出す時は 1 回だけ作る
-            views, skipped = WT.face_views(bn, fid, gks.get(fid), root=CR)
-            img, info = WT.compose(rect, views, ppm=ppm, pitch_m=V((f.get("bays") or {}).get("pitch")))
+            win_rects = (photo_window_rects(bn, f) if WINDOW_SOURCE == "photos" else None) or face_window_rects(f)
+            views, skipped = WT.face_views(bn, fid, gks.get(fid), root=CR, rect=rect, win_rects=win_rects)
+            vout: dict = {}
+            img, info = WT.compose(rect, views, ppm=ppm, pitch_m=V((f.get("bays") or {}).get("pitch")),
+                                   min_coverage=WT.MIN_FACE_COVERAGE, valid_out=vout)
             if ppm < WT.PPM:
                 info["capped"] = f"1 辺が {atlas.page} px（余白込み）に収まるよう {WT.PPM:g} → {ppm:.1f} px/m に下げた"
             info["skipped"] = skipped
-            _FACE_TEX[key] = (img, info)
-        img, info = _FACE_TEX[key][0], dict(_FACE_TEX[key][1])
+            _FACE_TEX[key] = (img, info, vout.get("filled"))
+        img, info, filled_mask = _FACE_TEX[key][0], dict(_FACE_TEX[key][1]), _FACE_TEX[key][2]
         out[fid] = info
         if img is None:
             continue
         ai = atlas.add(img)
         p0, u, _, _ = face_axes(f)
         s0, s1, z0, z1 = rect
+        H_img, W_img = img.shape[:2]
         targets = []
         for tp in byface[fid]:
             rings = []
@@ -1811,8 +1815,16 @@ def write_wall_textures(bn: str, b: dict, tex_polys: list, atlas) -> tuple[dict,
                 RR = np.vstack([R, R[:1]])
                 s_ = (RR[:, :2] - p0[:2]) @ u[:2]
                 rings.append((rid, (s_ - s0) * ppm, (z1 - RR[:, 2]) * ppm))
+            # 未観測の単色領域にある窓・扉に壁単色テクスチャを上書きしない（ガラス色・扉色のまま残す）
+            if tp.get("kind") == "opening" and filled_mask is not None and rings:
+                xs0, ys0 = rings[0][1], rings[0][2]
+                xa, xb = max(0, int(np.floor(xs0.min()))), min(W_img, int(np.ceil(xs0.max())))
+                ya, yb = max(0, int(np.floor(ys0.min()))), min(H_img, int(np.ceil(ys0.max())))
+                if xb > xa and yb > ya and float(filled_mask[ya:yb, xa:xb].mean()) < 0.5:
+                    continue
             targets.append((tp["pid"], rings))
-        items.append((ai, targets, info))
+        if targets:
+            items.append((ai, targets, info))
     return out, items
 
 

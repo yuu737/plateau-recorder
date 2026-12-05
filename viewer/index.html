@@ -4,12 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>値ごとの確かさつき LOD3</title>
+<link rel="stylesheet" href="app.css">
 <style>
   :root { --bg:#f4f3ef; --panel:#ffffff; --ink:#222; --sub:#666; --line:#ddd; --accent:#2f6fb2; }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#16181b; --panel:#1f2226; --ink:#eee; --sub:#aaa; --line:#333; --accent:#7fb2ea; } }
   :root[data-theme="dark"] { --bg:#16181b; --panel:#1f2226; --ink:#eee; --sub:#aaa; --line:#333; --accent:#7fb2ea; }
   html, body { margin:0; height:100%; background:var(--bg); color:var(--ink); font-family:"Yu Gothic UI","Meiryo",system-ui,sans-serif; }
-  #app { display:grid; grid-template-columns: 1fr 380px; height:100%; }
+  body { display:flex; flex-direction:column; }
+  #app { display:grid; grid-template-columns: 1fr 380px; flex:1; min-height:0; }
   #view { position:relative; min-width:0; }
   canvas { display:block; }
   #panel { background:var(--panel); border-left:1px solid var(--line); overflow:auto; padding:12px 14px; font-size:13px; line-height:1.5; }
@@ -319,5 +321,7 @@ hud.textContent = `${buildings.length} 棟・${objects.length} 個の地物（�
 renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
 window.__lod3 = { objects, buildings, camera, controls, THREE, setMode, showInfo };
 </script>
+<script src="app.js"></script>
+<script>window.PRApp && window.PRApp.mountNav("viewer", { compact: true }).then(() => window.dispatchEvent(new Event("resize")));</script>
 </body>
 </html>

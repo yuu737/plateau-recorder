@@ -45,3 +45,11 @@ data/reports/**/*.webp
 # 見本の動画（他人の作り）と、他の人の作品の分析メモ置き場
 /*.mp4
 /docs/非公開/
+
+# 発表当日の一時生成物・カンペ・質疑メモ（コード・実験記録は含めない）
+/発表用_12-05/
+/docs/kanpe_12-05*.html
+/docs/out_kanpe_check*/
+/docs/kanpe_*.png
+/docs/qa_guide.html
+/docs/PLATEAU_Recorder_仕組みと技術ガイド.pdf

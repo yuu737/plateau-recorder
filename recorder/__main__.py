@@ -31,6 +31,8 @@
   python -m recorder validate|draw <json> --no-hypotheses
                                                  仮説を外した状態で検証・描画（out/<id>/no_hypotheses/）
   python -m recorder coverage <json>             面ごとの被覆図（登録済みの写真が覆う範囲、未撮影は灰色）と撮影依頼の候補
+  python -m recorder retake <棟...> [--root R] [--out D]
+                                                 読み係が数えた窓と作れた窓の差から、作れなかった窓の撮り足しの依頼（out/<棟>/retake_<棟>.json・.md）
 """
 
 from __future__ import annotations
@@ -372,6 +374,31 @@ def main(argv: list[str] | None = None) -> int:
     _measure.add_args(sub.add_parser("measure", help="メジャーの読み → タイルの周期（tape）→ 面の周期の一様（uniform）→ 枚数で長さ（chain）。sokuryo_tape_*/sokuryo_chain_*.json"))
     if (sys.argv[1:] if argv is None else list(argv))[:1] == ["measure"]:
         return _measure.run_cli(ap.parse_args(argv))
+
+    # 作れなかった窓の撮り足しの依頼（12/2 追加。retake.py。読むだけ、棟 JSON には書かない）
+    from . import retake as _retake
+    _retake.add_args(sub.add_parser("retake", help="読み係が数えた窓（段 × 列）と作った窓（final.json）の差から、作れなかった窓の撮り足しの依頼"))
+    if (sys.argv[1:] if argv is None else list(argv))[:1] == ["retake"]:
+        return _retake.run_cli(ap.parse_args(argv))
+
+    # ローカル Web アプリサーバ（serve.py）
+    from . import serve as _serve
+    _serve.add_args(sub.add_parser("serve", help="PLATEAU Recorder のローカル Web アプリを起動する（http://localhost:8767/viewer/hub.html）"))
+    if (sys.argv[1:] if argv is None else list(argv))[:1] == ["serve"]:
+        return _serve.run_cli(ap.parse_args(argv))
+
+    # アプリ静的公開用スナップショット書き出し（app_data.py）
+    p_app = sub.add_parser("app", help="アプリ画面・GitHub Pages 静的公開用の集計 JSON（out/app/*.json）を書き出す")
+    asub_app = p_app.add_subparsers(dest="app_cmd", required=True)
+    q_snap = asub_app.add_parser("snapshot", help="out/app/overview.json・retake.json・truth_spec.json を生成")
+    q_snap.add_argument("--compute-retake", action="store_true", help="未生成の棟について retake も計算する")
+    if (sys.argv[1:] if argv is None else list(argv))[:1] == ["app"]:
+        from . import app_data as _app_data
+        a_app = ap.parse_args(argv)
+        w = _app_data.write_snapshots(Path.cwd(), compute_retake=bool(a_app.compute_retake))
+        for k, v in w.items():
+            print(f"→ {k}: {v}")
+        return 0
 
     a = ap.parse_args(argv)
     need = _ledger_need(a)

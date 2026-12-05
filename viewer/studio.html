@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PLATEAU Recorder — つくる・なおす</title>
+<link rel="stylesheet" href="app.css">
+<style>
+  .layout { display:grid; grid-template-columns:minmax(0, 1fr) 360px; gap:18px; align-items:start; }
+  @media (max-width: 960px) { .layout { grid-template-columns:1fr; } }
+  .drop { border:2px dashed var(--line2); border-radius:10px; padding:24px 16px; text-align:center; background:var(--card2); cursor:pointer; transition:border-color .15s, background .15s; }
+  .drop.over { border-color:var(--accent); background:var(--accent-bg); }
+  .drop input { display:none; }
+  .file-list { margin-top:10px; max-height:170px; overflow:auto; border:1px solid var(--line); border-radius:8px; padding:6px 10px; font-size:12.5px; background:var(--card2); }
+  .tool-card { border:1px solid var(--line); border-radius:9px; padding:14px; background:var(--card2); margin-bottom:12px; }
+  .tool-card h3 { margin:0 0 6px; font-size:15px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .req-card { border:1px solid var(--line); border-left:4px solid var(--g2500); border-radius:8px; padding:10px 12px; background:var(--card2); margin-bottom:10px; font-size:13px; }
+  .req-card h4 { margin:0 0 4px; font-size:14px; }
+  .field-row { display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:10px; margin-bottom:10px; }
+  label.fld { display:flex; flex-direction:column; gap:3px; font-size:12.5px; color:var(--sub); font-weight:600; }
+  .side-sticky { position:sticky; top:60px; }
+  @media (max-width: 960px) { .side-sticky { position:static; } }
+  .local-only-msg { font-size:12.5px; color:var(--warn-ink); background:var(--warn-bg); border-radius:6px; padding:6px 10px; margin:6px 0; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <h1>つくる・なおす</h1>
+      <p>写真と巻尺の投入、位置合わせ検査（すべり検査・4 点 PnP / 増分 SfM）、LOD3 書き出し、撮り足し確認、AI 係の起動をまとめた画面です。</p>
+    </div>
+    <div class="row">
+      <label class="row" style="font-size:13px">
+        <span class="muted">対象の建物:</span>
+        <select id="activeBld"></select>
+      </label>
+      <a class="btn" href="index.html?lod=30">LOD3 ビューア</a>
+    </div>
+  </div>
+
+  <div id="staticBanner" class="notice warn" style="display:none">
+    現在は <b>静的閲覧モード</b> です。<b>撮り足し依頼（retake）</b>・<b>すべり検査結果</b>・<b>建物状況</b> の閲覧と <b>CityGML 保存</b> ができます。
+    写真の投入・検査実行・LOD3 書き出し・AI 係の実行には、手元の PC で <span class="mono">python -m recorder serve</span> を起動してください。
+  </div>
+
+  <div class="layout">
+    <div>
+      <!-- 1. エリアと建物 -->
+      <section class="panel" id="area">
+        <h2><span class="step-badge">1</span>エリアと建物（既存 / 新規追加）</h2>
+        <p class="subtext">既存の 4 棟データへの追記・更新にも、別の街や新しい建物の立ち上げにも対応します。</p>
+        <div class="field-row">
+          <label class="fld">現在のエリア
+            <select id="campusSel"></select>
+          </label>
+          <div style="display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap">
+            <button class="btn sm srv-btn" id="btnCampusSelect" type="button">エリア切替</button>
+            <button class="btn sm srv-btn" id="btnSiteBuild" type="button">地図・PLATEAU を再取得</button>
+          </div>
+        </div>
+        <details style="margin-top:8px">
+          <summary style="cursor:pointer;font-weight:600;font-size:13.5px">＋ 新しいエリア / 新しい建物を追加する</summary>
+          <div class="grid2" style="margin-top:10px">
+            <div class="tool-card">
+              <h3>新規エリアの土台を作る</h3>
+              <div class="field-row">
+                <label class="fld">施設・地域名<input type="text" id="newOrg" placeholder="例: 名古屋市"></label>
+                <label class="fld">エリア名<input type="text" id="newArea" placeholder="例: 栄周辺"></label>
+                <label class="fld">英数字 ID<input type="text" id="newSlug" placeholder="例: sakae"></label>
+                <label class="fld">住所 または bbox（南,西,北,東）<input type="text" id="newBbox" placeholder="35.16,136.90,35.17,136.91"></label>
+              </div>
+              <button class="btn sm primary srv-btn" id="btnNewCampus" type="button">エリア JSON を作成</button>
+              <div id="newCampusMsg" class="muted" style="font-size:12.5px;margin-top:6px"></div>
+            </div>
+            <div class="tool-card">
+              <h3>新規建物の土台を作る（PLATEAU 引き継ぎ）</h3>
+              <div class="field-row">
+                <label class="fld">建物 ID（英数字）<input type="text" id="newBid" placeholder="例: east-hall"></label>
+                <label class="fld">建物の名前<input type="text" id="newBname" placeholder="例: 東館"></label>
+                <label class="fld">PLATEAU gml:id（任意）<input type="text" id="newGmlId" placeholder="bldg_..."></label>
+              </div>
+              <button class="btn sm primary srv-btn" id="btnNewBld" type="button">土台を作成（--from-site）</button>
+              <div id="newBldMsg" class="muted" style="font-size:12.5px;margin-top:6px"></div>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- 2. 写真と巻尺の投入 -->
+      <section class="panel" id="upload">
+        <h2><span class="step-badge">2</span>スマホ写真・巻尺写真を入れる</h2>
+        <p class="subtext">撮った写真を建物ごとに取り込みます。個人情報（顔・ナンバー・掲示物）をマスクした公開版の再生成もここから行えます。</p>
+        <div class="grid2">
+          <div class="tool-card">
+            <h3>建物の写真を入れる</h3>
+            <div class="drop" id="photoDrop">
+              <b>ここに写真をドロップ、またはクリックして選択</b>
+              <div class="muted" style="font-size:12.5px">JPG / PNG / HEIC / WEBP 対応（複数選択可）</div>
+              <input type="file" id="photoInput" multiple accept="image/*,.heic,.heif">
+            </div>
+            <div id="photoQueue" class="file-list" style="display:none"></div>
+            <div class="row" style="margin-top:10px">
+              <button class="btn primary sm srv-btn" id="btnUploadPhotos" type="button" disabled>選んだ建物に取り込む</button>
+              <button class="btn sm srv-btn" id="btnPublish" type="button">公開版マスクを再生成</button>
+            </div>
+            <div id="photoMsg" class="muted" style="font-size:12.5px;margin-top:6px"></div>
+          </div>
+
+          <div class="tool-card">
+            <h3>巻尺の写真（物差し）を入れる</h3>
+            <div class="field-row">
+              <label class="fld">面の ID（分かれば）<input type="text" id="tapeFace" placeholder="例: f6"></label>
+              <label class="fld">どこに当てたかメモ<input type="text" id="tapeNote" placeholder="例: 正面柱型タイル 7 枚分"></label>
+            </div>
+            <div class="drop" id="tapeDrop" style="padding:14px">
+              <b>巻尺の写真を選択 / ドロップ</b>
+              <input type="file" id="tapeInput" multiple accept="image/*,.heic,.heif">
+            </div>
+            <div id="tapeQueue" class="file-list" style="display:none"></div>
+            <div class="row" style="margin-top:10px">
+              <button class="btn primary sm srv-btn" id="btnUploadTape" type="button" disabled>巻尺写真として登録</button>
+            </div>
+            <div id="tapeMsg" class="muted" style="font-size:12.5px;margin-top:6px"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 位置合わせ・検査・LOD3 書き出し（12/1〜12/2 最新ツール統合） -->
+      <section class="panel" id="tools">
+        <h2><span class="step-badge">3</span>位置合わせ・検査・LOD3 書き出し</h2>
+        <p class="subtext">写真 1 枚ずつの処理と 12/1〜12/2 に追加した新機能（すべり検査・4 点 PnP / 純 Python 増分 SfM・LOD3 一斉書き出し＆XSD 検査）をここから実行できます。</p>
+
+        <div class="tabs" id="toolTabs">
+          <button type="button" class="on" data-tab="t-slip">すべり検査 (slip-check)</button>
+          <button type="button" data-tab="t-sfm">不規則壁の位置合わせ (4点PnP / 増分SfM)</button>
+          <button type="button" data-tab="t-lod3">正面化・LOD3 書き出し＆検査</button>
+          <button type="button" data-tab="t-ai">AI 係 (Claude 自動実行)</button>
+        </div>
+
+        <!-- Tab: slip-check -->
+        <div class="tab-pane" id="t-slip">
+          <div class="tool-card">
+            <h3>くり返し壁の柱すべり検査（`recorder photos slip-check`）</h3>
+            <p class="subtext">等間隔の窓が並ぶ壁で、写真が柱割り何本分か横にすべって登録されていないかを「面の端」から検査します。</p>
+            <div class="row" style="margin-bottom:10px">
+              <button class="btn primary sm srv-btn" id="btnSlipCheck" type="button">検査のみ実行（台帳は変えない）</button>
+              <button class="btn sm srv-btn" id="btnSlipApply" type="button">検査して自動修正・台帳反映（--apply）</button>
+            </div>
+            <div id="slipResult" class="muted">読み込み中…</div>
+          </div>
+        </div>
+
+        <!-- Tab: 4-point PnP & sfm_lite -->
+        <div class="tab-pane" id="t-sfm" style="display:none">
+          <div class="tool-card">
+            <h3>不規則な壁の登録：四隅 4 点 PnP / 純 Python 増分 SfM（`sfm_lite`）</h3>
+            <p class="subtext">等間隔の柱型が無い建物でも、複数写真の増分 SfM＋疎バンドル調整を行い、壁平面と「面の四隅」または「巻尺 1 か所」だけで世界座標へ合わせます。</p>
+            <div class="field-row">
+              <label class="fld">方法
+                <select id="sfmMode">
+                  <option value="sfm_lite">純 Python 増分 SfM＋壁平面合わせ（複数枚一括）</option>
+                  <option value="pnp4">四隅 4 点 PnP（picks JSON 指定・1 枚）</option>
+                </select>
+              </label>
+              <label class="fld">基準にする面 ID
+                <select id="sfmFace"></select>
+              </label>
+              <label class="fld">picks JSON（任意・空なら mejirushi/ を自動検索）
+                <input type="text" id="sfmPicks" placeholder="data/reports/honbu/mejirushi/picks_....json">
+              </label>
+            </div>
+            <div class="row">
+              <label class="row" style="font-size:13px"><input type="checkbox" id="sfmDry" checked> まず試し（台帳を上書きしない）</label>
+              <button class="btn primary sm srv-btn" id="btnRunSfm" type="button">位置合わせを実行</button>
+            </div>
+            <div id="sfmMsg" class="muted" style="font-size:12.5px;margin-top:8px"></div>
+          </div>
+        </div>
+
+        <!-- Tab: facade & LOD3 build -->
+        <div class="tab-pane" id="t-lod3" style="display:none">
+          <div class="tool-card">
+            <h3>写真 1 枚ずつの正面化・窓検出・照合（`recorder facade`）</h3>
+            <div class="field-row">
+              <label class="fld">工程
+                <select id="facadeStep">
+                  <option value="views">views（写真 1 枚ずつ正面化）</option>
+                  <option value="detect">detect（窓の自動検出）</option>
+                  <option value="fuse">fuse（写真どうしで突き合わせ・σ 算出）</option>
+                  <option value="refine">refine（外壁の読み係と照合して確定）</option>
+                  <option value="public">public（公開版の質感素材を作成）</option>
+                </select>
+              </label>
+              <label class="fld">面 ID（空で全面）<input type="text" id="facadeFaces" placeholder="例: f6"></label>
+            </div>
+            <button class="btn sm srv-btn" id="btnRunFacade" type="button">facade 工程を実行</button>
+          </div>
+
+          <div class="tool-card">
+            <h3>PLATEAU LOD3 一斉書き出し＆XSD 検査（`recorder lod3 build` + `check`）</h3>
+            <div class="row" style="margin-bottom:8px;font-size:13px">
+              <label class="row"><input type="checkbox" class="lodChk" value="3.0" checked> LOD3.0</label>
+              <label class="row"><input type="checkbox" class="lodChk" value="3.1" checked> LOD3.1</label>
+              <label class="row"><input type="checkbox" class="lodChk" value="3.2" checked> LOD3.2</label>
+              <label class="row"><input type="checkbox" id="lodWallTex" checked> 壁の質感</label>
+              <label class="row"><input type="checkbox" id="lodRoofTex" checked> 屋根の質感</label>
+              <label class="row"><input type="checkbox" id="lodDoCheck" checked> XSD・立体閉じ検査</label>
+            </div>
+            <button class="btn primary sm srv-btn" id="btnLod3Build" type="button">CityGML を書き出して検査</button>
+            <button class="btn sm srv-btn" id="btnSnapshot" type="button">静的公開用 JSON を更新</button>
+            <div id="lod3Msg" class="muted" style="font-size:12.5px;margin-top:8px"></div>
+          </div>
+        </div>
+
+        <!-- Tab: AI Agents -->
+        <div class="tab-pane" id="t-ai" style="display:none">
+          <div class="tool-card">
+            <h3>AI 係（Claude Agent SDK）自動パイプライン</h3>
+            <p class="subtext" id="aiKeyNote">環境変数 <span class="mono">ANTHROPIC_API_KEY</span> を設定してサーバを起動すると、AI 係が自動で動きます。キーが無い時は安全に dry-run（手順確認）で動きます。</p>
+            <div class="field-row">
+              <label class="fld">費用上限（USD / 棟・0 で上限なし）<input type="number" id="aiMaxUsd" value="40" min="0" step="5"></label>
+              <div style="display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap">
+                <button class="btn primary sm srv-btn" id="btnAiStart" type="button">AI 係を起動（追記 / 新規）</button>
+                <button class="btn sm srv-btn" id="btnAiResume" type="button">中断から再開</button>
+                <button class="btn sm srv-btn" id="btnAiShinko" type="button">進行役で判断して再開</button>
+              </div>
+            </div>
+            <div id="aiMsg" class="muted" style="font-size:12.5px;margin-top:6px"></div>
+            <div id="aiStepsList" style="margin-top:10px"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. 撮り足し依頼（retake）＆確認待ち写真 -->
+      <section class="panel" id="retake">
+        <h2><span class="step-badge">4</span>撮り足し依頼（retake）と確認待ち写真</h2>
+        <p class="subtext">外壁の読み係が数えた窓と道具が作った窓の差から、「どの面の・どの範囲を・なぜ・どう撮り足すか」を自動で出します（静的閲覧モードでも確認できます）。</p>
+        <div class="row" style="margin-bottom:12px">
+          <button class="btn sm primary srv-btn" id="btnCalcRetake" type="button">この建物の撮り足しを再計算</button>
+          <a class="btn sm" href="truth.html">実測・答え合わせ画面へ →</a>
+        </div>
+        <div id="retakeArea"><p class="muted">読み込み中…</p></div>
+
+        <h3 style="margin-top:18px">仕分けの確認が必要な写真（to-confirm）</h3>
+        <div id="confirmArea" class="muted">ローカルサーバ接続時に表示されます。</div>
+      </section>
+    </div>
+
+    <!-- 右サイドバー：建物状態・ジョブ監視・ダウンロード -->
+    <aside class="side-sticky">
+      <section class="panel">
+        <h2>選択中の建物</h2>
+        <div id="sideSummary" class="muted">読み込み中…</div>
+      </section>
+
+      <section class="panel">
+        <h2>CityGML 出力・保存</h2>
+        <div id="sideGml" class="muted">読み込み中…</div>
+      </section>
+
+      <section class="panel">
+        <h2>実行中の処理・最新ログ</h2>
+        <div id="sideJobs" class="muted">処理はまだありません。</div>
+        <div style="margin-top:8px"><a class="btn sm" href="progress.html">詳しい実行状況を見る →</a></div>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<script src="app.js"></script>
+<script>
+(async () => {
+  const { esc, mountNav, getOverview, getRetake, getSlip, fetchJson, gradeBarHtml } = window.PRApp;
+  const srv = await mountNav("studio");
+  const qs = new URLSearchParams(location.search);
+
+  if (!srv) {
+    document.getElementById("staticBanner").style.display = "block";
+    document.querySelectorAll(".srv-btn").forEach(b => { b.disabled = true; b.title = "ローカルサーバ（python -m recorder serve）起動時に利用できます"; });
+  }
+
+  let ov = null;
+  let retakeAll = null;
+  let slipAll = null;
+  let selectedBld = qs.get("building") || "";
+  let photoFiles = [];
+  let tapeFiles = [];
+
+  // タブ切り替え
+  document.querySelectorAll("#toolTabs button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#toolTabs button").forEach(x => x.classList.remove("on"));
+      document.querySelectorAll(".tab-pane").forEach(x => x.style.display = "none");
+      btn.classList.add("on");
+      document.getElementById(btn.dataset.tab).style.display = "block";
+    });
+  });
+
+  async function loadAll() {
+    [ov, retakeAll, slipAll] = await Promise.all([
+      getOverview().then(r => r.data),
+      getRetake().then(r => r.data),
+      getSlip().then(r => r.data),
+    ]);
+    const blds = ov.buildings || [];
+    if (!selectedBld && blds.length) selectedBld = blds[0].id;
+
+    // 建物セレクト
+    const bSel = document.getElementById("activeBld");
+    bSel.innerHTML = blds.map(b => `<option value="${esc(b.id)}" ${b.id === selectedBld ? "selected" : ""}>${esc(b.name)} (${esc(b.id)})</option>`).join("");
+
+    // エリアセレクト
+    const cSel = document.getElementById("campusSel");
+    cSel.innerHTML = (ov.campuses || []).map(c => `<option value="${esc(c.campus)}" ${c.campus === ov.campus ? "selected" : ""}>${esc(c.label)} (${esc(c.campus)})</option>`).join("");
+
+    renderSelectedBuilding();
+    renderGmlSide();
+    if (srv) {
+      await Promise.all([loadJobs(), loadConfirm(), loadAiSteps()]);
+    }
+  }
+
+  function renderSelectedBuilding() {
+    const b = (ov.buildings || []).find(x => x.id === selectedBld);
+    const fSel = document.getElementById("sfmFace");
+    if (b && b.faces && b.faces.length) {
+      fSel.innerHTML = b.faces.map(f => `<option value="${esc(f)}">${esc(f)}</option>`).join("");
+    } else {
+      fSel.innerHTML = `<option value="f1">f1</option>`;
+    }
+
+    // サイド要約
+    const side = document.getElementById("sideSummary");
+    if (!b) {
+      side.innerHTML = `<p class="muted">建物が選択されていません。</p>`;
+    } else {
+      const wg = b.window_grades || {};
+      side.innerHTML = `
+        <div style="font-weight:700;font-size:16px">${esc(b.name)} <span class="mono muted" style="font-size:12px">${esc(b.id)}</span></div>
+        <div class="muted" style="font-size:12.5px;margin:4px 0 8px">写真 ${b.photos_count} / 登録 ${b.registered_count} / 巻尺 ${b.tape_count} / 面 ${b.faces_count}</div>
+        <div style="font-size:12.5px;margin-bottom:4px"><b>窓の確かさ（${wg.total || 0} 枚）</b> 2500以内 ${wg.pct_2500 || 0}%</div>
+        ${gradeBarHtml(wg)}
+        <div class="row" style="margin-top:8px">
+          <span class="chip ${b.closed ? "ok" : "warn"}">${b.closed ? "立体閉じ合格" : "立体未確認"}</span>
+          ${b.retake ? `<span class="chip ${b.retake.requests_count ? "warn" : "ok"}">撮り足し ${b.retake.requests_count} 件</span>` : ""}
+        </div>`;
+    }
+
+    renderSlip();
+    renderRetake();
+  }
+
+  function renderSlip() {
+    const box = document.getElementById("slipResult");
+    const doc = slipAll && slipAll.buildings && slipAll.buildings[selectedBld];
+    if (!doc || !doc.rows) {
+      box.innerHTML = `<p class="muted">この建物のすべり検査結果はまだ保存されていません。上のボタンから実行できます。</p>`;
+      return;
+    }
+    const counts = {};
+    doc.rows.forEach(r => { counts[r.status] = (counts[r.status] || 0) + 1; });
+    const chips = Object.entries(counts).map(([k, v]) => `<span class="chip ${k === "ok_end" || k === "not_periodic" ? "ok" : k === "corrected" ? "info" : "warn"}">${esc(k)}: ${v}</span>`).join(" ");
+    box.innerHTML = `
+      <div class="muted" style="font-size:12px;margin-bottom:6px">検査日時: ${esc(doc.checked_at)} / 台帳反映: ${doc.applied ? "あり" : "確認のみ"}（全 ${doc.rows.length} 枚）</div>
+      <div class="row" style="margin-bottom:8px">${chips}</div>
+      <div style="max-height:220px;overflow:auto">
+        <table class="tbl"><thead><tr><th>写真</th><th>面</th><th>判定</th><th>ずれ / メモ</th></tr></thead><tbody>
+        ${doc.rows.map(r => `<tr><td class="mono">${esc(r.photo)}</td><td>${esc(r.face || "—")}</td><td><b>${esc(r.status)}</b></td><td>${r.shift_m != null ? `${r.shift_m}m (柱${r.bays ?? "?"}本)` : ""} ${esc(r.reason || "")}</td></tr>`).join("")}
+        </tbody></table>
+      </div>`;
+  }
+
+  function renderRetake() {
+    const box = document.getElementById("retakeArea");
+    const bdoc = retakeAll && retakeAll.buildings && retakeAll.buildings[selectedBld];
+    if (!bdoc) {
+      box.innerHTML = `<p class="muted">この建物の撮り足しデータはまだありません（外壁の読み係の報告と正面化がある面に対して計算できます）。</p>`;
+      return;
+    }
+    const facesHtml = (bdoc.faces || []).filter(f => !f.skipped).map(f => {
+      const cn = f.counted || {}, md = f.made || {}, ms = f.missing || {};
+      const br = ms.by_reason || {};
+      return `<tr>
+        <td><b>${esc(f.face)}</b><div class="muted" style="font-size:11.5px">${esc(f.name || "")}</div></td>
+        <td class="num">${cn.n_windows ?? "—"} <span class="muted">(${cn.n_rows ?? "?"}×${cn.n_cols ?? "?"})</span></td>
+        <td class="num">${md.n ?? "—"}</td>
+        <td class="num"><b>${ms.n ?? 0}</b></td>
+        <td style="font-size:12px">枚数不足 ${br.few_photos||0} / 隠れ ${br.hidden||0} / 統合 ${br.merged||0} / 除外 ${br.dropped||0} / 未確認 ${br.not_confirmed||0}</td>
+      </tr>`;
+    }).join("");
+    const reqs = bdoc.requests || [];
+    const reqHtml = reqs.length ? reqs.map(r => `
+      <div class="req-card">
+        <h4>${esc(r.id)}　${esc(r.label)} <span class="chip warn">${r.n_windows || 0} か所</span> <span class="chip">${esc(r.face)}</span></h4>
+        <div><b>どこ：</b>${esc(r.where)}</div>
+        <div><b>なぜ：</b>${esc(r.why)}</div>
+        <div><b>どう撮る：</b>${esc(r.how)}</div>
+      </div>`).join("") : `<div class="notice ok">この建物の解析済み面では、撮り足しが必要な窓はありませんでした。</div>`;
+
+    box.innerHTML = `
+      <div class="muted" style="font-size:12px;margin-bottom:6px">算出日時: ${esc(bdoc.made_at || "—")}</div>
+      ${facesHtml ? `<table class="tbl" style="margin-bottom:12px"><thead><tr><th>面</th><th class="num">数えた窓</th><th class="num">作った窓</th><th class="num">不足</th><th>理由の内訳</th></tr></thead><tbody>${facesHtml}</tbody></table>` : ""}
+      ${reqHtml}`;
+  }
+
+  function renderGmlSide() {
+    const box = document.getElementById("sideGml");
+    const gmls = (ov.outputs && ov.outputs.gml) || {};
+    const rows = ["30", "31", "32"].map(k => {
+      const g = gmls[k];
+      if (!g) return `<div class="muted" style="font-size:12.5px">LOD3.${k[1]}: 未書き出し</div>`;
+      const dl = srv ? `/api/download/gml?lod=${k}` : `../${g.path}`;
+      return `<div class="row" style="justify-content:space-between;margin-bottom:6px;font-size:13px">
+        <span><b>LOD${esc(g.lod)}</b> <span class="muted">(${g.size_kb} KB)</span></span>
+        <span class="row"><a class="btn sm" href="index.html?lod=${k}">3D</a><a class="btn sm" href="${dl}" download>保存</a></span>
+      </div>`;
+    }).join("");
+    box.innerHTML = rows;
+  }
+
+  async function loadJobs() {
+    const r = await fetchJson("/api/jobs");
+    const box = document.getElementById("sideJobs");
+    if (!r.ok || !r.data.jobs.length) { box.innerHTML = `<p class="muted" style="font-size:12.5px">実行中の処理はありません。</p>`; return; }
+    const top = r.data.jobs.slice(0, 4);
+    box.innerHTML = top.map(j => `
+      <div style="border-top:1px solid var(--line);padding:6px 0;font-size:12.5px">
+        <div class="row" style="justify-content:space-between"><b>${esc(j.label)}</b><span class="chip ${j.state === "done" ? "ok" : j.state === "error" ? "err" : "info"}">${esc(j.state)}</span></div>
+        ${j.error ? `<div style="color:var(--err-ink)">${esc(j.error)}</div>` : ""}
+        ${j.log && j.log.length ? `<div class="mono muted" style="font-size:11px;margin-top:2px">${esc(j.log[j.log.length - 1])}</div>` : ""}
+      </div>`).join("");
+  }
+
+  async function loadConfirm() {
+    const box = document.getElementById("confirmArea");
+    const r = await fetchJson(`/api/confirm?buildings=${encodeURIComponent(selectedBld)}`);
+    if (!r.ok) { box.innerHTML = `<p class="muted">読み込みに失敗しました。</p>`; return; }
+    const b = (r.data.buildings || {})[selectedBld];
+    if (!b || !b.items.length) { box.innerHTML = `<div class="notice ok">この建物で確認待ちの写真はありません。</div>`; return; }
+    box.innerHTML = b.items.slice(0, 12).map(it => `
+      <div class="row" style="justify-content:space-between;border-top:1px solid var(--line);padding:6px 0;font-size:13px">
+        <div><b class="mono">${esc(it.photo)}</b> <span class="muted">${esc(it.reason || it.why || "")}</span></div>
+        <button class="btn sm" type="button" data-confirm-photo="${esc(it.photo)}">合っている</button>
+      </div>`).join("");
+    box.querySelectorAll("[data-confirm-photo]").forEach(btn => {
+      btn.onclick = async () => {
+        const res = await fetchJson("/api/confirm", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ photo: btn.dataset.confirmPhoto, building: selectedBld }) });
+        if (res.ok) loadConfirm(); else alert(res.data.error || "エラー");
+      };
+    });
+  }
+
+  async function loadAiSteps() {
+    const r = await fetchJson("/api/steps");
+    if (!r.ok) return;
+    if (r.data.api_key) {
+      document.getElementById("aiKeyNote").innerHTML = `<span class="chip ok">API キー設定済み</span> 起動すると AI 係（Claude）がそのまま動きます。`;
+    }
+    const list = document.getElementById("aiStepsList");
+    const extras = (r.data.plateau_agents || []).map(a => `<span class="chip info">${esc(a.agent)} (${esc(a.model)})</span>`).join(" ");
+    const steps = (r.data.steps || []).map(s => `<span class="chip">${esc(s.step)} (${esc(s.model)})</span>`).join(" → ");
+    list.innerHTML = `<div style="font-size:12px;margin-bottom:6px"><b>PLATEAU 係:</b> ${extras}</div><div style="font-size:12px"><b>基本工程:</b> ${steps}</div>`;
+  }
+
+  // イベント類
+  document.getElementById("activeBld").addEventListener("change", async e => {
+    selectedBld = e.target.value;
+    renderSelectedBuilding();
+    if (srv) await loadConfirm();
+  });
+
+  // 写真ドロップ
+  function wireDrop(dropId, inputId, queueId, btnId, setter, getter) {
+    const drop = document.getElementById(dropId), inp = document.getElementById(inputId);
+    const q = document.getElementById(queueId), btn = document.getElementById(btnId);
+    const paint = () => {
+      const arr = getter();
+      q.style.display = arr.length ? "block" : "none";
+      q.innerHTML = arr.map(f => `<div>${esc(f.name)} <span class="muted">(${Math.round(f.size/1024)} KB)</span></div>`).join("");
+      if (srv) btn.disabled = !arr.length;
+    };
+    const add = fl => {
+      const arr = [...getter()];
+      const seen = new Set(arr.map(x => x.name));
+      Array.from(fl).forEach(f => { if (!seen.has(f.name)) arr.push(f); });
+      setter(arr); paint();
+    };
+    drop.onclick = () => inp.click();
+    drop.ondragover = e => { e.preventDefault(); drop.classList.add("over"); };
+    drop.ondragleave = () => drop.classList.remove("over");
+    drop.ondrop = e => { e.preventDefault(); drop.classList.remove("over"); add(e.dataTransfer.files); };
+    inp.onchange = () => { add(inp.files); inp.value = ""; };
+    return paint;
+  }
+  const paintPhotos = wireDrop("photoDrop", "photoInput", "photoQueue", "btnUploadPhotos", v => { photoFiles = v; }, () => photoFiles);
+  const paintTape = wireDrop("tapeDrop", "tapeInput", "tapeQueue", "btnUploadTape", v => { tapeFiles = v; }, () => tapeFiles);
+
+  if (srv) {
+    document.getElementById("btnCampusSelect").onclick = async () => {
+      const r = await fetchJson("/api/campus/select", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ campus: document.getElementById("campusSel").value }) });
+      if (r.ok) await loadAll(); else alert(r.data.error);
+    };
+    document.getElementById("btnSiteBuild").onclick = async () => {
+      const r = await fetchJson("/api/site/build", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ campus: document.getElementById("campusSel").value }) });
+      alert(r.ok ? "地図・PLATEAU の取得ジョブを開始しました" : r.data.error);
+      loadJobs();
+    };
+    document.getElementById("btnNewCampus").onclick = async () => {
+      const raw = document.getElementById("newBbox").value.trim();
+      const isBbox = /^-?\d/.test(raw);
+      const body = {
+        university: document.getElementById("newOrg").value.trim(),
+        campus_name: document.getElementById("newArea").value.trim(),
+        slug: document.getElementById("newSlug").value.trim(),
+        ...(isBbox ? { bbox: raw } : { address: raw }),
+      };
+      const r = await fetchJson("/api/campus", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      document.getElementById("newCampusMsg").textContent = r.ok ? r.data.message : `エラー: ${r.data.error}`;
+      if (r.ok) await loadAll();
+    };
+    document.getElementById("btnNewBld").onclick = async () => {
+      const body = {
+        id: document.getElementById("newBid").value.trim(),
+        name: document.getElementById("newBname").value.trim(),
+        plateau_ids: document.getElementById("newGmlId").value.trim(),
+        from_site: true,
+      };
+      const r = await fetchJson("/api/building/new", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      document.getElementById("newBldMsg").textContent = r.ok ? "新規建物の土台作成を開始しました" : `エラー: ${r.data.error}`;
+      loadJobs();
+    };
+    document.getElementById("btnUploadPhotos").onclick = async () => {
+      const fd = new FormData();
+      const assigns = photoFiles.map(f => ({ file: f.name, building: selectedBld }));
+      photoFiles.forEach(f => fd.append("photos", f, f.name));
+      fd.append("assignments", JSON.stringify(assigns));
+      const m = document.getElementById("photoMsg");
+      m.textContent = "取り込み中…";
+      const r = await fetchJson("/api/photos", { method: "POST", body: fd });
+      m.textContent = r.ok ? `${r.data.received} 枚を受け取り、${r.data.imported} 枚を新規登録しました。` : `エラー: ${r.data.error}`;
+      if (r.ok) { photoFiles = []; paintPhotos(); await loadAll(); }
+    };
+    document.getElementById("btnUploadTape").onclick = async () => {
+      const fd = new FormData();
+      tapeFiles.forEach(f => fd.append("photos", f, f.name));
+      fd.append("building", selectedBld);
+      fd.append("face", document.getElementById("tapeFace").value.trim());
+      fd.append("note", document.getElementById("tapeNote").value.trim());
+      const m = document.getElementById("tapeMsg");
+      m.textContent = "登録中…";
+      const r = await fetchJson("/api/tape", { method: "POST", body: fd });
+      m.textContent = r.ok ? `巻尺写真 ${(r.data.tape?.marked || []).length} 枚を登録しました。` : `エラー: ${r.data.error}`;
+      if (r.ok) { tapeFiles = []; paintTape(); await loadAll(); }
+    };
+    document.getElementById("btnPublish").onclick = async () => {
+      const r = await fetchJson("/api/photos/publish", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ full: false }) });
+      document.getElementById("photoMsg").textContent = r.ok ? "公開版の再生成ジョブを開始しました。" : `エラー: ${r.data.error}`;
+      loadJobs();
+    };
+    document.getElementById("btnSlipCheck").onclick = async () => {
+      const r = await fetchJson("/api/tools/slip-check", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ building: selectedBld, apply: false }) });
+      if (!r.ok) alert(r.data.error); else loadJobs();
+    };
+    document.getElementById("btnSlipApply").onclick = async () => {
+      if (!confirm(`${selectedBld} のすべり検査を実行し、直せる写真を自動修正して台帳に反映しますか？`)) return;
+      const r = await fetchJson("/api/tools/slip-check", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ building: selectedBld, apply: true }) });
+      if (!r.ok) alert(r.data.error); else loadJobs();
+    };
+    document.getElementById("btnRunSfm").onclick = async () => {
+      const body = {
+        building: selectedBld,
+        mode: document.getElementById("sfmMode").value,
+        face: document.getElementById("sfmFace").value,
+        picks: document.getElementById("sfmPicks").value.trim(),
+        picks_files: document.getElementById("sfmPicks").value.trim() ? [document.getElementById("sfmPicks").value.trim()] : [],
+        dry_run: document.getElementById("sfmDry").checked,
+        no_register: document.getElementById("sfmDry").checked,
+      };
+      const r = await fetchJson("/api/tools/sfm-lite", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      document.getElementById("sfmMsg").textContent = r.ok ? `ジョブ開始: ${r.data.label}` : `エラー: ${r.data.error}`;
+      loadJobs();
+    };
+    document.getElementById("btnRunFacade").onclick = async () => {
+      const r = await fetchJson("/api/tools/facade", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ building: selectedBld, step: document.getElementById("facadeStep").value, faces: document.getElementById("facadeFaces").value.trim() }) });
+      document.getElementById("lod3Msg").textContent = r.ok ? `開始しました: ${r.data.label}` : `エラー: ${r.data.error}`;
+      loadJobs();
+    };
+    document.getElementById("btnLod3Build").onclick = async () => {
+      const lods = Array.from(document.querySelectorAll(".lodChk:checked")).map(x => x.value);
+      const r = await fetchJson("/api/tools/lod3-build", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ lods, wall_texture: document.getElementById("lodWallTex").checked, roof_texture: document.getElementById("lodRoofTex").checked, check: document.getElementById("lodDoCheck").checked }) });
+      document.getElementById("lod3Msg").textContent = r.ok ? `LOD3 書き出し＆検査を開始しました（${lods.join("/")}）` : `エラー: ${r.data.error}`;
+      loadJobs();
+    };
+    document.getElementById("btnSnapshot").onclick = async () => {
+      const r = await fetchJson("/api/snapshot", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ compute_retake: false }) });
+      document.getElementById("lod3Msg").textContent = r.ok ? "out/app/*.json を最新に更新しました。" : `エラー: ${r.data.error}`;
+      if (r.ok) await loadAll();
+    };
+    document.getElementById("btnCalcRetake").onclick = async () => {
+      const r = await fetchJson("/api/tools/retake", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ building: selectedBld }) });
+      if (!r.ok) alert(r.data.error); else loadJobs();
+    };
+    document.getElementById("btnAiStart").onclick = async () => {
+      const r = await fetchJson("/api/start", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ buildings: [selectedBld], max_usd: Number(document.getElementById("aiMaxUsd").value || 40) }) });
+      document.getElementById("aiMsg").textContent = r.ok ? (r.data.note || "AI 係を起動しました。") : `エラー: ${r.data.error}`;
+    };
+    document.getElementById("btnAiResume").onclick = async () => {
+      const r = await fetchJson("/api/resume", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ building: selectedBld }) });
+      document.getElementById("aiMsg").textContent = r.ok ? "中断から再開しました。" : `エラー: ${r.data.error}`;
+    };
+    document.getElementById("btnAiShinko").onclick = async () => {
+      const r = await fetchJson("/api/resume", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ building: selectedBld, shinko: true }) });
+      document.getElementById("aiMsg").textContent = r.ok ? "進行役（shinko）で判断して再開しました。" : `エラー: ${r.data.error}`;
+    };
+    setInterval(async () => {
+      await loadJobs();
+      const s = await getSlip().then(r => r.data);
+      const rt = await getRetake().then(r => r.data);
+      slipAll = s; retakeAll = rt;
+      renderSlip(); renderRetake();
+    }, 5000);
+  }
+
+  await loadAll();
+})();
+</script>
+</body>
+</html>

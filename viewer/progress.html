@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PLATEAU Recorder — 実行状況・リプレイ</title>
+<link rel="stylesheet" href="app.css">
+<style>
+  .layout { display:grid; grid-template-columns:minmax(0, 1fr) 360px; gap:16px; align-items:start; }
+  @media (max-width: 920px) { .layout { grid-template-columns:1fr; } }
+  .step-list { display:flex; flex-direction:column; gap:8px; }
+  .step-item { border:1px solid var(--line); border-radius:8px; padding:10px 12px; background:var(--card2); display:flex; gap:10px; align-items:flex-start; }
+  .step-item.active { border-color:var(--accent); background:var(--accent-bg); }
+  .job-card { border:1px solid var(--line); border-radius:8px; padding:10px 12px; margin-bottom:10px; background:var(--card2); }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <h1>実行状況・ステップ振り返り</h1>
+      <p>コード処理（正面化・すべり検査・増分 SfM・LOD3 書き出し・撮り足し）と AI 係（Claude）の進捗・ログを確認できます。</p>
+    </div>
+    <div class="row">
+      <select id="bSel" aria-label="建物を選ぶ"></select>
+      <button class="btn" id="refreshBtn" type="button">最新に更新</button>
+      <a class="btn primary" href="studio.html">つくる・なおすへ</a>
+    </div>
+  </div>
+
+  <div id="staticNotice" class="notice" style="display:none"></div>
+
+  <div class="layout">
+    <div>
+      <section class="panel">
+        <h2>バックグラウンド処理・ジョブ履歴</h2>
+        <p class="subtext">ローカルサーバ実行中は 4 秒ごとに自動更新されます。</p>
+        <div id="jobsArea"><p class="muted">読み込み中…</p></div>
+      </section>
+
+      <section class="panel">
+        <h2>AI 係パイプライン状態（<span id="pipeBld">—</span>）</h2>
+        <p class="subtext">環境変数 <span class="mono">ANTHROPIC_API_KEY</span> を設定すると、各工程の AI 係・途中再開（resume）・進行役（shinko）が自動実行されます。</p>
+        <div id="pipeActions" class="row" style="margin-bottom:12px"></div>
+        <div id="pipeState" class="muted">読み込み中…</div>
+      </section>
+    </div>
+
+    <aside>
+      <section class="panel">
+        <h2>建物の生成ステップ状況</h2>
+        <div id="stageSummary" class="step-list"></div>
+      </section>
+
+      <section class="panel">
+        <h2>関連ページ</h2>
+        <div class="row">
+          <a class="btn sm" href="index.html?lod=30">LOD3 ビューア</a>
+          <a class="btn sm" href="flow.html">出来るまで解説</a>
+          <a class="btn sm" href="truth.html">実測・答え合わせ</a>
+        </div>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<script src="app.js"></script>
+<script>
+(async () => {
+  const { esc, mountNav, getOverview, fetchJson, gradeBarHtml } = window.PRApp;
+  const srv = await mountNav("progress");
+  const qs = new URLSearchParams(location.search);
+  let selected = qs.get("building") || "";
+
+  let ov = null;
+  try { ov = (await getOverview()).data; } catch {}
+  const bSel = document.getElementById("bSel");
+  const blds = (ov && ov.buildings) || [];
+  if (!selected && blds.length) selected = blds[0].id;
+  bSel.innerHTML = blds.map(b => `<option value="${esc(b.id)}" ${b.id === selected ? "selected" : ""}>${esc(b.name)} (${esc(b.id)})</option>`).join("");
+  bSel.addEventListener("change", () => { selected = bSel.value; renderAll(); });
+  document.getElementById("refreshBtn").addEventListener("click", renderAll);
+
+  if (!srv) {
+    const n = document.getElementById("staticNotice");
+    n.style.display = "block";
+    n.innerHTML = `現在は静的閲覧モードです。既存の集計結果と工程の到達状況を表示しています。リアルタイムのジョブ実行・再開は <span class="mono">python -m recorder serve</span> で利用できます。`;
+  }
+
+  function renderBuildingSummary() {
+    const b = blds.find(x => x.id === selected);
+    document.getElementById("pipeBld").textContent = b ? `${b.name} (${b.id})` : (selected || "—");
+    const box = document.getElementById("stageSummary");
+    if (!b) { box.innerHTML = `<p class="muted">建物データがありません。</p>`; return; }
+    const items = [
+      ["1. 写真・巻尺の取り込み", b.stages.photos, `写真 ${b.photos_count} 枚・巻尺 ${b.tape_count} 枚`],
+      ["2. 写真の位置合わせ・登録", b.stages.registered, `登録済み ${b.registered_count} 枚` + (b.slip ? ` / すべり問題 ${b.slip.issues}` : "")],
+      ["3. 外壁の読み（AI 係）", b.stages.gaiheki, b.gaiheki_faces.length ? `完了面: ${b.gaiheki_faces.join(", ")}` : "未実行"],
+      ["4. 写真 1 枚ずつ正面化・窓照合", b.stages.facade, `正面化 ${b.facade_views_faces.length} 面 / 窓照合 ${b.facade_final_faces.length} 面`],
+      ["5. LOD3 CityGML 書き出し", b.stages.lod3, `開口 ${b.openings_placed ?? 0} / 2500以内 ${b.window_grades?.pct_2500 ?? 0}%`],
+      ["6. 立体閉じ検査・撮り足し", b.stages.closed, `${b.closed ? "立体閉じ合格" : "未確認"}` + (b.retake ? ` / 撮り足し ${b.retake.requests_count} 件` : "")],
+    ];
+    box.innerHTML = items.map(([t, st, d]) => `
+      <div class="step-item">
+        <span class="chip ${st === "done" ? "done" : st === "partial" ? "partial" : ""}">${st === "done" ? "済" : st === "partial" ? "途中" : "未"}</span>
+        <div><b>${esc(t)}</b><div class="muted" style="font-size:12.5px">${esc(d)}</div></div>
+      </div>`).join("") + `<div style="margin-top:6px">${gradeBarHtml(b.window_grades)}</div>`;
+  }
+
+  async function renderServerData() {
+    if (!srv) {
+      document.getElementById("jobsArea").innerHTML = `<p class="muted">ローカルサーバ未接続のため、ライブジョブ履歴はありません。</p>`;
+      document.getElementById("pipeState").innerHTML = `<p class="muted">ローカルサーバ起動時（<span class="mono">python -m recorder serve</span>）に AI 係の履歴・中断再開・進行役判断を表示します。</p>`;
+      return;
+    }
+    const [jr, pr] = await Promise.all([
+      fetchJson("/api/jobs"),
+      selected ? fetchJson(`/api/pipeline?building=${encodeURIComponent(selected)}`) : Promise.resolve({ ok: false }),
+    ]);
+
+    const jobs = (jr.ok && jr.data.jobs) || [];
+    const ja = document.getElementById("jobsArea");
+    if (!jobs.length) {
+      ja.innerHTML = `<p class="muted">まだジョブが実行されていません。「つくる・なおす」画面からすべり検査・増分 SfM・LOD3 書き出し等を実行するとここに表示されます。</p>`;
+    } else {
+      ja.innerHTML = jobs.map(j => {
+        const cls = j.state === "done" ? "ok" : j.state === "error" ? "err" : "info";
+        const logs = (j.log || []).slice(-18).join("\n");
+        return `
+          <div class="job-card">
+            <div class="row" style="justify-content:space-between;margin-bottom:6px">
+              <b>${esc(j.label)}</b>
+              <span class="chip ${cls}">${esc(j.state)}</span>
+            </div>
+            <div class="muted" style="font-size:12px;margin-bottom:6px">開始: ${esc(j.started_at)} ${j.finished_at ? `/ 終了: ${esc(j.finished_at)}` : ""}</div>
+            ${j.error ? `<div class="notice err" style="margin:6px 0">${esc(j.error)}</div>` : ""}
+            ${logs ? `<div class="logbox">${esc(logs)}</div>` : ""}
+          </div>`;
+      }).join("");
+    }
+
+    const pa = document.getElementById("pipeActions");
+    const ps = document.getElementById("pipeState");
+    if (!pr.ok) {
+      pa.innerHTML = "";
+      ps.innerHTML = `<p class="muted">建物を選ぶとパイプライン状態を表示します。</p>`;
+      return;
+    }
+    const d = pr.data;
+    const st = d.state;
+    const run = d.run;
+    pa.innerHTML = `
+      <button class="btn sm primary" id="btnRunAi" type="button">AI 係を実行（${srv.api_key ? "本番" : "dry-run"}）</button>
+      <button class="btn sm" id="btnResume" type="button" ${st ? "" : "disabled"}>中断から再開（resume）</button>
+      <button class="btn sm" id="btnShinko" type="button" ${st ? "" : "disabled"}>進行役（shinko）で判断して再開</button>
+    `;
+    document.getElementById("btnRunAi").onclick = async () => {
+      const r = await fetchJson("/api/start", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ buildings: [selected] }) });
+      alert(r.ok ? (r.data.note || "起動しました") : (r.data.error || "失敗"));
+      renderServerData();
+    };
+    document.getElementById("btnResume").onclick = async () => {
+      const r = await fetchJson("/api/resume", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ building: selected }) });
+      alert(r.ok ? "再開しました" : (r.data.error || "失敗"));
+      renderServerData();
+    };
+    document.getElementById("btnShinko").onclick = async () => {
+      const r = await fetchJson("/api/resume", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ building: selected, shinko: true }) });
+      alert(r.ok ? "進行役（shinko）つきで再開しました" : (r.data.error || "失敗"));
+      renderServerData();
+    };
+
+    const parts = [];
+    if (run) {
+      parts.push(`<div class="notice ${run.state === "error" ? "err" : "info"}"><b>このサーバでの実行:</b> ${esc(run.state)}（${esc(run.mode)}${run.dry_run ? " / dry-run" : ""}） / 最終工程: ${esc(run.last_step || "—")} ${run.error ? `<br>${esc(run.error)}` : ""}</div>`);
+    }
+    if (st) {
+      parts.push(`<div class="muted" style="font-size:13px">保存済み状態: <b>${esc(st.status || "—")}</b> / 使用額: $${Number(st.spent_usd || 0).toFixed(2)} / 更新: ${esc(st.updated_at || "—")}</div>`);
+    }
+    if (d.latest_record && Array.isArray(d.latest_record.steps)) {
+      parts.push(`<table class="tbl" style="margin-top:8px"><thead><tr><th>工程</th><th>モデル</th><th class="num">秒</th><th class="num">費用</th><th>結果</th></tr></thead><tbody>` +
+        d.latest_record.steps.map(s => `<tr><td>${esc(s.step)}</td><td>${esc(s.model || "—")}</td><td class="num">${s.seconds != null ? Number(s.seconds).toFixed(1) : "—"}</td><td class="num">${s.cost_usd != null ? "$" + Number(s.cost_usd).toFixed(3) : "—"}</td><td>${esc(s.result || (s.ok === false ? "失敗" : "ok"))}</td></tr>`).join("") +
+        `</tbody></table>`);
+    }
+    if (!parts.length) parts.push(`<p class="muted">この建物の AI パイプライン実行履歴はまだありません。</p>`);
+    ps.innerHTML = parts.join("");
+  }
+
+  async function renderAll() {
+    renderBuildingSummary();
+    await renderServerData();
+  }
+
+  await renderAll();
+  if (srv) setInterval(renderServerData, 4000);
+})();
+</script>
+</body>
+</html>

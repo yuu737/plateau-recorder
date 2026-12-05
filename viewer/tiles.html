@@ -4,16 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LOD3 の 3D Tiles 確認</title>
+<link rel="stylesheet" href="app.css">
 <link href="https://cdn.jsdelivr.net/npm/cesium@1.123.0/Build/Cesium/Widgets/widgets.css" rel="stylesheet">
 <style>
-  html, body, #c { margin: 0; width: 100%; height: 100%; background: #1d1f22; }
-  #note { position: absolute; top: 8px; left: 8px; z-index: 10; background: rgba(255,255,255,.92); color: #222;
+  html, body { margin: 0; width: 100%; height: 100%; background: #1d1f22; display: flex; flex-direction: column; }
+  #c { flex: 1; min-height: 0; width: 100%; position: relative; }
+  #note { position: absolute; top: 54px; left: 8px; z-index: 10; background: rgba(255,255,255,.92); color: #222;
           font: 13px/1.5 "Yu Gothic", "Meiryo", sans-serif; padding: 8px 10px; border-radius: 6px; max-width: 420px; }
 </style>
 </head>
 <body>
 <div id="note">PLATEAU 公式の変換ツール（PLATEAU GIS Converter のコマンド版 nusamai 0.1.14）で、書き出した LOD3 の CityGML を 3D Tiles にしたものを、CesiumJS（PLATEAU VIEW の土台）で表示しています（地面は無地）。<br><span id="st">読み込み中…</span></div>
 <div id="c"></div>
+<script src="app.js"></script>
+<script>window.PRApp && window.PRApp.mountNav("tiles", { compact: true });</script>
 <script src="https://cdn.jsdelivr.net/npm/cesium@1.123.0/Build/Cesium/Cesium.js"></script>
 <script>
 (async () => {

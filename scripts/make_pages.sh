@@ -10,8 +10,17 @@ mkdir -p "$DEST"
 # 前回の写しを消す（.git は残す）
 find "$DEST" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
 
-mkdir -p "$DEST/viewer" "$DEST/out/lod3" "$DEST/out/lod3_converted"
-cp viewer/index.html viewer/tiles.html "$DEST/viewer/"
+mkdir -p "$DEST/viewer" "$DEST/out/lod3" "$DEST/out/lod3_converted" "$DEST/out/app"
+# アプリ用静的スナップショット（out/app/*.json）を最新化してから写す
+if [ -x .venv/Scripts/python.exe ]; then
+  .venv/Scripts/python.exe -I -X utf8 -m recorder app snapshot
+elif command -v python3 >/dev/null 2>&1; then
+  python3 -I -X utf8 -m recorder app snapshot
+fi
+cp viewer/app.css viewer/app.js viewer/hub.html viewer/studio.html viewer/truth.html viewer/progress.html viewer/index.html viewer/tiles.html "$DEST/viewer/"
+if [ -d out/app ]; then
+  cp -r out/app/. "$DEST/out/app/"
+fi
 for d in dataset_lod30 dataset_lod31 dataset_lod32; do
   cp -r "out/lod3/$d" "$DEST/out/lod3/"
 done
@@ -31,8 +40,8 @@ cat > "$DEST/index.html" <<'HTML'
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PLATEAU Recorder</title>
-<meta http-equiv="refresh" content="0; url=viewer/index.html?lod=30">
-</head><body><p><a href="viewer/index.html?lod=30">PLATEAU Recorder の表示画面へ</a></p></body></html>
+<meta http-equiv="refresh" content="0; url=viewer/hub.html">
+</head><body><p><a href="viewer/hub.html">PLATEAU Recorder の入口へ</a> / <a href="viewer/index.html?lod=30">LOD3 ビューアへ</a></p></body></html>
 HTML
 
 # 応募フォームの文では URL の直後に全角の「）」が続き、メールの自動リンクが表示画面とコードの 2 つの URL を

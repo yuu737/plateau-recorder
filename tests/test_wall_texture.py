@@ -97,3 +97,77 @@ def test_face_ppm_caps_to_the_page():
     assert WT.face_ppm((0.0, 50.0, 0.0, 22.7)) == 80.0                       # 本部棟の正面 50 m → 4000 px で収まる
     p = WT.face_ppm((0.0, 25.0, 0.0, 71.6))                                   # タワー75 の高さ 72 m
     assert p < 80.0 and 71.6 * p + 4 <= 4096
+
+
+def test_large_unseen_area_uses_flat_wall_color_not_repeat_or_inpaint():
+    # カバー率が低い面（20%）では、端切れの柱間リピートや巨大な Telea inpaint 引き伸ばしをせず単色にする
+    H, W = 200, 400
+    out = np.full((H, W, 3), (120, 140, 160), np.uint8)
+    out[140:, :80] = (0, 160, 0)                                              # 左下に木（遮蔽物）
+    seen = np.zeros((H, W), bool)
+    seen[:, :80] = True                                                       # 20% だけ観測
+    out[~seen] = 0
+    got, info = WT.fill_unseen(out.copy(), seen, pitch_px=60.0, z_range=(0.0, 10.0))
+    assert info["filled_by_repeat"] == 0.0
+    assert info["filled_by_inpaint"] == 0.0
+    assert info["filled_by_flat"] == pytest.approx(0.8, abs=0.01)
+    # 右側の未観測領域に緑の木がコピーされておらず、壁の色 (120, 140, 160) で塗られている
+    assert np.abs(got[160, 200].astype(int) - (120, 140, 160)).max() <= 3
+
+
+def test_repeat_skips_ground_band():
+    # カバー率が十分あっても、1 階（z < 5 m）は柱間リピートせず単色（または小穴のみ inpaint）にする
+    H, W = 200, 400                                                           # z=0..10m → 下半分 y>=100 が z<5m
+    out = np.full((H, W, 3), (130, 150, 170), np.uint8)
+    out[120:, 20:80] = (40, 60, 140)                                          # 1 階の階段
+    seen = np.ones((H, W), bool)
+    seen[120:, 100:220] = False                                               # 1 階の広い未観測
+    got, info = WT.fill_unseen(out.copy(), seen, pitch_px=80.0, z_range=(0.0, 10.0))
+    assert info["filled_by_repeat"] == 0.0
+    assert info["filled_by_flat"] > 0.0
+
+
+def test_compose_skips_face_below_min_coverage(face):
+    use, _ = WT.face_views("b1", "f1", None, root=face)
+    # 10 m の写真に対し面を 60 m にすると観測率は約 1/6 (< 0.25)
+    img, info = WT.compose((0.0, 60.0, 0.0, 5.0), use, ppm=20.0, min_coverage=WT.MIN_FACE_COVERAGE)
+    assert img is None and "未観測" in info["why"]
+
+
+def test_realign_slipped_reference_group(tmp_path):
+    # 基準群 A が +10 m すべっており、外されていた写真 B が正しい位置に近いケースを 3D 窓テンプレートで自動復旧する
+    d, fac = tmp_path / WT.PUBLIC / "b2" / "f1", tmp_path / WT.FACADE / "b2" / "f1"
+    ppm = 20.0
+    rect = (0.0, 24.0, 0.0, 15.0)
+    wins = [{"s0": 4.0 + i * 4.0, "s1": 6.5 + i * 4.0, "z0": 10.0, "z1": 13.0} for i in range(4)]
+    # 面の本当の絵（s=0..24m, z=0..15m）を作る（壁=明、窓=暗、s=10m に縦樋）
+    H, W = int(15.0 * ppm), int(24.0 * ppm)
+    true_img = np.full((H, W, 3), (150, 170, 190), np.uint8)
+    for w in wins:
+        true_img[int((15 - w["z1"]) * ppm):int((15 - w["z0"]) * ppm), int(w["s0"] * ppm):int(w["s1"] * ppm)] = (30, 40, 50)
+    true_img[:, int(10.0 * ppm):int(10.3 * ppm)] = (220, 220, 220)
+    full = np.ones((H, W), bool)
+    # 基準群 A1, A2 は origin_s = +10.0 m（10m 右にすべっている）
+    for ph in ("A1", "A2"):
+        _write_view(d, fac, ph, true_img, full, s=10.0, ztop=15.0)
+        # write_view の px_per_m を 20.0 に合わせる
+        mp = d / f"{ph}.json"
+        m = json.loads(mp.read_text(encoding="utf-8"))
+        m["px_per_m"] = ppm
+        mp.write_text(json.dumps(m), encoding="utf-8")
+    # 写真 B は正しい位置（origin_s = 0.0）だが、A を基準にした gaiheki では shift_m = +10.0 で usable=False
+    _write_view(d, fac, "B", true_img, full, s=0.0, ztop=15.0)
+    mp = d / "B.json"
+    m = json.loads(mp.read_text(encoding="utf-8"))
+    m["px_per_m"] = ppm
+    mp.write_text(json.dumps(m), encoding="utf-8")
+    gk = {"photo_alignment": [
+        {"photo": "A1", "usable": True, "shift_m": 0.0},
+        {"photo": "A2", "usable": True, "shift_m": 0.0},
+        {"photo": "B", "usable": False, "shift_m": 10.0},
+    ]}
+    use, _ = WT.face_views("b2", "f1", gk, root=tmp_path, rect=rect, win_rects=wins)
+    by_ph = {v["photo"]: v for v in use}
+    assert set(by_ph) == {"A1", "A2", "B"}
+    assert by_ph["A1"]["meta"]["origin_m"]["s"] == pytest.approx(0.0, abs=0.25)
+    assert by_ph["B"]["meta"]["origin_m"]["s"] == pytest.approx(0.0, abs=0.25)

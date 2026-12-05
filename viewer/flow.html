@@ -4,11 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>スマホの写真から LOD3 が出来るまで</title>
+<link rel="stylesheet" href="app.css">
 <style>
   :root { --bg:#f4f3ef; --panel:#ffffff; --ink:#1f2328; --sub:#667; --line:#dcdad3; --accent:#2f6fb2;
           --human:#b4532a; --ai:#7a4fb5; --code:#1f7a5a; --gov:#666; }
   html, body { margin:0; height:100%; background:var(--bg); color:var(--ink); font-family:"Yu Gothic UI","Meiryo",system-ui,sans-serif; }
-  #app { display:grid; grid-template-columns: 1fr 430px; grid-template-rows: 1fr auto; height:100%; }
+  body { display:flex; flex-direction:column; }
+  #app { display:grid; grid-template-columns: 1fr 430px; grid-template-rows: 1fr auto; flex:1; min-height:0; }
   #view { position:relative; min-width:0; min-height:0; overflow:hidden; grid-column:1; grid-row:1; }
   canvas { display:block; }
   #panel { background:var(--panel); border-left:1px solid var(--line); overflow-y:auto; overflow-x:hidden; box-sizing:border-box; padding:18px 20px 12px; font-size:15px; line-height:1.6; grid-column:2; grid-row:1 / span 2; }
@@ -416,5 +418,7 @@ renderer.setAnimationLoop(now => {
   controls.update(); renderer.render(scene, camera); placeLabels();
 });
 </script>
+<script src="app.js"></script>
+<script>window.PRApp && window.PRApp.mountNav("flow", { compact: true }).then(() => window.dispatchEvent(new Event("resize")));</script>
 </body>
 </html>
