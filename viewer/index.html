@@ -4,12 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>値ごとの確かさつき LOD3</title>
+<link rel="stylesheet" href="app.css">
 <style>
   :root { --bg:#f4f3ef; --panel:#ffffff; --ink:#222; --sub:#666; --line:#ddd; --accent:#2f6fb2; }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#16181b; --panel:#1f2226; --ink:#eee; --sub:#aaa; --line:#333; --accent:#7fb2ea; } }
   :root[data-theme="dark"] { --bg:#16181b; --panel:#1f2226; --ink:#eee; --sub:#aaa; --line:#333; --accent:#7fb2ea; }
   html, body { margin:0; height:100%; background:var(--bg); color:var(--ink); font-family:"Yu Gothic UI","Meiryo",system-ui,sans-serif; }
-  #app { display:grid; grid-template-columns: 1fr 380px; height:100%; }
+  body { display:flex; flex-direction:column; }
+  #app { display:grid; grid-template-columns: 1fr 380px; flex:1; min-height:0; }
   #view { position:relative; min-width:0; }
   canvas { display:block; }
   #panel { background:var(--panel); border-left:1px solid var(--line); overflow:auto; padding:12px 14px; font-size:13px; line-height:1.5; }
@@ -45,6 +47,7 @@
   <div id="view"><div id="hud">読み込み中…</div></div>
   <div id="panel">
     <h1>値ごとの確かさつき LOD3（名城大学 天白キャンパス 4 棟）</h1>
+    <div style="margin:0 0 6px"><a href="flow.html" style="color:var(--accent);font-weight:600">スマホの写真から LOD3 が出来るまでを見る →</a></div>
     <div class="muted">PLATEAU 仕様（CityGML 2.0＋i-UR 3.1）の LOD3 のファイルをそのまま読んで表示しています。色は<b>値の確かさ</b>（公共測量の地図情報レベル相当）。窓や壁をクリックすると、その値の σ・出どころ・根拠の写真が出ます。</div>
     <div class="row">
       <button id="m-look">見た目（写真の質感）</button>
@@ -64,6 +67,8 @@
     <div class="legend" id="legend"></div>
     <h2>窓の確かさ（棟ごと）</h2>
     <div id="summary"></div>
+    <h2>建物の属性（名称・建築年）</h2>
+    <div id="battrs" class="muted">この書き出しには入っていません。</div>
     <h2>選んだ地物</h2>
     <div id="info" class="muted">まだ選んでいません。</div>
     <h2>物差し</h2>
@@ -205,7 +210,10 @@ for (const b of q(doc, "bldg", "Building")) {
   for (const it of q(b, "bldg", "BuildingInstallation")) add(it, "BuildingInstallation", q(it, "gml", "Polygon"), groupInst);
   const l1 = b.getElementsByTagNameNS(NS.bldg, "lod1Solid")[0];
   if (l1) groupLod1.add(new THREE.Mesh(geomOf(q(l1, "gml", "Polygon")), new THREE.MeshBasicMaterial({ color: 0x3366cc, wireframe: true, transparent: true, opacity: 0.6 })));
-  buildings.push({ name, bbox, wins });
+  // 建物の属性（名称・建築年）と、その出どころ・根拠（gen 属性の「名称.出どころ」など）
+  const child = (ns, tag) => Array.from(b.children).find(c => c.namespaceURI === NS[ns] && c.localName === tag)?.textContent?.trim() || "";
+  const BA = Object.fromEntries(attrsOf(b).filter(([k]) => /^(名称|建築年)\./.test(k)));
+  buildings.push({ name, bbox, wins, gmlName: child("gml", "name"), year: child("bldg", "yearOfConstruction"), BA });
 }
 document.getElementById("ruler").textContent = rulerText;
 
@@ -249,6 +257,18 @@ const rowOf = (label, ws) => {
     <div class="bar">${GRADES.map(([k, c]) => { const c2 = ws.filter(g => g === k).length; return c2 ? `<span title="${k}：${c2}" style="width:${100 * c2 / n}%;background:${c}"></span>` : ""; }).join("")}</div></div>`;
 };
 sum.innerHTML = buildings.map(b => rowOf(b.name, b.wins)).join("") + rowOf("4 棟の合計", allW);
+
+// 建物の属性：値・出どころ・根拠（引用をページの原文と照合できた値だけが CityGML に入っている）
+{
+  const e2 = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const cell = (b, ja, val) => !val ? `<td class="muted">—</td>` :
+    `<td><b>${e2(val)}</b><div class="muted">${e2(b.BA[ja + ".出どころ"] || "")}${b.BA[ja + ".引用"] ? `：「${e2(b.BA[ja + ".引用"])}」` : ""}` +
+    `${/^https?:/.test(b.BA[ja + ".根拠"] || "") ? ` <a href="${e2(b.BA[ja + ".根拠"])}" target="_blank" rel="noopener">出どころ</a>` : ""}</div></td>`;
+  if (buildings.some(b => b.gmlName || b.year))
+    document.getElementById("battrs").outerHTML = `<table id="battrs"><tr><th>棟</th><th>名称</th><th>建築年</th></tr>` +
+      buildings.map(b => `<tr><td>${e2(b.name)}</td>${cell(b, "名称", b.gmlName)}${cell(b, "建築年", b.year)}</tr>`).join("") + `</table>` +
+      `<div class="muted">値は、持ち主（大学）の公開ページの引用を、今のページの原文と照合できた物だけ。照合はプログラム。</div>`;
+}
 
 const bsel = btn("bsel");
 bsel.innerHTML = `<option value="-1">4 棟ぜんぶ</option>` + buildings.map((b, i) => `<option value="${i}">${b.name}</option>`).join("");
@@ -301,5 +321,7 @@ hud.textContent = `${buildings.length} 棟・${objects.length} 個の地物（�
 renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
 window.__lod3 = { objects, buildings, camera, controls, THREE, setMode, showInfo };
 </script>
+<script src="app.js"></script>
+<script>window.PRApp && window.PRApp.mountNav("viewer", { compact: true }).then(() => window.dispatchEvent(new Event("resize")));</script>
 </body>
 </html>

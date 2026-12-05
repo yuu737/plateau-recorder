@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PLATEAU Recorder — 入口</title>
+<link rel="stylesheet" href="app.css">
+<style>
+  .shortcuts { display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:12px; margin-bottom:20px; }
+  .sc { display:block; background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:14px 16px; color:inherit; transition:border-color .15s; }
+  .sc:hover { border-color:var(--accent); text-decoration:none; }
+  .sc b { display:block; font-size:15px; margin-bottom:3px; }
+  .sc span { display:block; font-size:12.5px; color:var(--sub); }
+  .bcard { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:15px 16px; display:flex; flex-direction:column; gap:10px; }
+  .bcard-head { display:flex; align-items:baseline; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+  .bcard-head h3 { margin:0; font-size:16.5px; }
+  .bcard-meta { font-size:12.5px; color:var(--sub); display:flex; gap:10px; flex-wrap:wrap; }
+  .stage-row { display:flex; gap:5px; flex-wrap:wrap; }
+  .grade-legend { display:flex; gap:10px; flex-wrap:wrap; font-size:12px; color:var(--sub); margin-top:4px; }
+  .grade-legend i { display:inline-block; width:10px; height:10px; border-radius:2px; vertical-align:-1px; margin-right:4px; }
+  .gml-list { display:flex; gap:10px; flex-wrap:wrap; }
+  .gml-item { flex:1 1 220px; background:var(--card2); border:1px solid var(--line); border-radius:8px; padding:10px 12px; font-size:13px; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <h1>PLATEAU Recorder</h1>
+      <p id="lead">スマホの写真と巻尺から、値ごとの確かさ（1σ）と根拠つきの PLATEAU LOD3（CityGML 2.0＋i-UR 3.1）を作り・確かめるアプリです。</p>
+    </div>
+    <div class="row">
+      <a class="btn primary" href="studio.html">写真を入れて作る・なおす</a>
+      <a class="btn" href="index.html?lod=30">LOD3 ビューアを開く</a>
+    </div>
+  </div>
+
+  <div id="modeBanner" class="notice" style="display:none"></div>
+  <div class="kpis" id="kpis"></div>
+
+  <div class="shortcuts">
+    <a class="sc" href="studio.html">
+      <b>つくる・なおす</b>
+      <span>写真・巻尺の投入、すべり検査、4 点 PnP / 増分 SfM、LOD3 書き出し、撮り足し依頼、AI 係の起動</span>
+    </a>
+    <a class="sc" href="index.html?lod=30">
+      <b>LOD3 確かさビューア</b>
+      <span>CityGML をそのまま 3D 表示。窓をクリックして 1σ・地図情報レベル・根拠写真を確認</span>
+    </a>
+    <a class="sc" href="truth.html">
+      <b>実測・答え合わせ</b>
+      <span>巻尺の現場実測シート（ブラインド記録）と、z 値・二項検定による ± の答え合わせ</span>
+    </a>
+    <a class="sc" href="progress.html">
+      <b>実行状況・リプレイ</b>
+      <span>コード処理や AI 係の進捗・ログ監視、既存生成物のステップ振り返り</span>
+    </a>
+    <a class="sc" href="flow.html">
+      <b>出来るまで（仕組み）</b>
+      <span>スマホの写真と巻尺から LOD3 の窓と確かさが決まるまでの流れをステップ表示</span>
+    </a>
+    <a class="sc" href="tiles.html">
+      <b>3D Tiles 確認（CesiumJS）</b>
+      <span>PLATEAU 公式変換ツール（nusamai）で変換した 3D Tiles の表示確認</span>
+    </a>
+  </div>
+
+  <section class="panel">
+    <h2>建物ごとの状況 <span class="chip" id="campusChip">—</span></h2>
+    <p class="subtext">各建物の写真・登録・外壁の読み・正面化・LOD3 書き出し・立体閉じ検査と、窓の確かさ（地図情報レベル相当）の分布です。</p>
+    <div class="grid-cards" id="buildingCards"></div>
+  </section>
+
+  <section class="panel">
+    <h2>書き出し済みの PLATEAU データ（CityGML / 3D Tiles）</h2>
+    <p class="subtext">PLATEAU 名古屋市の元の LOD0・LOD1 と属性を引き継ぎ、LOD2・LOD3.0〜3.2 と値ごとの根拠属性を追加しています。</p>
+    <div class="gml-list" id="gmlList"></div>
+  </section>
+
+  <p class="foot">
+    データ出典：3D 都市モデル（Project PLATEAU）名古屋市（国土交通省）／国土地理院「全国最新写真（シームレス）」／OpenStreetMap。
+    写真は撮影・公開許可のうえ個人情報箇所をマスク済み。
+    <span id="genAt"></span>
+  </p>
+</main>
+
+<script src="app.js"></script>
+<script>
+(async () => {
+  const { esc, mountNav, getOverview, gradeBarHtml } = window.PRApp;
+  const srv = await mountNav("hub");
+
+  if (!srv) {
+    const b = document.getElementById("modeBanner");
+    b.style.display = "block";
+    b.innerHTML = `現在は <b>静的閲覧モード</b>（GitHub Pages 等）で開いています。LOD3 ビューア・撮り足し一覧・実測答え合わせ・仕組み解説はそのまま使えます。写真の投入や LOD3 書き出し・すべり検査・増分 SfM を行うには、手元の PC で <span class="mono">python -m recorder serve</span> を起動してください。`;
+  }
+
+  let ov;
+  try {
+    ov = (await getOverview()).data;
+  } catch (e) {
+    document.getElementById("buildingCards").innerHTML = `<div class="notice err">${esc(e.message)}</div>`;
+    return;
+  }
+
+  document.getElementById("campusChip").textContent = ov.campus_label || ov.campus || "エリア未選択";
+  if (ov.generated_at) document.getElementById("genAt").textContent = `集計日時: ${ov.generated_at}`;
+
+  const tw = ov.totals.windows || {};
+  document.getElementById("kpis").innerHTML = `
+    <div class="kpi"><div class="lbl">対象建物 / 立体閉じ合格</div><div class="val">${ov.totals.buildings} 棟 <small style="font-size:14px;color:var(--g500)">(${ov.totals.closed_ok} 合格)</small></div><div class="sub">CityGML 2.0 + i-UR 3.1</div></div>
+    <div class="kpi"><div class="lbl">LOD3 の窓総数</div><div class="val">${tw.total || 0} 枚</div><div class="sub">500 相当 ${tw.pct_500 || 0}% / 1000 以内 ${tw.pct_1000 || 0}%</div></div>
+    <div class="kpi"><div class="lbl">2500 相当以内（PLATEAU 基本）</div><div class="val">${tw.pct_2500 || 0}%</div><div class="sub">${(tw["500"]||0)+(tw["1000"]||0)+(tw["2500"]||0)} / ${tw.total||0} 枚</div></div>
+    <div class="kpi"><div class="lbl">撮り足し依頼（retake）</div><div class="val">${ov.totals.retake_requests || 0} 件</div><div class="sub">作れなかった窓 ${ov.totals.retake_windows || 0} か所</div></div>
+  `;
+
+  const STAGE_LBL = [["photos","写真"],["registered","登録"],["gaiheki","外壁読み"],["facade","窓照合"],["lod3","LOD3"],["closed","立体閉じ"]];
+  const cards = document.getElementById("buildingCards");
+  if (!ov.buildings.length) {
+    cards.innerHTML = `<p class="muted">建物がまだありません。「つくる・なおす」からエリアと建物を追加してください。</p>`;
+  } else {
+    cards.innerHTML = ov.buildings.map(b => {
+      const wg = b.window_grades || {};
+      const stHtml = STAGE_LBL.map(([k, lbl]) => {
+        const st = (b.stages || {})[k] || "none";
+        const cls = st === "done" ? "done" : st === "partial" ? "partial" : "";
+        return `<span class="chip ${cls}">${lbl}</span>`;
+      }).join("");
+      const retBadge = b.retake
+        ? `<span class="chip ${b.retake.requests_count ? "warn" : "ok"}">撮り足し ${b.retake.requests_count} 件（不足 ${b.retake.missing_windows}）</span>`
+        : `<span class="chip">撮り足し未算出</span>`;
+      const slipBadge = b.slip
+        ? `<span class="chip ${b.slip.issues ? "warn" : "ok"}">すべり検査: 問題 ${b.slip.issues} / ${b.slip.total} 枚</span>`
+        : `<span class="chip">すべり未検査</span>`;
+      return `
+        <article class="bcard">
+          <div class="bcard-head">
+            <h3>${esc(b.name)}</h3>
+            <span class="mono muted">${esc(b.id)}</span>
+          </div>
+          <div class="bcard-meta">
+            <span>写真 ${b.photos_count} 枚（登録 ${b.registered_count}・巻尺 ${b.tape_count}）</span>
+            <span>面 ${b.faces_count}</span>
+            ${b.volume_m3 ? `<span>体積 ${Number(b.volume_m3).toLocaleString()} m³</span>` : ""}
+          </div>
+          <div class="stage-row">${stHtml}</div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:4px">
+              <b>窓の確かさ（${wg.total || 0} 枚）</b>
+              <span class="muted">500: ${wg.pct_500 || 0}% / 1000以内: ${wg.pct_1000 || 0}% / 2500以内: ${wg.pct_2500 || 0}%</span>
+            </div>
+            ${gradeBarHtml(wg)}
+            <div class="grade-legend">
+              <span><i style="background:var(--g500)"></i>500 (${wg["500"]||0})</span>
+              <span><i style="background:var(--g1000)"></i>1000 (${wg["1000"]||0})</span>
+              <span><i style="background:var(--g2500)"></i>2500 (${wg["2500"]||0})</span>
+              <span><i style="background:var(--gout)"></i>2500外 (${wg["2500外"]||0})</span>
+            </div>
+          </div>
+          <div class="row">${retBadge}${slipBadge}</div>
+          <div class="row" style="margin-top:auto;padding-top:4px">
+            <a class="btn sm primary" href="index.html?lod=30">3D で見る</a>
+            <a class="btn sm" href="studio.html?building=${encodeURIComponent(b.id)}#tools">検査・更新</a>
+            <a class="btn sm" href="studio.html?building=${encodeURIComponent(b.id)}#retake">撮り足し</a>
+            <a class="btn sm" href="progress.html?building=${encodeURIComponent(b.id)}">実行状況</a>
+          </div>
+        </article>`;
+    }).join("");
+  }
+
+  const gmlList = document.getElementById("gmlList");
+  const gmls = (ov.outputs && ov.outputs.gml) || {};
+  const lodKeys = ["30", "31", "32"];
+  gmlList.innerHTML = lodKeys.map(k => {
+    const info = gmls[k];
+    if (!info) return `<div class="gml-item"><b>LOD3.${k[1]}</b><div class="muted">未書き出し</div></div>`;
+    const dlHref = srv ? `/api/download/gml?lod=${k}` : `../${info.path}`;
+    return `
+      <div class="gml-item">
+        <div class="row" style="justify-content:space-between"><b>CityGML LOD${esc(info.lod)}</b><span class="chip ok">${info.size_kb} KB</span></div>
+        <div class="mono muted" style="margin:4px 0">${esc(info.name)}</div>
+        <div class="muted" style="font-size:12px;margin-bottom:8px">更新: ${esc(info.updated_at)}</div>
+        <div class="row">
+          <a class="btn sm" href="index.html?lod=${k}">ビューアで見る</a>
+          <a class="btn sm" href="${dlHref}" download>GML 保存</a>
+        </div>
+      </div>`;
+  }).join("") + `
+    <div class="gml-item">
+      <div class="row" style="justify-content:space-between"><b>3D Tiles（nusamai 変換）</b><span class="chip ${ov.outputs.tiles_ready ? "ok" : ""}">${ov.outputs.tiles_ready ? "変換済み" : "未変換"}</span></div>
+      <div class="muted" style="font-size:12.5px;margin:6px 0 8px">PLATEAU 公式の変換ツールで変換した 3D Tiles を CesiumJS で確認できます。</div>
+      <a class="btn sm" href="tiles.html">CesiumJS で確認</a>
+    </div>`;
+})();
+</script>
+</body>
+</html>

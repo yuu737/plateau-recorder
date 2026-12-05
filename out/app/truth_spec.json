@@ -1,0 +1,519 @@
+{
+ "schema": "plateau-recorder/truth-spec/1",
+ "building": "honbu",
+ "building_name": "本部棟",
+ "rule_doc": "docs/design/答え合わせ_決まり_12-01.md",
+ "generated_at": "2026-12-04T21:12:26",
+ "items": [
+  {
+   "code": "F1",
+   "section": "1. 正面（南・正面玄関の側）",
+   "title": "正面の柱間",
+   "priority": "★",
+   "how": "地面まで下りている柱型 2 本の、同じ側の縁から縁を 3 か所測り平均を出します。",
+   "kind": "length",
+   "fields": [
+    {
+     "key": "F1_pitch",
+     "label": "柱間",
+     "unit": "m",
+     "model_value": 5.3097,
+     "model_tol": 0.054,
+     "model_status": "measured",
+     "source_group": "measured",
+     "model_method": "タイルの周期 0.115429 m（メジャー 本部棟正面柱92cm：5.4→86.2 cm、7 枚） × 46 枚（PXL_20261103_042900775 で 1 枚ずつ印を付けて数えた：柱型の芯から芯のタイル枚数（3 階と 4 階の間の腰壁、柱間 3。1 枚ずつ目地に印：042900775 の正面化の y 1490–1496 の段で目地 2941→3613（柱型の芯 2942・3613）、042909968 の正面化の y 18"
+    }
+   ]
+  },
+  {
+   "code": "F2",
+   "section": "1. 正面（南・正面玄関の側）",
+   "title": "正面の柱型の幅",
+   "priority": "★",
+   "how": "地面の近くで柱型の左右の縁の間を 3 本測ります。",
+   "kind": "length",
+   "fields": [
+    {
+     "key": "F2_pier",
+     "label": "柱型の幅",
+     "unit": "m",
+     "model_value": 0.916,
+     "model_tol": 0.08,
+     "model_status": "estimated",
+     "source_group": "estimated",
+     "model_method": "測量係の参考値：柱型の幅 127 px ÷ 138.64 px/m（鎖の縮尺）＝0.916 m。メジャーの玄関の柱 91.7 cm と −0.1 %（壁の柱型と同じ型かは未確認なので measured にしない）。前 0.93 m（estimated、135.96 px/m）→ 0.916 m、差 −1.5 %"
+    }
+   ]
+  },
+  {
+   "code": "F3",
+   "section": "1. 正面（南・正面玄関の側）",
+   "title": "正面玄関の軒下",
+   "priority": "★",
+   "how": "軒の、面に沿った長さ（端から端）と壁からの出を測ります。",
+   "kind": "length",
+   "fields": [
+    {
+     "key": "F3_width",
+     "label": "長さ",
+     "unit": "m",
+     "model_value": 11.525,
+     "model_tol": 0.2,
+     "model_status": "estimated",
+     "source_group": "estimated",
+     "model_method": "1 本目の柱型の左の縁から 3 本目の柱型の右の縁まで（2 × 5.418 + 0.93）（K-203：前 11.76 m → 11.525 m、× 0.98002、鎖の縮尺に比例で直した）"
+    },
+    {
+     "key": "F3_depth",
+     "label": "出（奥行き）",
+     "unit": "m",
+     "model_value": 1.5,
+     "model_tol": 0.45,
+     "model_status": "estimated",
+     "source_group": "estimated",
+     "model_method": "見えていない。観察票 f6：引っ込みは柱型の幅（0.93 m）の 1〜2 倍（080542963 の斜めの目安）、中を取った"
+    }
+   ]
+  },
+  {
+   "code": "F4",
+   "section": "1. 正面（南・正面玄関の側）",
+   "title": "玄関の段",
+   "priority": "☆",
+   "how": "段の横の幅と、段全体の奥行きを測ります。",
+   "kind": "length",
+   "fields": [
+    {
+     "key": "F4_width",
+     "label": "幅",
+     "unit": "m",
+     "model_value": 1.568,
+     "model_tol": 0.3,
+     "model_status": "estimated",
+     "source_group": "estimated",
+     "model_method": "out/rectified/honbu/f6_042900775+042734715_stitched.jpg（135.96 px/m）で 段の幅（3 本目の柱型の左まで）（K-203：前 1.6 m → 1.568 m、× 0.98002、鎖の縮尺に比例で直した）"
+    },
+    {
+     "key": "F4_depth",
+     "label": "奥行き",
+     "unit": "m",
+     "model_value": 0.7,
+     "model_tol": 0.2,
+     "model_status": "estimated",
+     "source_group": "estimated",
+     "model_method": "見えていない。段 2 段 × 踏み面 0.35 m（080542963 の段の見え方から）"
+    }
+   ]
+  },
+  {
+   "code": "F5",
+   "section": "1. 正面（南・正面玄関の側）",
+   "title": "玄関前の植え込み（2 柱間目）",
+   "priority": "☆",
+   "how": "長さ・奥行き・地面からの縁の高さを測ります。",
+   "kind": "length",
+   "fields": [
+    {
+     "key": "F5_width",
+     "label": "長さ",
+     "unit": "m",
+     "model_value": 4.508,
+     "model_tol": 0.3,
+     "model_status": "estimated",
+     "source_group": "estimated",
+     "model_method": "out/rectified/honbu/f6_042900775+042734715_stitched.jpg（135.96 px/m）で 2 柱間の柱型の間（4.4 m）。検収係が recheck の右の縁（042909968 +0.30・042946748 +0.19 m）で 4.6 m に直した（K-203：前 4.6 m → 4.508 m、× 0.98002、鎖の縮尺に比例で直した）"
+    },
+    {
+     "key": "F5_depth",
+     "label": "奥行き",
+     "unit": "m",
+     "model_value": 0.8,
+     "model_tol": 0.25,
+     "model_status": "estimated",
+     "source_group": "estimated",
+     "model_method": "見えていない。段 2 段ほどの奥行きと見た（比率から）"
+    },
+    {
+     "key": "F5_height",
+     "label": "縁の高さ",
+     "unit": "m",
+     "model_value": 0.294,
+     "model_tol": 0.08,
+     "model_status": "estimated",
+     "source_group": "estimated",
+     "model_method": "観察票 f6：高さは段 2 段ほど（K-203：前 0.3 m → 0.294 m、× 0.98002、鎖の縮尺に比例で直した）"
+    }
+   ]
+  },
+  {
+   "code": "F6",
+   "section": "1. 正面（南・正面玄関の側）",
+   "title": "玄関前の植え込み（銘板の石側）",
+   "priority": "☆",
+   "how": "長さ・奥行きを測ります。",
+   "kind": "length",
+   "fields": [
+    {
+     "key": "F6_width",
+     "label": "長さ",
+     "unit": "m",
+     "model_value": 2.744,
+     "model_tol": 0.3,
+     "model_status": "estimated",
+     "source_group": "estimated",
+     "model_method": "out/rectified/honbu/f6_042900775+042734715_stitched.jpg（135.96 px/m）で 段の左の縁まで（K-203：前 2.8 m → 2.744 m、× 0.98002、鎖の縮尺に比例で直した）"
+    },
+    {
+     "key": "F6_depth",
+     "label": "奥行き",
+     "unit": "m",
+     "model_value": 1.2,
+     "model_tol": 0.35,
+     "model_status": "estimated",
+     "source_group": "estimated",
+     "model_method": "080542963 で植え込みの奥行きが幅の約 0.4（比率から）"
+    }
+   ]
+  },
+  {
+   "code": "F7",
+   "section": "1. 正面（南・正面玄関の側）",
+   "title": "銘板「名城大学 本部」の石",
+   "priority": "☆",
+   "how": "石の幅と高さを測ります。",
+   "kind": "length",
+   "fields": [
+    {
+     "key": "F7_width",
+     "label": "幅",
+     "unit": "m",
+     "model_value": 0.98,
+     "model_tol": 0.3,
+     "model_status": "estimated",
+     "source_group": "estimated",
+     "model_method": "out/rectified/honbu/f6_042900775+042734715_stitched.jpg（135.96 px/m）で 石の幅（手前に出ているので大きめに写る）（K-203：前 1.0 m → 0.98 m、× 0.98002、鎖の縮尺に比例で直した）"
+    },
+    {
+     "key": "F7_height",
+     "label": "高さ",
+     "unit": "m",
+     "model_value": 0.98,
+     "model_tol": 0.15,
+     "model_status": "estimated",
+     "source_group": "estimated",
+     "model_method": "recorder recheck（out/honbu/recheck/20261107_150933） で石の上端が 042900775 −0.21・042909968 −0.18・074357308 −0.21 m（042946748 −0.03）。設計係の 1.2 m（観察票 f6：1 階の高さの約 1/4）から 0.2 m 下げた（検収係）（K-203：前 1.0 m → 0.98 m、× 0.98002、鎖の縮尺に比例で直した）"
+    }
+   ]
+  },
+  {
+   "code": "F8",
+   "section": "1. 正面（南・正面玄関の側）",
+   "title": "南東の大階段",
+   "priority": "☆",
+   "how": "横の幅と、手前の段から一番上の段までの奥行きを測ります。",
+   "kind": "length",
+   "fields": [
+    {
+     "key": "F8_width",
+     "label": "幅",
+     "unit": "m",
+     "model_value": 10.653,
+     "model_tol": 0.5,
+     "model_status": "estimated",
+     "source_group": "estimated",
+     "model_method": "南東の角まで（観察票 f6：8〜9 柱間の前から角の外まで。角の外は敷地の物）（K-203：前 10.87 m → 10.653 m、× 0.98002、鎖の縮尺に比例で直した）"
+    },
+    {
+     "key": "F8_depth",
+     "label": "奥行き",
+     "unit": "m",
+     "model_value": 2.8,
+     "model_tol": 0.8,
+     "model_status": "estimated",
+     "source_group": "estimated",
+     "model_method": "段 8 段 × 踏み面 0.35 m（042721424 で踏み面が蹴上げの約 2.3 倍、比率から）"
+    }
+   ]
+  },
+  {
+   "code": "F9",
+   "section": "1. 正面（南・正面玄関の側）",
+   "title": "正面の全長",
+   "priority": "☆",
+   "how": "地面の線で南西の角から南東の角までをつないで測ります。",
+   "kind": "length",
+   "fields": [
+    {
+     "key": "F9_length",
+     "label": "全長",
+     "unit": "m",
+     "model_value": 49.72,
+     "model_tol": 1.5,
+     "model_status": "estimated",
+     "source_group": "estimated",
+     "model_method": "足元の辺の長さ（± は PLATEAU の許容 3% か 1 m の大きい方）"
+    }
+   ]
+  },
+  {
+   "code": "D1",
+   "section": "2. デッキ（2 階の歩廊・中庭側）",
+   "title": "デッキ側の柱間",
+   "priority": "★",
+   "how": "柱型 2 本の同じ側の縁から縁を 2 か所測ります。",
+   "kind": "length",
+   "fields": [
+    {
+     "key": "D1_pitch",
+     "label": "柱間",
+     "unit": "m",
+     "model_value": 5.408,
+     "model_tol": 0.25,
+     "model_status": "estimated",
+     "source_group": "estimated",
+     "model_method": "測量係の値"
+    }
+   ]
+  },
+  {
+   "code": "D2",
+   "section": "2. デッキ（2 階の歩廊・中庭側）",
+   "title": "デッキ側の柱型の幅",
+   "priority": "★",
+   "how": "柱型の左右の縁の間を 2 本測ります。",
+   "kind": "length",
+   "fields": [
+    {
+     "key": "D2_pier",
+     "label": "柱型の幅",
+     "unit": "m",
+     "model_value": 0.8,
+     "model_tol": 0.08,
+     "model_status": "estimated",
+     "source_group": "estimated",
+     "model_method": "recorder recheck（out/honbu/recheck/20261107_150933） で f8 の柱型の右の縁が 28 本の平均 −0.12 m、左の縁が 18 本の平均 +0.02 m（写真 7 枚）。設計係の 0.93 m（out/honbu/coverage_f8_photo.png で 柱型の幅（4・5 階の窓の間） 37 px × 1/40 m）から 0.13 m 細くした（検収係。data/reports/"
+    }
+   ]
+  },
+  {
+   "code": "D3",
+   "section": "2. デッキ（2 階の歩廊・中庭側）",
+   "title": "2 階のガラスの幅",
+   "priority": "★",
+   "how": "柱型と柱型の間のガラスの横幅を 2 か所測ります。",
+   "kind": "length",
+   "fields": [
+    {
+     "key": "D3_glass",
+     "label": "ガラス幅",
+     "unit": "m",
+     "model_value": 4.6,
+     "model_tol": 0.19,
+     "model_status": "estimated",
+     "source_group": "estimated",
+     "model_method": "柱間 5.408 − 柱型 0.80（検収係が recheck の柱型の縁で直した値）。設計係の読み out/honbu/coverage_f8_photo.png で 2 階の開口の幅（柱型の間） 178 px × 1/40 m（± は縮尺の許容 3%＋読み 0.05 m＝0.19）"
+    }
+   ]
+  },
+  {
+   "code": "W1",
+   "section": "3. 北の翼の西面（通用口のある側）",
+   "title": "西面の柱間",
+   "priority": "★",
+   "how": "2 か所測ります（つないだ回数 k も記録）。",
+   "kind": "length",
+   "fields": [
+    {
+     "key": "W1_pitch",
+     "label": "柱間",
+     "unit": "m",
+     "model_value": 6.145,
+     "model_tol": 0.22,
+     "model_status": "estimated",
+     "source_group": "estimated",
+     "model_method": "測量係の値"
+    }
+   ]
+  },
+  {
+   "code": "W2",
+   "section": "3. 北の翼の西面（通用口のある側）",
+   "title": "西面の柱型の幅",
+   "priority": "★",
+   "how": "2 本測ります。",
+   "kind": "length",
+   "fields": [
+    {
+     "key": "W2_pier",
+     "label": "柱型の幅",
+     "unit": "m",
+     "model_value": 0.87,
+     "model_tol": 0.06,
+     "model_status": "estimated",
+     "source_group": "estimated",
+     "model_method": "測量係の柱型の縁（043055592 の北西の角の柱型 1320.3〜1472.2 px ÷ 174.1 px/m）"
+    }
+   ]
+  },
+  {
+   "code": "W3",
+   "section": "3. 北の翼の西面（通用口のある側）",
+   "title": "1 階の窓（幅・高さ・下端）",
+   "priority": "★",
+   "how": "2 つの窓それぞれで幅・高さ・地面から窓下端までの高さを測ります。",
+   "kind": "length",
+   "fields": [
+    {
+     "key": "W3_width",
+     "label": "窓の幅",
+     "unit": "m",
+     "model_value": null,
+     "model_tol": null,
+     "model_status": "estimated",
+     "source_group": "estimated",
+     "model_method": "evidence_lod32.json f4 1階窓の s1-s0"
+    },
+    {
+     "key": "W3_height",
+     "label": "窓の高さ",
+     "unit": "m",
+     "model_value": null,
+     "model_tol": null,
+     "model_status": "estimated",
+     "source_group": "estimated",
+     "model_method": "evidence_lod32.json f4 1階窓の z1-z0"
+    },
+    {
+     "key": "W3_z0",
+     "label": "窓下端の高さ",
+     "unit": "m",
+     "model_value": null,
+     "model_tol": null,
+     "model_status": "estimated",
+     "source_group": "estimated",
+     "model_method": "evidence_lod32.json f4 1階窓の z0"
+    }
+   ]
+  },
+  {
+   "code": "W4",
+   "section": "3. 北の翼の西面（通用口のある側）",
+   "title": "通用口の前の鋼の段の板",
+   "priority": "☆",
+   "how": "幅と奥行きを測ります。",
+   "kind": "length",
+   "fields": [
+    {
+     "key": "W4_width",
+     "label": "幅",
+     "unit": "m",
+     "model_value": 2.0,
+     "model_tol": 0.4,
+     "model_status": "estimated",
+     "source_group": "estimated",
+     "model_method": "out/honbu/coverage_f4_photo.png で 戸の幅＋左右 72 px × 1/40 m（比率から）"
+    },
+    {
+     "key": "W4_depth",
+     "label": "奥行き",
+     "unit": "m",
+     "model_value": 0.8,
+     "model_tol": 0.25,
+     "model_status": "estimated",
+     "source_group": "estimated",
+     "model_method": "見えていない（比率から）"
+    }
+   ]
+  },
+  {
+   "code": "W5",
+   "section": "3. 北の翼の西面（通用口のある側）",
+   "title": "西面の全長",
+   "priority": "☆",
+   "how": "地面の線で角から角までつないで測ります。",
+   "kind": "length",
+   "fields": [
+    {
+     "key": "W5_length",
+     "label": "全長",
+     "unit": "m",
+     "model_value": 21.75,
+     "model_tol": 1.0,
+     "model_status": "estimated",
+     "source_group": "estimated",
+     "model_method": "足元の辺の長さ（± は PLATEAU の許容 3% か 1 m の大きい方）"
+    }
+   ]
+  },
+  {
+   "code": "H1",
+   "section": "4. 北端の外階段・階高",
+   "title": "北の翼の階高（外階段から）",
+   "priority": "★",
+   "how": "1 階分の段数と、5 段ぶんの段の高さを測ります（段数 × 段高さ）。",
+   "kind": "stairs",
+   "fields": [
+    {
+     "key": "H1_floor",
+     "label": "階高",
+     "unit": "m",
+     "model_value": 3.938,
+     "model_tol": 0.14,
+     "model_status": "estimated",
+     "source_group": "estimated",
+     "model_method": "測量係の値（北の翼の 2〜3 階）"
+    }
+   ]
+  },
+  {
+   "code": "S1",
+   "section": "4. 北端の外階段・階高",
+   "title": "北端の外階段の外形",
+   "priority": "★",
+   "how": "地面で面に沿った長さと、壁からの奥行きを測ります。",
+   "kind": "length",
+   "fields": [
+    {
+     "key": "S1_width",
+     "label": "長さ",
+     "unit": "m",
+     "model_value": 8.55,
+     "model_tol": 0.3,
+     "model_status": "estimated",
+     "source_group": "estimated",
+     "model_method": "PLATEAU の辺 f1（8.55 m）"
+    },
+    {
+     "key": "S1_depth",
+     "label": "奥行き",
+     "unit": "m",
+     "model_value": 2.72,
+     "model_tol": 0.3,
+     "model_status": "estimated",
+     "source_group": "estimated",
+     "model_method": "PLATEAU の辺 f2（2.72 m。観察票 f1：階段の出は f2 の幅と同じと読む）"
+    }
+   ]
+  },
+  {
+   "code": "H2",
+   "section": "5. 時間が余ったら",
+   "title": "南の翼の階高（中の階段から）",
+   "priority": "☆",
+   "how": "H1 と同じ数え方で段数と段の高さを測ります。",
+   "kind": "stairs",
+   "fields": [
+    {
+     "key": "H2_floor",
+     "label": "階高",
+     "unit": "m",
+     "model_value": 4.0473,
+     "model_tol": 0.17,
+     "model_status": "estimated",
+     "source_group": "estimated",
+     "model_method": "f6 の測量係の値（measured、鎖）を南の翼の塊（blocks[south_wing]）・棟の階高に配った。別の面・塊と同じと置く仮定の輪が入るので estimated（± は鎖の ± ＋ 仮定 3%）。前 4.13 m ±0.14（estimated、PLATEAU の辺の縮尺）→ 4.047 m、差 -2.0 %"
+    }
+   ]
+  }
+ ]
+}

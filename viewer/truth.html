@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PLATEAU Recorder — 実測・答え合わせ</title>
+<link rel="stylesheet" href="app.css">
+<style>
+  .item-card { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:14px 16px; margin-bottom:12px; }
+  .item-card.done { border-color:var(--g500); }
+  .item-card.skip { border-style:dashed; opacity:.85; }
+  .code-tag { display:inline-block; background:#f2c200; color:#2b2300; font-weight:700; font-size:13px; border-radius:6px; padding:1px 8px; margin-right:8px; font-variant-numeric:tabular-nums; }
+  .fld-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(120px, 1fr)); gap:8px; margin-top:8px; align-items:end; }
+  .fld-box { background:var(--card2); border:1px solid var(--line); border-radius:8px; padding:10px 12px; margin-top:8px; }
+  .fld-box label { display:flex; flex-direction:column; gap:2px; font-size:12px; color:var(--sub); }
+  .fld-box input[type="number"], .fld-box input[type="text"] { width:100%; padding:5px 8px; font-size:13.5px; }
+  .zbar { height:10px; border-radius:5px; background:var(--card2); border:1px solid var(--line); overflow:hidden; width:96px; display:inline-block; vertical-align:middle; }
+  .zbar span { display:block; height:100%; }
+  .verdict-box { padding:14px 16px; border-radius:var(--radius); border:1px solid var(--line); background:var(--card); margin-bottom:16px; }
+  .verdict-box h2 { margin:0 0 6px; font-size:18px; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <h1>実測・答え合わせ（確かさ ± の検証）</h1>
+      <p>巻尺で実際に測った値と、モデルが申告した値・±（1σ）を突き合わせ、付けた確かさが実際の食い違いと合っているかを判定します。</p>
+    </div>
+    <div class="row">
+      <button class="btn sm" id="btnSave" type="button">保存</button>
+      <button class="btn sm" id="btnCopyMd" type="button">Markdown でコピー</button>
+    </div>
+  </div>
+
+  <div class="tabs" id="modeTabs">
+    <button type="button" class="on" data-mode="sheet">1. 現場で測る（実測シート・モデル値非表示）</button>
+    <button type="button" data-mode="check">2. 答え合わせ（z 値・二項検定による判定）</button>
+  </div>
+
+  <!-- タブ 1：ブラインド実測シート -->
+  <div id="paneSheet">
+    <div class="notice">
+      <b>ブラインド記録モード：</b>測る人が答えを知らずに測るため、この画面ではモデルの値と ± を隠しています。
+      長さは <b>m（または cm を m に換算）</b>、2 回測って平均と差の半分を自動で巻尺の ± に反映します（決まり：1 回届く長さ ±0.5 cm、k 回つなぐ ±1.0 cm×√k、階段は段数×0.2 cm）。
+    </div>
+    <div id="saveStatus" class="muted" style="font-size:12.5px;margin-bottom:12px"></div>
+    <div id="sheetItems">読み込み中…</div>
+    <section class="panel" id="mdPreviewPanel" style="display:none">
+      <h2>Markdown 出力（`data/truth/実測_12-01.md` 用）</h2>
+      <textarea id="mdOut" rows="10" style="width:100%" class="mono"></textarea>
+    </section>
+  </div>
+
+  <!-- タブ 2：答え合わせ（z 値判定） -->
+  <div id="paneCheck" style="display:none">
+    <div class="notice warn">
+      <b>判定式（docs/design/答え合わせ_決まり_12-01.md）：</b>
+      <span class="mono">z = |測った値 − モデルの値| ÷ √(モデルの ±² ＋ 巻尺の ±²)</span>。
+      ± が正しければ 1σ 内（z ≤ 1）が約 68.3%、2σ 外（z > 2）は約 4.55% になります。二項分布（有意水準 5%）で「言い過ぎ」「控えめ」「合っていた」を判定します。
+    </div>
+    <div id="verdictArea"></div>
+    <section class="panel">
+      <h2>項目ごとの z 値とモデル固定値（本部棟）</h2>
+      <div style="overflow:auto">
+        <table class="tbl" id="checkTable">
+          <thead>
+            <tr>
+              <th>番号</th>
+              <th>項目</th>
+              <th>区分</th>
+              <th class="num">実測 (m)</th>
+              <th class="num">巻尺 ±</th>
+              <th class="num">モデル (m)</th>
+              <th class="num">モデル ±</th>
+              <th class="num">差 (m)</th>
+              <th class="num">z</th>
+              <th>判定帯</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script src="app.js"></script>
+<script>
+(async () => {
+  const { esc, mountNav, fetchJson } = window.PRApp;
+  const srv = await mountNav("truth");
+  const LS_KEY = "plateau_recorder_truth_v1";
+
+  let spec = null;
+  let measurements = {};
+
+  // 仕様と保存済みデータの読み込み（ローカルサーバ優先 → 静的 JSON + localStorage）
+  if (srv) {
+    const r = await fetchJson("/api/truth");
+    if (r.ok) {
+      spec = r.data.spec;
+      measurements = r.data.measurements || {};
+    }
+  }
+  if (!spec) {
+    const r = await fetchJson("../out/app/truth_spec.json");
+    if (r.ok) spec = r.data;
+    try {
+      const raw = localStorage.getItem(LS_KEY);
+      if (raw) measurements = JSON.parse(raw) || {};
+    } catch {}
+  }
+  if (!spec) {
+    document.getElementById("sheetItems").innerHTML = `<div class="notice err">実測仕様（out/app/truth_spec.json）が読めませんでした。</div>`;
+    return;
+  }
+
+  // 二項分布 P(X >= k)（app_data.py と同一）
+  function comb(n, k) {
+    if (k < 0 || k > n) return 0;
+    let res = 1;
+    for (let i = 1; i <= Math.min(k, n - k); i++) res = res * (n - i + 1) / i;
+    return res;
+  }
+  function binomSf(k, n, p) {
+    if (n <= 0 || k <= 0) return 1;
+    if (k > n) return 0;
+    let s = 0;
+    for (let i = k; i <= n; i++) s += comb(n, i) * Math.pow(p, i) * Math.pow(1 - p, n - i);
+    return s;
+  }
+  function calcTapeSigma(m, kind) {
+    const base = kind === "stairs"
+      ? (Math.max(1, Number(m.steps) || 24) * 0.002)
+      : ((Math.max(1, Number(m.k) || 1) === 1) ? 0.005 : 0.01 * Math.sqrt(Math.max(1, Number(m.k) || 1)));
+    const reads = [m.read1, m.read2, m.read3].map(Number).filter(v => Number.isFinite(v) && v > 0);
+    if (reads.length >= 2) {
+      return Math.max(base, (Math.max(...reads) - Math.min(...reads)) / 2);
+    }
+    return base;
+  }
+  function calcMeasuredValue(m) {
+    const reads = [m.read1, m.read2, m.read3].map(Number).filter(v => Number.isFinite(v) && v > 0);
+    if (reads.length) return reads.reduce((a, b) => a + b, 0) / reads.length;
+    const v = Number(m.value);
+    return (Number.isFinite(v) && v > 0) ? v : null;
+  }
+
+  function evaluateLocal() {
+    const rows = [];
+    for (const it of (spec.items || [])) {
+      const kind = it.kind || "length";
+      for (const f of (it.fields || [])) {
+        const m = measurements[f.key] || {};
+        const skipped = !!m.skipped;
+        const meas = calcMeasuredValue(m);
+        const tTol = meas != null ? calcTapeSigma(m, kind) : null;
+        const mv = f.model_value, mt = f.model_tol;
+        let diff = null, z = null, band = null;
+        if (!skipped && meas != null && mv != null && mt != null && tTol != null) {
+          const combSig = Math.hypot(mt, tTol);
+          diff = meas - mv;
+          z = combSig > 0 ? Math.abs(diff) / combSig : null;
+          if (z != null) band = z <= 1 ? "1sigma" : (z <= 2 ? "2sigma" : "out2sigma");
+        }
+        rows.push({
+          code: it.code, key: f.key, title: it.title, label: f.label,
+          source_group: f.source_group || "estimated",
+          skipped, skip_reason: m.skip_reason || "", def_mismatch: !!m.def_mismatch,
+          measured: meas, tape_tol: tTol, model_value: mv, model_tol: mt,
+          diff, z, band, note: m.note || "",
+        });
+      }
+    }
+    const summarize = subset => {
+      const valid = subset.filter(r => r.z != null);
+      const n = valid.length;
+      const in1 = valid.filter(r => r.band === "1sigma").length;
+      const in2 = valid.filter(r => r.band === "1sigma" || r.band === "2sigma").length;
+      const out2 = valid.filter(r => r.band === "out2sigma").length;
+      const pOver = n ? binomSf(out2, n, 0.0455) : 1;
+      const pUnder = n ? binomSf(in1, n, 0.6827) : 1;
+      let verdict = "まだ実測値がありません", code = "empty";
+      if (n > 0) {
+        if (out2 > 0 && pOver < 0.05) { verdict = "± が小さすぎる（言い過ぎ）"; code = "too_small"; }
+        else if (in1 > 0 && pUnder < 0.05) { verdict = "± が大きすぎる（控えめ）"; code = "too_large"; }
+        else { verdict = "測った範囲では、± は実際の食い違いと合っていた"; code = "calibrated"; }
+      }
+      return { n, in_1sigma: in1, in_2sigma: in2, out_2sigma: out2,
+        pct_1sigma: n ? +(100 * in1 / n).toFixed(1) : 0,
+        pct_2sigma: n ? +(100 * in2 / n).toFixed(1) : 0,
+        p_too_small: +pOver.toFixed(4), p_too_large: +pUnder.toFixed(4),
+        verdict_code: code, verdict };
+    };
+    return {
+      overall: summarize(rows),
+      measured: summarize(rows.filter(r => r.source_group === "measured")),
+      estimated: summarize(rows.filter(r => r.source_group !== "measured")),
+      excl: summarize(rows.filter(r => !r.def_mismatch)),
+      rows,
+    };
+  }
+
+  function persistLocal() {
+    try { localStorage.setItem(LS_KEY, JSON.stringify(measurements)); } catch {}
+  }
+
+  async function saveAll() {
+    persistLocal();
+    const st = document.getElementById("saveStatus");
+    if (srv) {
+      const r = await fetchJson("/api/truth", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ measurements }),
+      });
+      st.textContent = r.ok ? `サーバ（data/truth/app_measurements.json）に保存しました（${r.data.updated_at}）` : `保存エラー: ${r.data.error}`;
+    } else {
+      st.textContent = `ブラウザ（localStorage）に保存しました（${new Date().toLocaleTimeString()}）`;
+    }
+  }
+
+  function renderSheet() {
+    const box = document.getElementById("sheetItems");
+    let curSec = "";
+    const parts = [];
+    for (const it of (spec.items || [])) {
+      if (it.section !== curSec) {
+        curSec = it.section;
+        parts.push(`<h2 style="font-size:17px;margin:20px 0 8px">${esc(curSec)}</h2>`);
+      }
+      const flds = (it.fields || []).map(f => {
+        const m = measurements[f.key] || {};
+        const avg = calcMeasuredValue(m);
+        const sig = avg != null ? calcTapeSigma(m, it.kind) : null;
+        return `
+          <div class="fld-box" data-key="${esc(f.key)}" data-kind="${esc(it.kind || "length")}">
+            <div class="row" style="justify-content:space-between;margin-bottom:4px">
+              <b>${esc(f.label)} <span class="mono muted" style="font-size:11.5px">${esc(f.key)}</span></b>
+              <span class="mono muted" data-calc>${avg != null ? `平均 ${avg.toFixed(3)} m ± ${(sig*100).toFixed(1)} cm` : "未入力"}</span>
+            </div>
+            <div class="fld-grid">
+              <label>1 回目 (m)<input type="number" step="0.001" data-f="read1" value="${esc(m.read1 ?? "")}" placeholder="例: 5.310"></label>
+              <label>2 回目 (m)<input type="number" step="0.001" data-f="read2" value="${esc(m.read2 ?? "")}" placeholder="例: 5.315"></label>
+              <label>${it.kind === "stairs" ? "段数 (段)" : "つないだ回数 k"}
+                <input type="number" min="1" step="1" data-f="${it.kind === "stairs" ? "steps" : "k"}" value="${esc(it.kind === "stairs" ? (m.steps ?? 24) : (m.k ?? 1))}">
+              </label>
+              <label>メモ・測れず理由<input type="text" data-f="note" value="${esc(m.note ?? "")}" placeholder="場所やメモ"></label>
+            </div>
+            <div class="row" style="margin-top:6px;font-size:12.5px">
+              <label class="row"><input type="checkbox" data-f="skipped" ${m.skipped ? "checked" : ""}> 測れず（外さず残す）</label>
+              <label class="row"><input type="checkbox" data-f="def_mismatch" ${m.def_mismatch ? "checked" : ""}> 定義の食い違い印</label>
+            </div>
+          </div>`;
+      }).join("");
+      parts.push(`
+        <article class="item-card">
+          <div><span class="code-tag">${esc(it.code)}</span><b>${esc(it.title)}</b> <span class="chip">${esc(it.priority)}</span></div>
+          <div class="muted" style="font-size:13px;margin-top:4px">${esc(it.how)}</div>
+          ${flds}
+        </article>`);
+    }
+    box.innerHTML = parts.join("");
+
+    box.querySelectorAll(".fld-box").forEach(el => {
+      const key = el.dataset.key, kind = el.dataset.kind;
+      const update = () => {
+        const m = measurements[key] || {};
+        el.querySelectorAll("[data-f]").forEach(inp => {
+          const fk = inp.dataset.f;
+          m[fk] = inp.type === "checkbox" ? inp.checked : (inp.value === "" ? "" : inp.value);
+        });
+        measurements[key] = m;
+        persistLocal();
+        const avg = calcMeasuredValue(m);
+        const sig = avg != null ? calcTapeSigma(m, kind) : null;
+        el.querySelector("[data-calc]").textContent = avg != null
+          ? `平均 ${avg.toFixed(3)} m ± ${(sig * 100).toFixed(1)} cm`
+          : (m.skipped ? "測れず" : "未入力");
+      };
+      el.querySelectorAll("[data-f]").forEach(inp => inp.addEventListener("input", update));
+    });
+  }
+
+  function renderCheck() {
+    const ev = evaluateLocal();
+    const o = ev.overall, gm = ev.measured, ge = ev.estimated;
+    const vCls = o.verdict_code === "calibrated" ? "ok" : o.verdict_code === "empty" ? "" : "warn";
+    document.getElementById("verdictArea").innerHTML = `
+      <div class="verdict-box">
+        <div class="row" style="justify-content:space-between">
+          <h2>判定：${esc(o.verdict)}</h2>
+          <span class="chip ${vCls}">比べた件数: ${o.n} 件</span>
+        </div>
+        <div class="kpis" style="margin:10px 0 0">
+          <div class="kpi"><div class="lbl">1σ の内（期待 68.3%）</div><div class="val">${o.in_1sigma} / ${o.n} <small style="font-size:14px">(${o.pct_1sigma}%)</small></div><div class="sub">控えめ検定 p = ${o.p_too_large}</div></div>
+          <div class="kpi"><div class="lbl">2σ の内（期待 95.4%）</div><div class="val">${o.in_2sigma} / ${o.n} <small style="font-size:14px">(${o.pct_2sigma}%)</small></div><div class="sub">2σ 外: ${o.out_2sigma} 件 (言い過ぎ p = ${o.p_too_small})</div></div>
+          <div class="kpi"><div class="lbl">写真実測（measured）</div><div class="val">${gm.in_1sigma}/${gm.n}</div><div class="sub">2σ内 ${gm.in_2sigma}/${gm.n}・${esc(gm.verdict_code)}</div></div>
+          <div class="kpi"><div class="lbl">推定（estimated）</div><div class="val">${ge.in_1sigma}/${ge.n}</div><div class="sub">2σ内 ${ge.in_2sigma}/${ge.n}・${esc(ge.verdict_code)}</div></div>
+        </div>
+      </div>`;
+
+    const tbody = document.querySelector("#checkTable tbody");
+    tbody.innerHTML = ev.rows.map(r => {
+      const bHtml = r.skipped ? `<span class="chip">測れず</span>`
+        : r.band === "1sigma" ? `<span class="chip ok">1σ 内</span>`
+        : r.band === "2sigma" ? `<span class="chip warn">2σ 内</span>`
+        : r.band === "out2sigma" ? `<span class="chip err">2σ 外</span>`
+        : `<span class="muted">—</span>`;
+      const zPct = r.z != null ? Math.min(100, Math.round(r.z / 3 * 100)) : 0;
+      const zCol = r.band === "1sigma" ? "var(--g500)" : r.band === "2sigma" ? "var(--g2500)" : "var(--gout)";
+      return `<tr>
+        <td><b>${esc(r.code)}</b></td>
+        <td>${esc(r.title)} <span class="muted">/ ${esc(r.label)}</span></td>
+        <td><span class="chip ${r.source_group === "measured" ? "info" : ""}">${esc(r.source_group)}</span></td>
+        <td class="num">${r.measured != null ? r.measured.toFixed(3) : "—"}</td>
+        <td class="num">${r.tape_tol != null ? "±" + r.tape_tol.toFixed(3) : "—"}</td>
+        <td class="num">${r.model_value != null ? r.model_value.toFixed(3) : "—"}</td>
+        <td class="num">${r.model_tol != null ? "±" + r.model_tol.toFixed(3) : "—"}</td>
+        <td class="num">${r.diff != null ? (r.diff >= 0 ? "+" : "") + r.diff.toFixed(3) : "—"}</td>
+        <td class="num">${r.z != null ? `<b>${r.z.toFixed(2)}</b> <span class="zbar"><span style="width:${zPct}%;background:${zCol}"></span></span>` : "—"}</td>
+        <td>${bHtml}</td>
+      </tr>`;
+    }).join("");
+  }
+
+  // タブ切り替え
+  document.querySelectorAll("#modeTabs button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#modeTabs button").forEach(x => x.classList.remove("on"));
+      btn.classList.add("on");
+      const m = btn.dataset.mode;
+      document.getElementById("paneSheet").style.display = m === "sheet" ? "block" : "none";
+      document.getElementById("paneCheck").style.display = m === "check" ? "block" : "none";
+      if (m === "check") renderCheck();
+    });
+  });
+
+  document.getElementById("btnSave").onclick = saveAll;
+  document.getElementById("btnCopyMd").onclick = async () => {
+    const lines = ["# 実測の記録（PLATEAU Recorder）", ""];
+    for (const it of (spec.items || [])) {
+      for (const f of (it.fields || [])) {
+        const m = measurements[f.key] || {};
+        const avg = calcMeasuredValue(m);
+        if (!m.skipped && avg == null && !m.note) continue;
+        const sig = avg != null ? calcTapeSigma(m, it.kind) : null;
+        lines.push(`- **${it.code} ${it.title}（${f.label}）**: ` +
+          (m.skipped ? `測れず` : `${avg.toFixed(3)} m ± ${(sig * 100).toFixed(1)} cm（1回目:${m.read1 || "—"} / 2回目:${m.read2 || "—"}）`) +
+          (m.note ? ` — ${m.note}` : ""));
+      }
+    }
+    const md = lines.join("\n") + "\n";
+    document.getElementById("mdPreviewPanel").style.display = "block";
+    document.getElementById("mdOut").value = md;
+    try { await navigator.clipboard.writeText(md); document.getElementById("saveStatus").textContent = "Markdown をクリップボードにコピーしました。"; } catch {}
+  };
+
+  renderSheet();
+})();
+</script>
+</body>
+</html>

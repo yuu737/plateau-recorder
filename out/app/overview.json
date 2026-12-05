@@ -1,0 +1,424 @@
+{
+ "schema": "plateau-recorder/overview/1",
+ "generated_at": "2026-12-04T21:12:26",
+ "campus": "tempaku",
+ "campus_label": "名城大学 天白キャンパス",
+ "campuses": [
+  {
+   "campus": "tempaku",
+   "university": "名城大学",
+   "campus_name": "天白キャンパス",
+   "label": "名城大学 天白キャンパス",
+   "buildings_in_site": 69,
+   "built": true,
+   "targets": [
+    "honbu",
+    "tower75",
+    "library",
+    "kyotsu-minami"
+   ],
+   "has_bbox": false,
+   "crs_epsg": 6675
+  }
+ ],
+ "totals": {
+  "buildings": 4,
+  "closed_ok": 4,
+  "windows": {
+   "500": 56,
+   "1000": 71,
+   "2500": 80,
+   "2500外": 336,
+   "不明": 0,
+   "total": 543,
+   "pct_500": 10.3,
+   "pct_1000": 23.4,
+   "pct_2500": 38.1
+  },
+  "retake_windows": 5,
+  "retake_requests": 3
+ },
+ "outputs": {
+  "gml": {
+   "30": {
+    "lod": "3.0",
+    "path": "out/lod3/dataset_lod30/udx/bldg/52365768_bldg_6697_op.gml",
+    "name": "52365768_bldg_6697_op.gml",
+    "size_kb": 6695.4,
+    "updated_at": "2026-12-02T11:53:01"
+   },
+   "31": {
+    "lod": "3.1",
+    "path": "out/lod3/dataset_lod31/udx/bldg/52365768_bldg_6697_op.gml",
+    "name": "52365768_bldg_6697_op.gml",
+    "size_kb": 6945.2,
+    "updated_at": "2026-12-02T11:53:22"
+   },
+   "32": {
+    "lod": "3.2",
+    "path": "out/lod3/dataset_lod32/udx/bldg/52365768_bldg_6697_op.gml",
+    "name": "52365768_bldg_6697_op.gml",
+    "size_kb": 8877.3,
+    "updated_at": "2026-12-02T11:53:41"
+   }
+  },
+  "tiles_ready": true,
+  "flow_ready": true
+ },
+ "buildings": [
+  {
+   "id": "honbu",
+   "name": "本部棟",
+   "has_json": true,
+   "plateau_gml_id": "bldg_05e6cc71-7768-43d3-9af5-3ba5663c44c8",
+   "faces": [
+    "f0",
+    "f1",
+    "f2",
+    "f3",
+    "f4",
+    "f5",
+    "f6",
+    "f7",
+    "f8"
+   ],
+   "faces_count": 9,
+   "photos_count": 121,
+   "registered_count": 42,
+   "tape_count": 17,
+   "gaiheki_faces": [
+    "f4",
+    "f6",
+    "f8"
+   ],
+   "facade_views_faces": [
+    "f0",
+    "f2",
+    "f4",
+    "f5",
+    "f6",
+    "f7",
+    "f8"
+   ],
+   "facade_final_faces": [
+    "f0",
+    "f2",
+    "f4",
+    "f5",
+    "f6",
+    "f7",
+    "f8"
+   ],
+   "window_grades": {
+    "500": 52,
+    "1000": 47,
+    "2500": 19,
+    "2500外": 0,
+    "不明": 0,
+    "total": 118,
+    "pct_500": 44.1,
+    "pct_1000": 83.9,
+    "pct_2500": 100.0
+   },
+   "openings_placed": 118,
+   "volume_m3": 23822.9,
+   "closed": true,
+   "unmatched_edges": 0,
+   "window_source": {
+    "mode": "photos",
+    "photo_faces": [
+     {
+      "face": "f6",
+      "windows": 48
+     }
+    ],
+    "min_photos": 2
+   },
+   "retake": {
+    "made_at": "2026-12-04T02:03:07",
+    "missing_windows": 2,
+    "requests_count": 1,
+    "faces_checked": 3
+   },
+   "slip": null,
+   "stages": {
+    "photos": "done",
+    "registered": "done",
+    "gaiheki": "done",
+    "facade": "done",
+    "lod3": "done",
+    "closed": "done"
+   },
+   "thumb": null
+  },
+  {
+   "id": "tower75",
+   "name": "タワー75",
+   "has_json": true,
+   "plateau_gml_id": "bldg_89288d72-791f-424c-aadd-fb81a2ef906f",
+   "faces": [
+    "f0",
+    "f1",
+    "f2",
+    "f3",
+    "f4",
+    "f5",
+    "f6",
+    "f7",
+    "f8",
+    "f9",
+    "f10",
+    "f11",
+    "f12",
+    "f13",
+    "f14",
+    "f15",
+    "f16",
+    "f17",
+    "f18",
+    "f19",
+    "f20"
+   ],
+   "faces_count": 21,
+   "photos_count": 142,
+   "registered_count": 73,
+   "tape_count": 7,
+   "gaiheki_faces": [],
+   "facade_views_faces": [
+    "f1",
+    "f10",
+    "f11",
+    "f13",
+    "f14",
+    "f15",
+    "f2",
+    "f3",
+    "f4",
+    "f5",
+    "f6",
+    "f7",
+    "f8",
+    "f9"
+   ],
+   "facade_final_faces": [
+    "f0",
+    "f1",
+    "f10",
+    "f11",
+    "f12",
+    "f13",
+    "f14",
+    "f15",
+    "f16",
+    "f19",
+    "f2",
+    "f20",
+    "f3",
+    "f4",
+    "f5",
+    "f6",
+    "f7",
+    "f8",
+    "f9"
+   ],
+   "window_grades": {
+    "500": 0,
+    "1000": 1,
+    "2500": 15,
+    "2500外": 286,
+    "不明": 0,
+    "total": 302,
+    "pct_500": 0.0,
+    "pct_1000": 0.3,
+    "pct_2500": 5.3
+   },
+   "openings_placed": 308,
+   "volume_m3": 103477.4,
+   "closed": true,
+   "unmatched_edges": 0,
+   "window_source": {
+    "mode": "photos",
+    "photo_faces": [],
+    "min_photos": 2
+   },
+   "retake": null,
+   "slip": null,
+   "stages": {
+    "photos": "done",
+    "registered": "done",
+    "gaiheki": "none",
+    "facade": "done",
+    "lod3": "done",
+    "closed": "done"
+   },
+   "thumb": null
+  },
+  {
+   "id": "library",
+   "name": "名城大学付属図書館",
+   "has_json": true,
+   "plateau_gml_id": "bldg_feae3e15-dd53-4b4a-8f30-bb05525d15e3",
+   "faces": [
+    "f0",
+    "f1",
+    "f2",
+    "f3"
+   ],
+   "faces_count": 4,
+   "photos_count": 96,
+   "registered_count": 45,
+   "tape_count": 12,
+   "gaiheki_faces": [
+    "f1"
+   ],
+   "facade_views_faces": [
+    "f0",
+    "f1",
+    "f2",
+    "f3"
+   ],
+   "facade_final_faces": [
+    "f0",
+    "f1",
+    "f2",
+    "f3"
+   ],
+   "window_grades": {
+    "500": 4,
+    "1000": 23,
+    "2500": 39,
+    "2500外": 34,
+    "不明": 0,
+    "total": 100,
+    "pct_500": 4.0,
+    "pct_1000": 27.0,
+    "pct_2500": 66.0
+   },
+   "openings_placed": 103,
+   "volume_m3": 49162.5,
+   "closed": true,
+   "unmatched_edges": 0,
+   "window_source": {
+    "mode": "photos",
+    "photo_faces": [],
+    "min_photos": 2
+   },
+   "retake": {
+    "made_at": "2026-12-04T02:03:08",
+    "missing_windows": 3,
+    "requests_count": 2,
+    "faces_checked": 1
+   },
+   "slip": null,
+   "stages": {
+    "photos": "done",
+    "registered": "done",
+    "gaiheki": "done",
+    "facade": "done",
+    "lod3": "done",
+    "closed": "done"
+   },
+   "thumb": null
+  },
+  {
+   "id": "kyotsu-minami",
+   "name": "共通講義棟南",
+   "has_json": true,
+   "plateau_gml_id": "bldg_f8e12e3c-913b-4ee1-926c-bec978e8ef65",
+   "faces": [
+    "f0",
+    "f1",
+    "f2",
+    "f3",
+    "f4",
+    "f5",
+    "f6",
+    "f7",
+    "f8",
+    "f9",
+    "f10",
+    "f11",
+    "f12",
+    "f13",
+    "f14",
+    "f15",
+    "f16",
+    "f17",
+    "f18",
+    "f19"
+   ],
+   "faces_count": 20,
+   "photos_count": 34,
+   "registered_count": 18,
+   "tape_count": 4,
+   "gaiheki_faces": [],
+   "facade_views_faces": [
+    "f0",
+    "f1",
+    "f10",
+    "f11",
+    "f12",
+    "f13",
+    "f17",
+    "f18",
+    "f19",
+    "f2",
+    "f3",
+    "f4",
+    "f5",
+    "f6",
+    "f8"
+   ],
+   "facade_final_faces": [
+    "f0",
+    "f1",
+    "f10",
+    "f11",
+    "f12",
+    "f13",
+    "f15",
+    "f17",
+    "f18",
+    "f19",
+    "f2",
+    "f3",
+    "f4",
+    "f5",
+    "f6",
+    "f8",
+    "f9"
+   ],
+   "window_grades": {
+    "500": 0,
+    "1000": 0,
+    "2500": 7,
+    "2500外": 16,
+    "不明": 0,
+    "total": 23,
+    "pct_500": 0.0,
+    "pct_1000": 0.0,
+    "pct_2500": 30.4
+   },
+   "openings_placed": 23,
+   "volume_m3": 62233.0,
+   "closed": true,
+   "unmatched_edges": 0,
+   "window_source": {
+    "mode": "photos",
+    "photo_faces": [],
+    "min_photos": 2
+   },
+   "retake": null,
+   "slip": null,
+   "stages": {
+    "photos": "done",
+    "registered": "done",
+    "gaiheki": "none",
+    "facade": "done",
+    "lod3": "done",
+    "closed": "done"
+   },
+   "thumb": null
+  }
+ ]
+}

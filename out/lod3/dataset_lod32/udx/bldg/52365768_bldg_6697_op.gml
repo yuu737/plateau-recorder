@@ -2,15 +2,47 @@
 <core:CityModel xmlns:core="http://www.opengis.net/citygml/2.0" xmlns:bldg="http://www.opengis.net/citygml/building/2.0" xmlns:gml="http://www.opengis.net/gml" xmlns:gen="http://www.opengis.net/citygml/generics/2.0" xmlns:app="http://www.opengis.net/citygml/appearance/2.0" xmlns:uro="https://www.geospatial.jp/iur/uro/3.1" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://www.geospatial.jp/iur/urf/3.1 ../../schemas/iur/urf/3.1/urbanFunction.xsd  https://www.geospatial.jp/iur/uro/3.1 ../../schemas/iur/uro/3.1/urbanObject.xsd  http://www.opengis.net/citygml/2.0 http://schemas.opengis.net/citygml/2.0/cityGMLBase.xsd http://www.opengis.net/citygml/landuse/2.0 http://schemas.opengis.net/citygml/landuse/2.0/landUse.xsd  http://www.opengis.net/citygml/building/2.0 http://schemas.opengis.net/citygml/building/2.0/building.xsd  http://www.opengis.net/citygml/transportation/2.0 http://schemas.opengis.net/citygml/transportation/2.0/transportation.xsd  http://www.opengis.net/citygml/generics/2.0 http://schemas.opengis.net/citygml/generics/2.0/generics.xsd  http://www.opengis.net/citygml/relief/2.0 http://schemas.opengis.net/citygml/relief/2.0/relief.xsd  http://www.opengis.net/citygml/cityobjectgroup/2.0 http://schemas.opengis.net/citygml/cityobjectgroup/2.0/cityObjectGroup.xsd  http://www.opengis.net/gml http://schemas.opengis.net/gml/3.1.1/base/gml.xsd http://www.opengis.net/citygml/appearance/2.0 http://schemas.opengis.net/citygml/appearance/2.0/appearance.xsd ">
   <core:cityObjectMember>
     <bldg:Building gml:id="bldg_05e6cc71-7768-43d3-9af5-3ba5663c44c8">
+      <gml:name>本部棟</gml:name>
       <core:creationDate>2021-03-26</core:creationDate>
       <gen:stringAttribute name="LOD3の精度の物差し">
-        <gen:value>各地物の「精度.等級」は、棟 JSON の値の ± を σ×2 の幅とみなし（σ = ± × 0.5。棟の記録の ± は物差しの許容を積んだ幅で、標準偏差ではない）、作業規程の準則の地図情報レベルの標準偏差（PLATEAU 標準製品仕様書 6.3.3：500＝水平 0.25 m・標高 0.25 m、1000＝0.70・0.33、2500＝1.75・0.66）と比べたもの。水平と標高の悪い方を採る。棟の記録の窓は柱割り・幅・上下端の ± を縁の位置に伝えた値。写真から出した窓は、写真 1 枚ずつ面に正面化して縁を測り、写真どうしのばらつきから出した σ。建物の中での位置の確かさであり、地図上の位置は PLATEAU の足元（地図情報レベル 2500）に従う。屋上・底の輪郭も足元に従うので 2500 より良くならない。± が実際に当たるか（独立に測った正解が ± に入る割合）はまだ確かめていない。</gen:value>
+        <gen:value>各地物の「精度.等級」は、棟 JSON の値の ± を σ×2 の幅とみなし（σ = ± × 0.5。棟の記録の ± は物差しの許容を積んだ幅で、標準偏差ではない）、作業規程の準則の地図情報レベルの標準偏差（PLATEAU 標準製品仕様書 6.3.3：500＝水平 0.25 m・標高 0.25 m、1000＝0.70・0.33、2500＝1.75・0.66）と比べたもの。水平と標高の悪い方を採る。棟の記録の窓は柱割り・幅・上下端の ± を縁の位置に伝えた値。写真から出した窓は、写真 1 枚ずつ面に正面化して縁を測り、写真どうしのばらつきに、面の縮尺の幅（柱割りの原点からの距離 × 縮尺の ± の割合）を足した σ。建物の中での位置の確かさであり、地図上の位置は PLATEAU の足元（地図情報レベル 2500）に従う。屋上・底の輪郭も足元に従うので 2500 より良くならない。± が実際に当たるか（独立に測った正解が ± に入る割合）はまだ確かめていない。</gen:value>
       </gen:stringAttribute>
       <gen:stringAttribute name="LOD3の等級の内訳">
-        <gen:value>{"installation": {"500": 12, "1000": 9, "2500": 2, "2500外": 2, "不明": 1}, "wall": {"500": 5, "1000": 10, "2500": 6, "不明": 12}, "window": {"500": 55, "1000": 49, "2500": 20}, "roof": {"2500": 2, "2500外": 1}, "ground": {"2500": 2}, "floor": {"1000": 2, "不明": 1}, "ceiling": {"500": 1, "1000": 3, "不明": 1}}</gen:value>
+        <gen:value>{"installation": {"500": 12, "1000": 9, "2500": 2, "2500外": 2, "不明": 1}, "wall": {"500": 5, "1000": 10, "2500": 6, "不明": 12}, "window": {"500": 51, "1000": 53, "2500": 20}, "roof": {"2500": 2, "2500外": 1}, "ground": {"2500": 2}, "floor": {"1000": 2, "不明": 1}, "ceiling": {"500": 1, "1000": 3, "不明": 1}}</gen:value>
+      </gen:stringAttribute>
+      <gen:stringAttribute name="名称.出どころ">
+        <gen:value>Web で確認</gen:value>
+      </gen:stringAttribute>
+      <gen:stringAttribute name="名称.根拠">
+        <gen:value>https://www.meijo-u.ac.jp/about/campus/tempaku.html</gen:value>
+      </gen:stringAttribute>
+      <gen:stringAttribute name="名称.引用">
+        <gen:value>本部棟</gen:value>
+      </gen:stringAttribute>
+      <gen:stringAttribute name="名称.照合">
+        <gen:value>引用をページの原文と照合して一致（2026-11-29T22:37:01、ページの sha256 67e61d454dd4）</gen:value>
+      </gen:stringAttribute>
+      <gen:stringAttribute name="名称.メモ">
+        <gen:value>天白キャンパスのページの施設の一覧。写真の看板「名城大学 本部」「入学センター」と合う（docs/試行_構造と名称_11-19.md）</gen:value>
+      </gen:stringAttribute>
+      <gen:stringAttribute name="建築年.出どころ">
+        <gen:value>Web で確認</gen:value>
+      </gen:stringAttribute>
+      <gen:stringAttribute name="建築年.根拠">
+        <gen:value>https://www.meijo-u.ac.jp/100th/history/</gen:value>
+      </gen:stringAttribute>
+      <gen:stringAttribute name="建築年.引用">
+        <gen:value>名城大学本部棟竣工</gen:value>
+      </gen:stringAttribute>
+      <gen:stringAttribute name="建築年.照合">
+        <gen:value>引用をページの原文と照合して一致（2026-11-29T22:37:01、ページの sha256 afe59e6ad56d）</gen:value>
+      </gen:stringAttribute>
+      <gen:stringAttribute name="建築年.メモ">
+        <gen:value>大学の年表の 1985 年の行。Wikipedia の「1965 年 本部棟完成」は建て替え前の 2 階建ての本部館で、別の建物（docs/試行_建築年_本部棟_11-19.md）</gen:value>
       </gen:stringAttribute>
       <bldg:class codeSpace="../../codelists/Building_class.xml">3002</bldg:class>
       <bldg:usage codeSpace="../../codelists/Building_usage.xml">422</bldg:usage>
+      <bldg:yearOfConstruction>1985</bldg:yearOfConstruction>
       <bldg:measuredHeight uom="m">32.1</bldg:measuredHeight>
       <bldg:storeysAboveGround>5</bldg:storeysAboveGround>
       <bldg:lod0FootPrint>
@@ -15983,10 +16015,10 @@
                 <gen:value>地図情報レベル500相当</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.水平σ">
-                <gen:value>0.18 m</gen:value>
+                <gen:value>0.20 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.標高σ">
-                <gen:value>0.05 m</gen:value>
+                <gen:value>0.12 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="出どころ（いちばん弱い値）">
                 <gen:value>正面化した写真を何枚も使い、窓を検出して写真どうしで照合した</gen:value>
@@ -15995,7 +16027,7 @@
                 <gen:value>f6</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="メモ">
-                <gen:value>写真 3 枚の正面化で窓を検出し、写真どうしで照合（w015）</gen:value>
+                <gen:value>写真 3 枚の正面化で窓を検出し、写真どうしで照合（w015）。確かさは、写真どうしの食い違いに面の縮尺の幅を足した値（横＝柱間の ±（1.02 %）、縦＝面の上端の高さの ±（1.00 %））</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="根拠の写真">
                 <gen:value>PXL_20261103_042900775, PXL_20261104_074357308, 本部棟正面</gen:value>
@@ -16021,10 +16053,10 @@
                 <gen:value>地図情報レベル500相当</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.水平σ">
-                <gen:value>0.05 m</gen:value>
+                <gen:value>0.13 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.標高σ">
-                <gen:value>0.08 m</gen:value>
+                <gen:value>0.13 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="出どころ（いちばん弱い値）">
                 <gen:value>正面化した写真を何枚も使い、窓を検出して写真どうしで照合した</gen:value>
@@ -16033,7 +16065,7 @@
                 <gen:value>f6</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="メモ">
-                <gen:value>写真 3 枚の正面化で窓を検出し、写真どうしで照合（w009）</gen:value>
+                <gen:value>写真 3 枚の正面化で窓を検出し、写真どうしで照合（w009）。確かさは、写真どうしの食い違いに面の縮尺の幅を足した値（横＝柱間の ±（1.02 %）、縦＝面の上端の高さの ±（1.00 %））</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="根拠の写真">
                 <gen:value>PXL_20261103_042900775, PXL_20261104_074357308, 本部棟正面</gen:value>
@@ -16059,10 +16091,10 @@
                 <gen:value>地図情報レベル500相当</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.水平σ">
-                <gen:value>0.09 m</gen:value>
+                <gen:value>0.16 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.標高σ">
-                <gen:value>0.05 m</gen:value>
+                <gen:value>0.12 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="出どころ（いちばん弱い値）">
                 <gen:value>正面化した写真を何枚も使い、窓を検出して写真どうしで照合した</gen:value>
@@ -16071,7 +16103,7 @@
                 <gen:value>f6</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="メモ">
-                <gen:value>写真 3 枚の正面化で窓を検出し、写真どうしで照合（w016）</gen:value>
+                <gen:value>写真 3 枚の正面化で窓を検出し、写真どうしで照合（w016）。確かさは、写真どうしの食い違いに面の縮尺の幅を足した値（横＝柱間の ±（1.02 %）、縦＝面の上端の高さの ±（1.00 %））</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="根拠の写真">
                 <gen:value>PXL_20261103_042900775, PXL_20261104_074357308, 本部棟正面</gen:value>
@@ -16097,10 +16129,10 @@
                 <gen:value>地図情報レベル500相当</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.水平σ">
-                <gen:value>0.05 m</gen:value>
+                <gen:value>0.15 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.標高σ">
-                <gen:value>0.05 m</gen:value>
+                <gen:value>0.12 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="出どころ（いちばん弱い値）">
                 <gen:value>正面化した写真を何枚も使い、窓を検出して写真どうしで照合した</gen:value>
@@ -16109,7 +16141,7 @@
                 <gen:value>f6</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="メモ">
-                <gen:value>写真 3 枚の正面化で窓を検出し、写真どうしで照合（w018）</gen:value>
+                <gen:value>写真 3 枚の正面化で窓を検出し、写真どうしで照合（w018）。確かさは、写真どうしの食い違いに面の縮尺の幅を足した値（横＝柱間の ±（1.02 %）、縦＝面の上端の高さの ±（1.00 %））</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="根拠の写真">
                 <gen:value>PXL_20261103_042900775, PXL_20261104_074357308, 本部棟正面</gen:value>
@@ -16135,10 +16167,10 @@
                 <gen:value>地図情報レベル500相当</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.水平σ">
-                <gen:value>0.06 m</gen:value>
+                <gen:value>0.18 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.標高σ">
-                <gen:value>0.06 m</gen:value>
+                <gen:value>0.12 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="出どころ（いちばん弱い値）">
                 <gen:value>正面化した写真を何枚も使い、窓を検出して写真どうしで照合した</gen:value>
@@ -16147,7 +16179,7 @@
                 <gen:value>f6</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="メモ">
-                <gen:value>写真 4 枚の正面化で窓を検出し、写真どうしで照合（w002）</gen:value>
+                <gen:value>写真 4 枚の正面化で窓を検出し、写真どうしで照合（w002）。確かさは、写真どうしの食い違いに面の縮尺の幅を足した値（横＝柱間の ±（1.02 %）、縦＝面の上端の高さの ±（1.00 %））</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="根拠の写真">
                 <gen:value>PXL_20261103_042900775, PXL_20261105_064601738, PXL_20261107_070120982, 本部棟正面</gen:value>
@@ -16173,10 +16205,10 @@
                 <gen:value>地図情報レベル500相当</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.水平σ">
-                <gen:value>0.05 m</gen:value>
+                <gen:value>0.09 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.標高σ">
-                <gen:value>0.06 m</gen:value>
+                <gen:value>0.12 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="出どころ（いちばん弱い値）">
                 <gen:value>正面化した写真を何枚も使い、窓を検出して写真どうしで照合した</gen:value>
@@ -16185,7 +16217,7 @@
                 <gen:value>f6</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="メモ">
-                <gen:value>写真 3 枚の正面化で窓を検出し、写真どうしで照合（w014）</gen:value>
+                <gen:value>写真 3 枚の正面化で窓を検出し、写真どうしで照合（w014）。確かさは、写真どうしの食い違いに面の縮尺の幅を足した値（横＝柱間の ±（1.02 %）、縦＝面の上端の高さの ±（1.00 %））</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="根拠の写真">
                 <gen:value>PXL_20261103_042900775, PXL_20261104_074357308, 本部棟正面</gen:value>
@@ -16211,10 +16243,10 @@
                 <gen:value>地図情報レベル500相当</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.水平σ">
-                <gen:value>0.05 m</gen:value>
+                <gen:value>0.09 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.標高σ">
-                <gen:value>0.05 m</gen:value>
+                <gen:value>0.12 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="出どころ（いちばん弱い値）">
                 <gen:value>正面化した写真を何枚も使い、窓を検出して写真どうしで照合した</gen:value>
@@ -16223,7 +16255,7 @@
                 <gen:value>f6</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="メモ">
-                <gen:value>写真 2 枚の正面化で窓を検出し、写真どうしで照合（w007）</gen:value>
+                <gen:value>写真 2 枚の正面化で窓を検出し、写真どうしで照合（w007）。確かさは、写真どうしの食い違いに面の縮尺の幅を足した値（横＝柱間の ±（1.02 %）、縦＝面の上端の高さの ±（1.00 %））</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="根拠の写真">
                 <gen:value>PXL_20261103_042900775, 本部棟正面</gen:value>
@@ -16249,10 +16281,10 @@
                 <gen:value>地図情報レベル500相当</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.水平σ">
-                <gen:value>0.05 m</gen:value>
+                <gen:value>0.10 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.標高σ">
-                <gen:value>0.05 m</gen:value>
+                <gen:value>0.12 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="出どころ（いちばん弱い値）">
                 <gen:value>正面化した写真を何枚も使い、窓を検出して写真どうしで照合した</gen:value>
@@ -16261,7 +16293,7 @@
                 <gen:value>f6</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="メモ">
-                <gen:value>写真 2 枚の正面化で窓を検出し、写真どうしで照合（w010）</gen:value>
+                <gen:value>写真 2 枚の正面化で窓を検出し、写真どうしで照合（w010）。確かさは、写真どうしの食い違いに面の縮尺の幅を足した値（横＝柱間の ±（1.02 %）、縦＝面の上端の高さの ±（1.00 %））</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="根拠の写真">
                 <gen:value>PXL_20261103_042900775, 本部棟正面</gen:value>
@@ -16287,10 +16319,10 @@
                 <gen:value>地図情報レベル500相当</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.水平σ">
-                <gen:value>0.07 m</gen:value>
+                <gen:value>0.17 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.標高σ">
-                <gen:value>0.05 m</gen:value>
+                <gen:value>0.12 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="出どころ（いちばん弱い値）">
                 <gen:value>正面化した写真を何枚も使い、窓を検出して写真どうしで照合した</gen:value>
@@ -16299,7 +16331,7 @@
                 <gen:value>f6</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="メモ">
-                <gen:value>写真 3 枚の正面化で窓を検出し、写真どうしで照合（w004）</gen:value>
+                <gen:value>写真 3 枚の正面化で窓を検出し、写真どうしで照合（w004）。確かさは、写真どうしの食い違いに面の縮尺の幅を足した値（横＝柱間の ±（1.02 %）、縦＝面の上端の高さの ±（1.00 %））</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="根拠の写真">
                 <gen:value>PXL_20261103_042900775, PXL_20261105_064601738, 本部棟正面</gen:value>
@@ -16325,10 +16357,10 @@
                 <gen:value>地図情報レベル500相当</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.水平σ">
-                <gen:value>0.05 m</gen:value>
+                <gen:value>0.19 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.標高σ">
-                <gen:value>0.07 m</gen:value>
+                <gen:value>0.12 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="出どころ（いちばん弱い値）">
                 <gen:value>正面化した写真を何枚も使い、窓を検出して写真どうしで照合した</gen:value>
@@ -16337,7 +16369,7 @@
                 <gen:value>f6</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="メモ">
-                <gen:value>写真 3 枚の正面化で窓を検出し、写真どうしで照合（w005）</gen:value>
+                <gen:value>写真 3 枚の正面化で窓を検出し、写真どうしで照合（w005）。確かさは、写真どうしの食い違いに面の縮尺の幅を足した値（横＝柱間の ±（1.02 %）、縦＝面の上端の高さの ±（1.00 %））</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="根拠の写真">
                 <gen:value>PXL_20261103_042900775, PXL_20261105_064609316, PXL_20261107_070120982</gen:value>
@@ -16363,10 +16395,10 @@
                 <gen:value>地図情報レベル500相当</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.水平σ">
-                <gen:value>0.06 m</gen:value>
+                <gen:value>0.20 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.標高σ">
-                <gen:value>0.07 m</gen:value>
+                <gen:value>0.12 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="出どころ（いちばん弱い値）">
                 <gen:value>正面化した写真を何枚も使い、窓を検出して写真どうしで照合した</gen:value>
@@ -16375,7 +16407,7 @@
                 <gen:value>f6</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="メモ">
-                <gen:value>写真 6 枚の正面化で窓を検出し、写真どうしで照合（w011）</gen:value>
+                <gen:value>写真 6 枚の正面化で窓を検出し、写真どうしで照合（w011）。確かさは、写真どうしの食い違いに面の縮尺の幅を足した値（横＝柱間の ±（1.02 %）、縦＝面の上端の高さの ±（1.00 %））</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="根拠の写真">
                 <gen:value>PXL_20261103_042900775, PXL_20261105_064600203, PXL_20261105_064601738, PXL_20261105_064609316, PXL_20261107_070052168, PXL_20261107_070120982</gen:value>
@@ -16401,10 +16433,10 @@
                 <gen:value>地図情報レベル500相当</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.水平σ">
-                <gen:value>0.06 m</gen:value>
+                <gen:value>0.21 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.標高σ">
-                <gen:value>0.07 m</gen:value>
+                <gen:value>0.13 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="出どころ（いちばん弱い値）">
                 <gen:value>正面化した写真を何枚も使い、窓を検出して写真どうしで照合した</gen:value>
@@ -16413,7 +16445,7 @@
                 <gen:value>f6</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="メモ">
-                <gen:value>写真 6 枚の正面化で窓を検出し、写真どうしで照合（w006）</gen:value>
+                <gen:value>写真 6 枚の正面化で窓を検出し、写真どうしで照合（w006）。確かさは、写真どうしの食い違いに面の縮尺の幅を足した値（横＝柱間の ±（1.02 %）、縦＝面の上端の高さの ±（1.00 %））</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="根拠の写真">
                 <gen:value>PXL_20261103_042734715, PXL_20261105_064600203, PXL_20261105_064601738, PXL_20261105_064609316, PXL_20261107_070052168, PXL_20261107_070120982</gen:value>
@@ -16439,10 +16471,10 @@
                 <gen:value>地図情報レベル500相当</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.水平σ">
-                <gen:value>0.06 m</gen:value>
+                <gen:value>0.23 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.標高σ">
-                <gen:value>0.07 m</gen:value>
+                <gen:value>0.12 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="出どころ（いちばん弱い値）">
                 <gen:value>正面化した写真を何枚も使い、窓を検出して写真どうしで照合した</gen:value>
@@ -16451,7 +16483,7 @@
                 <gen:value>f6</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="メモ">
-                <gen:value>写真 6 枚の正面化で窓を検出し、写真どうしで照合（w001）</gen:value>
+                <gen:value>写真 6 枚の正面化で窓を検出し、写真どうしで照合（w001）。確かさは、写真どうしの食い違いに面の縮尺の幅を足した値（横＝柱間の ±（1.02 %）、縦＝面の上端の高さの ±（1.00 %））</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="根拠の写真">
                 <gen:value>PXL_20261103_042734715, PXL_20261105_064600203, PXL_20261105_064601738, PXL_20261105_064609316, PXL_20261107_070052168, PXL_20261107_070120982</gen:value>
@@ -16477,10 +16509,10 @@
                 <gen:value>地図情報レベル500相当</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.水平σ">
-                <gen:value>0.06 m</gen:value>
+                <gen:value>0.08 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.標高σ">
-                <gen:value>0.06 m</gen:value>
+                <gen:value>0.12 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="出どころ（いちばん弱い値）">
                 <gen:value>正面化した写真を何枚も使い、窓を検出して写真どうしで照合した</gen:value>
@@ -16489,7 +16521,7 @@
                 <gen:value>f6</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="メモ">
-                <gen:value>写真 3 枚の正面化で窓を検出し、写真どうしで照合（w020）</gen:value>
+                <gen:value>写真 3 枚の正面化で窓を検出し、写真どうしで照合（w020）。確かさは、写真どうしの食い違いに面の縮尺の幅を足した値（横＝柱間の ±（1.02 %）、縦＝面の上端の高さの ±（1.00 %））</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="根拠の写真">
                 <gen:value>PXL_20261103_042900775, PXL_20261104_074357308, 本部棟正面</gen:value>
@@ -16515,10 +16547,10 @@
                 <gen:value>地図情報レベル500相当</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.水平σ">
-                <gen:value>0.05 m</gen:value>
+                <gen:value>0.24 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.標高σ">
-                <gen:value>0.05 m</gen:value>
+                <gen:value>0.12 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="出どころ（いちばん弱い値）">
                 <gen:value>正面化した写真を何枚も使い、窓を検出して写真どうしで照合した</gen:value>
@@ -16527,7 +16559,7 @@
                 <gen:value>f6</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="メモ">
-                <gen:value>写真 5 枚の正面化で窓を検出し、写真どうしで照合（w012）</gen:value>
+                <gen:value>写真 5 枚の正面化で窓を検出し、写真どうしで照合（w012）。確かさは、写真どうしの食い違いに面の縮尺の幅を足した値（横＝柱間の ±（1.02 %）、縦＝面の上端の高さの ±（1.00 %））</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="根拠の写真">
                 <gen:value>PXL_20261103_042734715, PXL_20261105_064600203, PXL_20261105_064601738, PXL_20261107_070052168, PXL_20261107_070120982</gen:value>
@@ -16550,13 +16582,13 @@
           <bldg:opening>
             <bldg:Window gml:id="win_5ba514a4-d290-5c32-8f68-ad870e60e238">
               <gen:stringAttribute name="精度.等級">
-                <gen:value>地図情報レベル500相当</gen:value>
+                <gen:value>地図情報レベル1000相当</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.水平σ">
-                <gen:value>0.05 m</gen:value>
+                <gen:value>0.25 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.標高σ">
-                <gen:value>0.05 m</gen:value>
+                <gen:value>0.12 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="出どころ（いちばん弱い値）">
                 <gen:value>正面化した写真を何枚も使い、窓を検出して写真どうしで照合した</gen:value>
@@ -16565,7 +16597,7 @@
                 <gen:value>f6</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="メモ">
-                <gen:value>写真 5 枚の正面化で窓を検出し、写真どうしで照合（w008）</gen:value>
+                <gen:value>写真 5 枚の正面化で窓を検出し、写真どうしで照合（w008）。確かさは、写真どうしの食い違いに面の縮尺の幅を足した値（横＝柱間の ±（1.02 %）、縦＝面の上端の高さの ±（1.00 %））</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="根拠の写真">
                 <gen:value>PXL_20261103_042734715, PXL_20261105_064600203, PXL_20261105_064601738, PXL_20261107_070052168, PXL_20261107_070120982</gen:value>
@@ -16591,10 +16623,10 @@
                 <gen:value>地図情報レベル500相当</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.水平σ">
-                <gen:value>0.06 m</gen:value>
+                <gen:value>0.07 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.標高σ">
-                <gen:value>0.06 m</gen:value>
+                <gen:value>0.12 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="出どころ（いちばん弱い値）">
                 <gen:value>正面化した写真を何枚も使い、窓を検出して写真どうしで照合した</gen:value>
@@ -16603,7 +16635,7 @@
                 <gen:value>f6</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="メモ">
-                <gen:value>写真 3 枚の正面化で窓を検出し、写真どうしで照合（w013）</gen:value>
+                <gen:value>写真 3 枚の正面化で窓を検出し、写真どうしで照合（w013）。確かさは、写真どうしの食い違いに面の縮尺の幅を足した値（横＝柱間の ±（1.02 %）、縦＝面の上端の高さの ±（1.00 %））</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="根拠の写真">
                 <gen:value>PXL_20261103_042900775, PXL_20261104_074357308, 本部棟正面</gen:value>
@@ -16629,10 +16661,10 @@
                 <gen:value>地図情報レベル500相当</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.水平σ">
-                <gen:value>0.06 m</gen:value>
+                <gen:value>0.07 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.標高σ">
-                <gen:value>0.06 m</gen:value>
+                <gen:value>0.12 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="出どころ（いちばん弱い値）">
                 <gen:value>正面化した写真を何枚も使い、窓を検出して写真どうしで照合した</gen:value>
@@ -16641,7 +16673,7 @@
                 <gen:value>f6</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="メモ">
-                <gen:value>写真 3 枚の正面化で窓を検出し、写真どうしで照合（w019）</gen:value>
+                <gen:value>写真 3 枚の正面化で窓を検出し、写真どうしで照合（w019）。確かさは、写真どうしの食い違いに面の縮尺の幅を足した値（横＝柱間の ±（1.02 %）、縦＝面の上端の高さの ±（1.00 %））</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="根拠の写真">
                 <gen:value>PXL_20261103_042900775, PXL_20261104_074357308, 本部棟正面</gen:value>
@@ -16667,10 +16699,10 @@
                 <gen:value>地図情報レベル500相当</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.水平σ">
-                <gen:value>0.10 m</gen:value>
+                <gen:value>0.13 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.標高σ">
-                <gen:value>0.05 m</gen:value>
+                <gen:value>0.10 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="出どころ（いちばん弱い値）">
                 <gen:value>正面化した写真を何枚も使い、窓を検出して写真どうしで照合した</gen:value>
@@ -16679,7 +16711,7 @@
                 <gen:value>f6</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="メモ">
-                <gen:value>写真 3 枚の正面化で窓を検出し、写真どうしで照合（w035）</gen:value>
+                <gen:value>写真 3 枚の正面化で窓を検出し、写真どうしで照合（w035）。確かさは、写真どうしの食い違いに面の縮尺の幅を足した値（横＝柱間の ±（1.02 %）、縦＝面の上端の高さの ±（1.00 %））</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="根拠の写真">
                 <gen:value>PXL_20261103_042900775, PXL_20261104_074357308, 本部棟正面</gen:value>
@@ -16705,10 +16737,10 @@
                 <gen:value>地図情報レベル500相当</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.水平σ">
-                <gen:value>0.05 m</gen:value>
+                <gen:value>0.13 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.標高σ">
-                <gen:value>0.05 m</gen:value>
+                <gen:value>0.10 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="出どころ（いちばん弱い値）">
                 <gen:value>正面化した写真を何枚も使い、窓を検出して写真どうしで照合した</gen:value>
@@ -16717,7 +16749,7 @@
                 <gen:value>f6</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="メモ">
-                <gen:value>写真 3 枚の正面化で窓を検出し、写真どうしで照合（w034）</gen:value>
+                <gen:value>写真 3 枚の正面化で窓を検出し、写真どうしで照合（w034）。確かさは、写真どうしの食い違いに面の縮尺の幅を足した値（横＝柱間の ±（1.02 %）、縦＝面の上端の高さの ±（1.00 %））</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="根拠の写真">
                 <gen:value>PXL_20261103_042900775, PXL_20261104_074357308, 本部棟正面</gen:value>
@@ -16743,10 +16775,10 @@
                 <gen:value>地図情報レベル500相当</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.水平σ">
-                <gen:value>0.06 m</gen:value>
+                <gen:value>0.15 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.標高σ">
-                <gen:value>0.05 m</gen:value>
+                <gen:value>0.10 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="出どころ（いちばん弱い値）">
                 <gen:value>正面化した写真を何枚も使い、窓を検出して写真どうしで照合した</gen:value>
@@ -16755,7 +16787,7 @@
                 <gen:value>f6</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="メモ">
-                <gen:value>写真 3 枚の正面化で窓を検出し、写真どうしで照合（w033）</gen:value>
+                <gen:value>写真 3 枚の正面化で窓を検出し、写真どうしで照合（w033）。確かさは、写真どうしの食い違いに面の縮尺の幅を足した値（横＝柱間の ±（1.02 %）、縦＝面の上端の高さの ±（1.00 %））</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="根拠の写真">
                 <gen:value>PXL_20261103_042900775, PXL_20261104_074357308, 本部棟正面</gen:value>
@@ -16781,10 +16813,10 @@
                 <gen:value>地図情報レベル500相当</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.水平σ">
-                <gen:value>0.05 m</gen:value>
+                <gen:value>0.17 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.標高σ">
-                <gen:value>0.14 m</gen:value>
+                <gen:value>0.17 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="出どころ（いちばん弱い値）">
                 <gen:value>正面化した写真を何枚も使い、窓を検出して写真どうしで照合した</gen:value>
@@ -16793,7 +16825,7 @@
                 <gen:value>f6</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="メモ">
-                <gen:value>写真 4 枚の正面化で窓を検出し、写真どうしで照合（w032）</gen:value>
+                <gen:value>写真 4 枚の正面化で窓を検出し、写真どうしで照合（w032）。確かさは、写真どうしの食い違いに面の縮尺の幅を足した値（横＝柱間の ±（1.02 %）、縦＝面の上端の高さの ±（1.00 %））</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="根拠の写真">
                 <gen:value>PXL_20261103_042900775, PXL_20261105_064601738, PXL_20261105_064609316, 本部棟正面</gen:value>
@@ -16819,10 +16851,10 @@
                 <gen:value>地図情報レベル500相当</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.水平σ">
-                <gen:value>0.05 m</gen:value>
+                <gen:value>0.09 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.標高σ">
-                <gen:value>0.05 m</gen:value>
+                <gen:value>0.10 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="出どころ（いちばん弱い値）">
                 <gen:value>正面化した写真を何枚も使い、窓を検出して写真どうしで照合した</gen:value>
@@ -16831,7 +16863,7 @@
                 <gen:value>f6</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="メモ">
-                <gen:value>写真 3 枚の正面化で窓を検出し、写真どうしで照合（w036）</gen:value>
+                <gen:value>写真 3 枚の正面化で窓を検出し、写真どうしで照合（w036）。確かさは、写真どうしの食い違いに面の縮尺の幅を足した値（横＝柱間の ±（1.02 %）、縦＝面の上端の高さの ±（1.00 %））</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="根拠の写真">
                 <gen:value>PXL_20261103_042900775, PXL_20261104_074357308, 本部棟正面</gen:value>
@@ -16860,7 +16892,7 @@
                 <gen:value>0.30 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.標高σ">
-                <gen:value>0.06 m</gen:value>
+                <gen:value>0.10 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="出どころ（いちばん弱い値）">
                 <gen:value>正面化した写真を何枚も使い、窓を検出して写真どうしで照合した</gen:value>
@@ -16869,7 +16901,7 @@
                 <gen:value>f6</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="メモ">
-                <gen:value>写真 3 枚の正面化で窓を検出し、写真どうしで照合（w037）</gen:value>
+                <gen:value>写真 3 枚の正面化で窓を検出し、写真どうしで照合（w037）。確かさは、写真どうしの食い違いに面の縮尺の幅を足した値（横＝柱間の ±（1.02 %）、縦＝面の上端の高さの ±（1.00 %））</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="根拠の写真">
                 <gen:value>PXL_20261103_042900775, PXL_20261104_074357308, 本部棟正面</gen:value>
@@ -16895,10 +16927,10 @@
                 <gen:value>地図情報レベル500相当</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.水平σ">
-                <gen:value>0.11 m</gen:value>
+                <gen:value>0.22 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.標高σ">
-                <gen:value>0.18 m</gen:value>
+                <gen:value>0.20 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="出どころ（いちばん弱い値）">
                 <gen:value>正面化した写真を何枚も使い、窓を検出して写真どうしで照合した</gen:value>
@@ -16907,7 +16939,7 @@
                 <gen:value>f6</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="メモ">
-                <gen:value>写真 7 枚の正面化で窓を検出し、写真どうしで照合（w039）</gen:value>
+                <gen:value>写真 7 枚の正面化で窓を検出し、写真どうしで照合（w039）。確かさは、写真どうしの食い違いに面の縮尺の幅を足した値（横＝柱間の ±（1.02 %）、縦＝面の上端の高さの ±（1.00 %））</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="根拠の写真">
                 <gen:value>PXL_20261103_042734715, PXL_20261103_042900775, PXL_20261105_064600203, PXL_20261105_064601738, PXL_20261105_064609316, PXL_20261107_070052168, PXL_20261107_070120982</gen:value>
@@ -16933,10 +16965,10 @@
                 <gen:value>地図情報レベル500相当</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.水平σ">
-                <gen:value>0.06 m</gen:value>
+                <gen:value>0.23 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.標高σ">
-                <gen:value>0.14 m</gen:value>
+                <gen:value>0.16 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="出どころ（いちばん弱い値）">
                 <gen:value>正面化した写真を何枚も使い、窓を検出して写真どうしで照合した</gen:value>
@@ -16945,7 +16977,7 @@
                 <gen:value>f6</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="メモ">
-                <gen:value>写真 8 枚の正面化で窓を検出し、写真どうしで照合（w040）</gen:value>
+                <gen:value>写真 8 枚の正面化で窓を検出し、写真どうしで照合（w040）。確かさは、写真どうしの食い違いに面の縮尺の幅を足した値（横＝柱間の ±（1.02 %）、縦＝面の上端の高さの ±（1.00 %））</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="根拠の写真">
                 <gen:value>PXL_20261103_042721424, PXL_20261103_042734715, PXL_20261105_064600203, PXL_20261105_064601738, PXL_20261105_064609316, PXL_20261105_064614185, PXL_20261107_070052168, PXL_20261107_070120982</gen:value>
@@ -16968,13 +17000,13 @@
           <bldg:opening>
             <bldg:Window gml:id="win_b440f3e1-92b3-5a06-9245-3848d1dc43f4">
               <gen:stringAttribute name="精度.等級">
-                <gen:value>地図情報レベル500相当</gen:value>
+                <gen:value>地図情報レベル1000相当</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.水平σ">
-                <gen:value>0.06 m</gen:value>
+                <gen:value>0.25 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.標高σ">
-                <gen:value>0.11 m</gen:value>
+                <gen:value>0.14 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="出どころ（いちばん弱い値）">
                 <gen:value>正面化した写真を何枚も使い、窓を検出して写真どうしで照合した</gen:value>
@@ -16983,7 +17015,7 @@
                 <gen:value>f6</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="メモ">
-                <gen:value>写真 6 枚の正面化で窓を検出し、写真どうしで照合（w041）</gen:value>
+                <gen:value>写真 6 枚の正面化で窓を検出し、写真どうしで照合（w041）。確かさは、写真どうしの食い違いに面の縮尺の幅を足した値（横＝柱間の ±（1.02 %）、縦＝面の上端の高さの ±（1.00 %））</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="根拠の写真">
                 <gen:value>PXL_20261103_042721424, PXL_20261103_042734715, PXL_20261105_064600203, PXL_20261105_064601738, PXL_20261107_070052168, PXL_20261107_070120982</gen:value>
@@ -17009,10 +17041,10 @@
                 <gen:value>地図情報レベル500相当</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.水平σ">
-                <gen:value>0.05 m</gen:value>
+                <gen:value>0.09 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.標高σ">
-                <gen:value>0.06 m</gen:value>
+                <gen:value>0.08 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="出どころ（いちばん弱い値）">
                 <gen:value>正面化した写真を何枚も使い、窓を検出して写真どうしで照合した</gen:value>
@@ -17021,7 +17053,7 @@
                 <gen:value>f6</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="メモ">
-                <gen:value>写真 3 枚の正面化で窓を検出し、写真どうしで照合（w047）</gen:value>
+                <gen:value>写真 3 枚の正面化で窓を検出し、写真どうしで照合（w047）。確かさは、写真どうしの食い違いに面の縮尺の幅を足した値（横＝柱間の ±（1.02 %）、縦＝面の上端の高さの ±（1.00 %））</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="根拠の写真">
                 <gen:value>PXL_20261103_042900775, PXL_20261104_074357308, 本部棟正面</gen:value>
@@ -17047,10 +17079,10 @@
                 <gen:value>地図情報レベル1000相当</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.水平σ">
-                <gen:value>0.28 m</gen:value>
+                <gen:value>0.30 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.標高σ">
-                <gen:value>0.05 m</gen:value>
+                <gen:value>0.08 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="出どころ（いちばん弱い値）">
                 <gen:value>正面化した写真を何枚も使い、窓を検出して写真どうしで照合した</gen:value>
@@ -17059,7 +17091,7 @@
                 <gen:value>f6</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="メモ">
-                <gen:value>写真 3 枚の正面化で窓を検出し、写真どうしで照合（w048）</gen:value>
+                <gen:value>写真 3 枚の正面化で窓を検出し、写真どうしで照合（w048）。確かさは、写真どうしの食い違いに面の縮尺の幅を足した値（横＝柱間の ±（1.02 %）、縦＝面の上端の高さの ±（1.00 %））</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="根拠の写真">
                 <gen:value>PXL_20261103_042900775, PXL_20261104_074357308, 本部棟正面</gen:value>
@@ -17085,10 +17117,10 @@
                 <gen:value>地図情報レベル500相当</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.水平σ">
-                <gen:value>0.05 m</gen:value>
+                <gen:value>0.13 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.標高σ">
-                <gen:value>0.05 m</gen:value>
+                <gen:value>0.08 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="出どころ（いちばん弱い値）">
                 <gen:value>正面化した写真を何枚も使い、窓を検出して写真どうしで照合した</gen:value>
@@ -17097,7 +17129,7 @@
                 <gen:value>f6</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="メモ">
-                <gen:value>写真 3 枚の正面化で窓を検出し、写真どうしで照合（w044）</gen:value>
+                <gen:value>写真 3 枚の正面化で窓を検出し、写真どうしで照合（w044）。確かさは、写真どうしの食い違いに面の縮尺の幅を足した値（横＝柱間の ±（1.02 %）、縦＝面の上端の高さの ±（1.00 %））</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="根拠の写真">
                 <gen:value>PXL_20261103_042900775, PXL_20261104_074357308, 本部棟正面</gen:value>
@@ -17123,10 +17155,10 @@
                 <gen:value>地図情報レベル500相当</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.水平σ">
-                <gen:value>0.06 m</gen:value>
+                <gen:value>0.14 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.標高σ">
-                <gen:value>0.07 m</gen:value>
+                <gen:value>0.09 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="出どころ（いちばん弱い値）">
                 <gen:value>正面化した写真を何枚も使い、窓を検出して写真どうしで照合した</gen:value>
@@ -17135,7 +17167,7 @@
                 <gen:value>f6</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="メモ">
-                <gen:value>写真 4 枚の正面化で窓を検出し、写真どうしで照合（w046）</gen:value>
+                <gen:value>写真 4 枚の正面化で窓を検出し、写真どうしで照合（w046）。確かさは、写真どうしの食い違いに面の縮尺の幅を足した値（横＝柱間の ±（1.02 %）、縦＝面の上端の高さの ±（1.00 %））</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="根拠の写真">
                 <gen:value>PXL_20261103_042900775, PXL_20261104_074357308, PXL_20261105_064601738, 本部棟正面</gen:value>
@@ -17161,10 +17193,10 @@
                 <gen:value>地図情報レベル500相当</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.水平σ">
-                <gen:value>0.11 m</gen:value>
+                <gen:value>0.22 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.標高σ">
-                <gen:value>0.05 m</gen:value>
+                <gen:value>0.08 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="出どころ（いちばん弱い値）">
                 <gen:value>正面化した写真を何枚も使い、窓を検出して写真どうしで照合した</gen:value>
@@ -17173,7 +17205,7 @@
                 <gen:value>f6</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="メモ">
-                <gen:value>写真 7 枚の正面化で窓を検出し、写真どうしで照合（w054）</gen:value>
+                <gen:value>写真 7 枚の正面化で窓を検出し、写真どうしで照合（w054）。確かさは、写真どうしの食い違いに面の縮尺の幅を足した値（横＝柱間の ±（1.02 %）、縦＝面の上端の高さの ±（1.00 %））</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="根拠の写真">
                 <gen:value>PXL_20261103_042734715, PXL_20261105_064600203, PXL_20261105_064601738, PXL_20261105_064609316, PXL_20261105_064614185, PXL_20261107_070052168, PXL_20261107_070120982</gen:value>
@@ -17199,10 +17231,10 @@
                 <gen:value>地図情報レベル500相当</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.水平σ">
-                <gen:value>0.06 m</gen:value>
+                <gen:value>0.23 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.標高σ">
-                <gen:value>0.12 m</gen:value>
+                <gen:value>0.14 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="出どころ（いちばん弱い値）">
                 <gen:value>正面化した写真を何枚も使い、窓を検出して写真どうしで照合した</gen:value>
@@ -17211,7 +17243,7 @@
                 <gen:value>f6</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="メモ">
-                <gen:value>写真 9 枚の正面化で窓を検出し、写真どうしで照合（w056）</gen:value>
+                <gen:value>写真 9 枚の正面化で窓を検出し、写真どうしで照合（w056）。確かさは、写真どうしの食い違いに面の縮尺の幅を足した値（横＝柱間の ±（1.02 %）、縦＝面の上端の高さの ±（1.00 %））</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="根拠の写真">
                 <gen:value>PXL_20261103_042721424, PXL_20261103_042734715, PXL_20261105_064600203, PXL_20261105_064601738, PXL_20261105_064609316, PXL_20261105_064614185, PXL_20261107_070052168, PXL_20261107_070104248, PXL_20261107_070120982</gen:value>
@@ -17234,13 +17266,13 @@
           <bldg:opening>
             <bldg:Window gml:id="win_5b1753ea-ec6e-5779-b3e5-1e095b88d609">
               <gen:stringAttribute name="精度.等級">
-                <gen:value>地図情報レベル500相当</gen:value>
+                <gen:value>地図情報レベル1000相当</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.水平σ">
-                <gen:value>0.06 m</gen:value>
+                <gen:value>0.25 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.標高σ">
-                <gen:value>0.07 m</gen:value>
+                <gen:value>0.09 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="出どころ（いちばん弱い値）">
                 <gen:value>正面化した写真を何枚も使い、窓を検出して写真どうしで照合した</gen:value>
@@ -17249,7 +17281,7 @@
                 <gen:value>f6</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="メモ">
-                <gen:value>写真 8 枚の正面化で窓を検出し、写真どうしで照合（w055）</gen:value>
+                <gen:value>写真 8 枚の正面化で窓を検出し、写真どうしで照合（w055）。確かさは、写真どうしの食い違いに面の縮尺の幅を足した値（横＝柱間の ±（1.02 %）、縦＝面の上端の高さの ±（1.00 %））</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="根拠の写真">
                 <gen:value>PXL_20261103_042721424, PXL_20261103_042734715, PXL_20261105_064600203, PXL_20261105_064601738, PXL_20261105_064614185, PXL_20261107_070052168, PXL_20261107_070104248, PXL_20261107_070120982</gen:value>
@@ -17278,7 +17310,7 @@
                 <gen:value>0.30 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.標高σ">
-                <gen:value>0.05 m</gen:value>
+                <gen:value>0.08 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="出どころ（いちばん弱い値）">
                 <gen:value>正面化した写真を何枚も使い、窓を検出して写真どうしで照合した</gen:value>
@@ -17287,7 +17319,7 @@
                 <gen:value>f6</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="メモ">
-                <gen:value>写真 3 枚の正面化で窓を検出し、写真どうしで照合（w051）</gen:value>
+                <gen:value>写真 3 枚の正面化で窓を検出し、写真どうしで照合（w051）。確かさは、写真どうしの食い違いに面の縮尺の幅を足した値（横＝柱間の ±（1.02 %）、縦＝面の上端の高さの ±（1.00 %））</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="根拠の写真">
                 <gen:value>PXL_20261103_042900775, PXL_20261104_074357308, 本部棟正面</gen:value>
@@ -17313,10 +17345,10 @@
                 <gen:value>地図情報レベル500相当</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.水平σ">
-                <gen:value>0.05 m</gen:value>
+                <gen:value>0.17 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.標高σ">
-                <gen:value>0.05 m</gen:value>
+                <gen:value>0.08 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="出どころ（いちばん弱い値）">
                 <gen:value>正面化した写真を何枚も使い、窓を検出して写真どうしで照合した</gen:value>
@@ -17325,7 +17357,7 @@
                 <gen:value>f6</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="メモ">
-                <gen:value>写真 7 枚の正面化で窓を検出し、写真どうしで照合（w052）</gen:value>
+                <gen:value>写真 7 枚の正面化で窓を検出し、写真どうしで照合（w052）。確かさは、写真どうしの食い違いに面の縮尺の幅を足した値（横＝柱間の ±（1.02 %）、縦＝面の上端の高さの ±（1.00 %））</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="根拠の写真">
                 <gen:value>PXL_20261103_042734715, PXL_20261103_042900775, PXL_20261105_064601738, PXL_20261105_064609316, PXL_20261107_070052168, PXL_20261107_070120982, 本部棟正面</gen:value>
@@ -17348,13 +17380,13 @@
           <bldg:opening>
             <bldg:Window gml:id="win_0f38949c-b3bb-5612-b513-176b99e9cc26">
               <gen:stringAttribute name="精度.等級">
-                <gen:value>地図情報レベル500相当</gen:value>
+                <gen:value>地図情報レベル1000相当</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.水平σ">
-                <gen:value>0.06 m</gen:value>
+                <gen:value>0.25 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.標高σ">
-                <gen:value>0.05 m</gen:value>
+                <gen:value>0.07 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="出どころ（いちばん弱い値）">
                 <gen:value>正面化した写真を何枚も使い、窓を検出して写真どうしで照合した</gen:value>
@@ -17363,7 +17395,7 @@
                 <gen:value>f6</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="メモ">
-                <gen:value>写真 8 枚の正面化で窓を検出し、写真どうしで照合（w073）</gen:value>
+                <gen:value>写真 8 枚の正面化で窓を検出し、写真どうしで照合（w073）。確かさは、写真どうしの食い違いに面の縮尺の幅を足した値（横＝柱間の ±（1.02 %）、縦＝面の上端の高さの ±（1.00 %））</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="根拠の写真">
                 <gen:value>PXL_20261103_042721424, PXL_20261103_042734715, PXL_20261105_064600203, PXL_20261105_064601738, PXL_20261105_064614185, PXL_20261107_070052168, PXL_20261107_070104248, PXL_20261107_070120982</gen:value>
@@ -17389,10 +17421,10 @@
                 <gen:value>地図情報レベル500相当</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.水平σ">
-                <gen:value>0.05 m</gen:value>
+                <gen:value>0.17 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.標高σ">
-                <gen:value>0.06 m</gen:value>
+                <gen:value>0.08 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="出どころ（いちばん弱い値）">
                 <gen:value>正面化した写真を何枚も使い、窓を検出して写真どうしで照合した</gen:value>
@@ -17401,7 +17433,7 @@
                 <gen:value>f6</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="メモ">
-                <gen:value>写真 6 枚の正面化で窓を検出し、写真どうしで照合（w069）</gen:value>
+                <gen:value>写真 6 枚の正面化で窓を検出し、写真どうしで照合（w069）。確かさは、写真どうしの食い違いに面の縮尺の幅を足した値（横＝柱間の ±（1.02 %）、縦＝面の上端の高さの ±（1.00 %））</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="根拠の写真">
                 <gen:value>PXL_20261103_042734715, PXL_20261103_042900775, PXL_20261105_064601738, PXL_20261105_064609316, PXL_20261107_070052168, PXL_20261107_070120982</gen:value>
@@ -17430,7 +17462,7 @@
                 <gen:value>0.30 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.標高σ">
-                <gen:value>0.06 m</gen:value>
+                <gen:value>0.07 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="出どころ（いちばん弱い値）">
                 <gen:value>正面化した写真を何枚も使い、窓を検出して写真どうしで照合した</gen:value>
@@ -17439,7 +17471,7 @@
                 <gen:value>f6</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="メモ">
-                <gen:value>写真 3 枚の正面化で窓を検出し、写真どうしで照合（w064）</gen:value>
+                <gen:value>写真 3 枚の正面化で窓を検出し、写真どうしで照合（w064）。確かさは、写真どうしの食い違いに面の縮尺の幅を足した値（横＝柱間の ±（1.02 %）、縦＝面の上端の高さの ±（1.00 %））</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="根拠の写真">
                 <gen:value>PXL_20261103_042900775, PXL_20261104_074357308, 本部棟正面</gen:value>
@@ -17465,10 +17497,10 @@
                 <gen:value>地図情報レベル500相当</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.水平σ">
-                <gen:value>0.05 m</gen:value>
+                <gen:value>0.09 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.標高σ">
-                <gen:value>0.05 m</gen:value>
+                <gen:value>0.07 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="出どころ（いちばん弱い値）">
                 <gen:value>正面化した写真を何枚も使い、窓を検出して写真どうしで照合した</gen:value>
@@ -17477,7 +17509,7 @@
                 <gen:value>f6</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="メモ">
-                <gen:value>写真 3 枚の正面化で窓を検出し、写真どうしで照合（w063）</gen:value>
+                <gen:value>写真 3 枚の正面化で窓を検出し、写真どうしで照合（w063）。確かさは、写真どうしの食い違いに面の縮尺の幅を足した値（横＝柱間の ±（1.02 %）、縦＝面の上端の高さの ±（1.00 %））</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="根拠の写真">
                 <gen:value>PXL_20261103_042900775, PXL_20261104_074357308, 本部棟正面</gen:value>
@@ -17503,7 +17535,7 @@
                 <gen:value>地図情報レベル500相当</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.水平σ">
-                <gen:value>0.10 m</gen:value>
+                <gen:value>0.13 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.標高σ">
                 <gen:value>0.19 m</gen:value>
@@ -17515,7 +17547,7 @@
                 <gen:value>f6</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="メモ">
-                <gen:value>写真 3 枚の正面化で窓を検出し、写真どうしで照合（w067）</gen:value>
+                <gen:value>写真 3 枚の正面化で窓を検出し、写真どうしで照合（w067）。確かさは、写真どうしの食い違いに面の縮尺の幅を足した値（横＝柱間の ±（1.02 %）、縦＝面の上端の高さの ±（1.00 %））</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="根拠の写真">
                 <gen:value>PXL_20261103_042900775, PXL_20261104_074357308, 本部棟正面</gen:value>
@@ -17541,10 +17573,10 @@
                 <gen:value>地図情報レベル500相当</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.水平σ">
-                <gen:value>0.05 m</gen:value>
+                <gen:value>0.13 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.標高σ">
-                <gen:value>0.23 m</gen:value>
+                <gen:value>0.24 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="出どころ（いちばん弱い値）">
                 <gen:value>正面化した写真を何枚も使い、窓を検出して写真どうしで照合した</gen:value>
@@ -17553,7 +17585,7 @@
                 <gen:value>f6</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="メモ">
-                <gen:value>写真 3 枚の正面化で窓を検出し、写真どうしで照合（w066）</gen:value>
+                <gen:value>写真 3 枚の正面化で窓を検出し、写真どうしで照合（w066）。確かさは、写真どうしの食い違いに面の縮尺の幅を足した値（横＝柱間の ±（1.02 %）、縦＝面の上端の高さの ±（1.00 %））</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="根拠の写真">
                 <gen:value>PXL_20261103_042900775, PXL_20261104_074357308, 本部棟正面</gen:value>
@@ -17579,10 +17611,10 @@
                 <gen:value>地図情報レベル500相当</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.水平σ">
-                <gen:value>0.06 m</gen:value>
+                <gen:value>0.15 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.標高σ">
-                <gen:value>0.05 m</gen:value>
+                <gen:value>0.07 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="出どころ（いちばん弱い値）">
                 <gen:value>正面化した写真を何枚も使い、窓を検出して写真どうしで照合した</gen:value>
@@ -17591,7 +17623,7 @@
                 <gen:value>f6</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="メモ">
-                <gen:value>写真 5 枚の正面化で窓を検出し、写真どうしで照合（w060）</gen:value>
+                <gen:value>写真 5 枚の正面化で窓を検出し、写真どうしで照合（w060）。確かさは、写真どうしの食い違いに面の縮尺の幅を足した値（横＝柱間の ±（1.02 %）、縦＝面の上端の高さの ±（1.00 %））</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="根拠の写真">
                 <gen:value>PXL_20261103_042900775, PXL_20261104_074357308, PXL_20261105_064601738, PXL_20261107_070120982, 本部棟正面</gen:value>
@@ -17617,10 +17649,10 @@
                 <gen:value>地図情報レベル500相当</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.水平σ">
-                <gen:value>0.11 m</gen:value>
+                <gen:value>0.22 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.標高σ">
-                <gen:value>0.05 m</gen:value>
+                <gen:value>0.07 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="出どころ（いちばん弱い値）">
                 <gen:value>正面化した写真を何枚も使い、窓を検出して写真どうしで照合した</gen:value>
@@ -17629,7 +17661,7 @@
                 <gen:value>f6</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="メモ">
-                <gen:value>写真 7 枚の正面化で窓を検出し、写真どうしで照合（w072）</gen:value>
+                <gen:value>写真 7 枚の正面化で窓を検出し、写真どうしで照合（w072）。確かさは、写真どうしの食い違いに面の縮尺の幅を足した値（横＝柱間の ±（1.02 %）、縦＝面の上端の高さの ±（1.00 %））</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="根拠の写真">
                 <gen:value>PXL_20261103_042721424, PXL_20261103_042734715, PXL_20261105_064601738, PXL_20261105_064609316, PXL_20261105_064614185, PXL_20261107_070052168, PXL_20261107_070120982</gen:value>
@@ -17655,10 +17687,10 @@
                 <gen:value>地図情報レベル500相当</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.水平σ">
-                <gen:value>0.06 m</gen:value>
+                <gen:value>0.23 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="精度.標高σ">
-                <gen:value>0.05 m</gen:value>
+                <gen:value>0.07 m</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="出どころ（いちばん弱い値）">
                 <gen:value>正面化した写真を何枚も使い、窓を検出して写真どうしで照合した</gen:value>
@@ -17667,7 +17699,7 @@
                 <gen:value>f6</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="メモ">
-                <gen:value>写真 9 枚の正面化で窓を検出し、写真どうしで照合（w071）</gen:value>
+                <gen:value>写真 9 枚の正面化で窓を検出し、写真どうしで照合（w071）。確かさは、写真どうしの食い違いに面の縮尺の幅を足した値（横＝柱間の ±（1.02 %）、縦＝面の上端の高さの ±（1.00 %））</gen:value>
               </gen:stringAttribute>
               <gen:stringAttribute name="根拠の写真">
                 <gen:value>PXL_20261103_042721424, PXL_20261103_042734715, PXL_20261105_064600203, PXL_20261105_064601738, PXL_20261105_064609316, PXL_20261105_064614185, PXL_20261107_070052168, PXL_20261107_070104248, PXL_20261107_070120982</gen:value>
@@ -24788,15 +24820,47 @@
   </core:cityObjectMember>
   <core:cityObjectMember>
     <bldg:Building gml:id="bldg_feae3e15-dd53-4b4a-8f30-bb05525d15e3">
+      <gml:name>名城大学附属図書館</gml:name>
       <core:creationDate>2021-03-26</core:creationDate>
       <gen:stringAttribute name="LOD3の精度の物差し">
-        <gen:value>各地物の「精度.等級」は、棟 JSON の値の ± を σ×2 の幅とみなし（σ = ± × 0.5。棟の記録の ± は物差しの許容を積んだ幅で、標準偏差ではない）、作業規程の準則の地図情報レベルの標準偏差（PLATEAU 標準製品仕様書 6.3.3：500＝水平 0.25 m・標高 0.25 m、1000＝0.70・0.33、2500＝1.75・0.66）と比べたもの。水平と標高の悪い方を採る。棟の記録の窓は柱割り・幅・上下端の ± を縁の位置に伝えた値。写真から出した窓は、写真 1 枚ずつ面に正面化して縁を測り、写真どうしのばらつきから出した σ。建物の中での位置の確かさであり、地図上の位置は PLATEAU の足元（地図情報レベル 2500）に従う。屋上・底の輪郭も足元に従うので 2500 より良くならない。± が実際に当たるか（独立に測った正解が ± に入る割合）はまだ確かめていない。</gen:value>
+        <gen:value>各地物の「精度.等級」は、棟 JSON の値の ± を σ×2 の幅とみなし（σ = ± × 0.5。棟の記録の ± は物差しの許容を積んだ幅で、標準偏差ではない）、作業規程の準則の地図情報レベルの標準偏差（PLATEAU 標準製品仕様書 6.3.3：500＝水平 0.25 m・標高 0.25 m、1000＝0.70・0.33、2500＝1.75・0.66）と比べたもの。水平と標高の悪い方を採る。棟の記録の窓は柱割り・幅・上下端の ± を縁の位置に伝えた値。写真から出した窓は、写真 1 枚ずつ面に正面化して縁を測り、写真どうしのばらつきに、面の縮尺の幅（柱割りの原点からの距離 × 縮尺の ± の割合）を足した σ。建物の中での位置の確かさであり、地図上の位置は PLATEAU の足元（地図情報レベル 2500）に従う。屋上・底の輪郭も足元に従うので 2500 より良くならない。± が実際に当たるか（独立に測った正解が ± に入る割合）はまだ確かめていない。</gen:value>
       </gen:stringAttribute>
       <gen:stringAttribute name="LOD3の等級の内訳">
         <gen:value>{"installation": {"500": 5, "1000": 1, "2500": 4, "2500外": 8, "不明": 1}, "wall": {"2500": 4, "2500外": 4}, "window": {"500": 4, "1000": 23, "2500": 40, "2500外": 37}, "ground": {"2500": 1}, "roof": {"2500": 1}, "door": {"1000": 3, "2500": 1}, "floor": {"2500外": 1}, "ceiling": {"2500外": 1}}</gen:value>
       </gen:stringAttribute>
+      <gen:stringAttribute name="名称.出どころ">
+        <gen:value>写真で確定</gen:value>
+      </gen:stringAttribute>
+      <gen:stringAttribute name="名称.根拠">
+        <gen:value>https://www.meijo-u.ac.jp/about/campus/tempaku.html</gen:value>
+      </gen:stringAttribute>
+      <gen:stringAttribute name="名称.引用">
+        <gen:value>附属図書館</gen:value>
+      </gen:stringAttribute>
+      <gen:stringAttribute name="名称.照合">
+        <gen:value>引用をページの原文と照合して一致（2026-11-29T22:37:01、ページの sha256 67e61d454dd4）</gen:value>
+      </gen:stringAttribute>
+      <gen:stringAttribute name="名称.メモ">
+        <gen:value>外壁の文字「名城大學附屬図書館」を写真で読んだ。OpenStreetMap の名前「名城大学付属図書館」（way 163518269）、天白キャンパスのページの「附属図書館」と合う（docs/試行_構造と名称_11-19.md）</gen:value>
+      </gen:stringAttribute>
+      <gen:stringAttribute name="建築年.出どころ">
+        <gen:value>Web で確認</gen:value>
+      </gen:stringAttribute>
+      <gen:stringAttribute name="建築年.根拠">
+        <gen:value>https://www.meijo-u.ac.jp/library/outline/organization.html</gen:value>
+      </gen:stringAttribute>
+      <gen:stringAttribute name="建築年.引用">
+        <gen:value>附属図書館建設工事竣工</gen:value>
+      </gen:stringAttribute>
+      <gen:stringAttribute name="建築年.照合">
+        <gen:value>引用をページの原文と照合して一致（2026-11-29T22:37:01、ページの sha256 14eb909dd725）</gen:value>
+      </gen:stringAttribute>
+      <gen:stringAttribute name="建築年.メモ">
+        <gen:value>附属図書館の組織・沿革のページの 1986 年（昭和 61 年）の行。大学の年表の 1986 年にも「附属図書館、理工学部 11 号館・12 号館竣工」（docs/試行_建築年_図書館_11-19.md）</gen:value>
+      </gen:stringAttribute>
       <bldg:class codeSpace="../../codelists/Building_class.xml">3002</bldg:class>
       <bldg:usage codeSpace="../../codelists/Building_usage.xml">422</bldg:usage>
+      <bldg:yearOfConstruction>1986</bldg:yearOfConstruction>
       <bldg:measuredHeight uom="m">33.7</bldg:measuredHeight>
       <bldg:storeysAboveGround>5</bldg:storeysAboveGround>
       <bldg:lod0FootPrint>
@@ -46280,15 +46344,47 @@
   </core:cityObjectMember>
   <core:cityObjectMember>
     <bldg:Building gml:id="bldg_89288d72-791f-424c-aadd-fb81a2ef906f">
+      <gml:name>タワー75</gml:name>
       <core:creationDate>2021-03-26</core:creationDate>
       <gen:stringAttribute name="LOD3の精度の物差し">
-        <gen:value>各地物の「精度.等級」は、棟 JSON の値の ± を σ×2 の幅とみなし（σ = ± × 0.5。棟の記録の ± は物差しの許容を積んだ幅で、標準偏差ではない）、作業規程の準則の地図情報レベルの標準偏差（PLATEAU 標準製品仕様書 6.3.3：500＝水平 0.25 m・標高 0.25 m、1000＝0.70・0.33、2500＝1.75・0.66）と比べたもの。水平と標高の悪い方を採る。棟の記録の窓は柱割り・幅・上下端の ± を縁の位置に伝えた値。写真から出した窓は、写真 1 枚ずつ面に正面化して縁を測り、写真どうしのばらつきから出した σ。建物の中での位置の確かさであり、地図上の位置は PLATEAU の足元（地図情報レベル 2500）に従う。屋上・底の輪郭も足元に従うので 2500 より良くならない。± が実際に当たるか（独立に測った正解が ± に入る割合）はまだ確かめていない。</gen:value>
+        <gen:value>各地物の「精度.等級」は、棟 JSON の値の ± を σ×2 の幅とみなし（σ = ± × 0.5。棟の記録の ± は物差しの許容を積んだ幅で、標準偏差ではない）、作業規程の準則の地図情報レベルの標準偏差（PLATEAU 標準製品仕様書 6.3.3：500＝水平 0.25 m・標高 0.25 m、1000＝0.70・0.33、2500＝1.75・0.66）と比べたもの。水平と標高の悪い方を採る。棟の記録の窓は柱割り・幅・上下端の ± を縁の位置に伝えた値。写真から出した窓は、写真 1 枚ずつ面に正面化して縁を測り、写真どうしのばらつきに、面の縮尺の幅（柱割りの原点からの距離 × 縮尺の ± の割合）を足した σ。建物の中での位置の確かさであり、地図上の位置は PLATEAU の足元（地図情報レベル 2500）に従う。屋上・底の輪郭も足元に従うので 2500 より良くならない。± が実際に当たるか（独立に測った正解が ± に入る割合）はまだ確かめていない。</gen:value>
       </gen:stringAttribute>
       <gen:stringAttribute name="LOD3の等級の内訳">
         <gen:value>{"installation": {"500": 3, "1000": 1, "2500": 10, "2500外": 11}, "wall": {"2500": 3, "2500外": 18, "不明": 5}, "door": {"2500": 3, "2500外": 3}, "window": {"1000": 1, "2500": 41, "2500外": 319}, "roof": {"2500": 1, "2500外": 2}, "ground": {"2500": 1}, "ceiling": {"2500外": 1}}</gen:value>
       </gen:stringAttribute>
+      <gen:stringAttribute name="名称.出どころ">
+        <gen:value>Web で確認</gen:value>
+      </gen:stringAttribute>
+      <gen:stringAttribute name="名称.根拠">
+        <gen:value>https://www.meijo-u.ac.jp/about/campus/tempaku.html</gen:value>
+      </gen:stringAttribute>
+      <gen:stringAttribute name="名称.引用">
+        <gen:value>タワー75</gen:value>
+      </gen:stringAttribute>
+      <gen:stringAttribute name="名称.照合">
+        <gen:value>引用をページの原文と照合して一致（2026-11-29T22:37:01、ページの sha256 67e61d454dd4）</gen:value>
+      </gen:stringAttribute>
+      <gen:stringAttribute name="名称.メモ">
+        <gen:value>天白キャンパスのページの施設の一覧</gen:value>
+      </gen:stringAttribute>
+      <gen:stringAttribute name="建築年.出どころ">
+        <gen:value>Web で確認</gen:value>
+      </gen:stringAttribute>
+      <gen:stringAttribute name="建築年.根拠">
+        <gen:value>https://www.meijo-u.ac.jp/100th/history/</gen:value>
+      </gen:stringAttribute>
+      <gen:stringAttribute name="建築年.引用">
+        <gen:value>「タワー75，共通講義棟南」が落成</gen:value>
+      </gen:stringAttribute>
+      <gen:stringAttribute name="建築年.照合">
+        <gen:value>引用をページの原文と照合して一致（2026-11-29T22:37:01、ページの sha256 afe59e6ad56d）</gen:value>
+      </gen:stringAttribute>
+      <gen:stringAttribute name="建築年.メモ">
+        <gen:value>大学の年表の 2002 年の行（開学 75 周年記念事業）。年表の言葉は「落成」</gen:value>
+      </gen:stringAttribute>
       <bldg:class codeSpace="../../codelists/Building_class.xml">3002</bldg:class>
       <bldg:usage codeSpace="../../codelists/Building_usage.xml">422</bldg:usage>
+      <bldg:yearOfConstruction>2002</bldg:yearOfConstruction>
       <bldg:measuredHeight uom="m">83.1</bldg:measuredHeight>
       <bldg:storeysAboveGround>16</bldg:storeysAboveGround>
       <bldg:lod1Solid>
@@ -96632,15 +96728,47 @@
   </core:cityObjectMember>
   <core:cityObjectMember>
     <bldg:Building gml:id="bldg_f8e12e3c-913b-4ee1-926c-bec978e8ef65">
+      <gml:name>共通講義棟南</gml:name>
       <core:creationDate>2021-03-26</core:creationDate>
       <gen:stringAttribute name="LOD3の精度の物差し">
-        <gen:value>各地物の「精度.等級」は、棟 JSON の値の ± を σ×2 の幅とみなし（σ = ± × 0.5。棟の記録の ± は物差しの許容を積んだ幅で、標準偏差ではない）、作業規程の準則の地図情報レベルの標準偏差（PLATEAU 標準製品仕様書 6.3.3：500＝水平 0.25 m・標高 0.25 m、1000＝0.70・0.33、2500＝1.75・0.66）と比べたもの。水平と標高の悪い方を採る。棟の記録の窓は柱割り・幅・上下端の ± を縁の位置に伝えた値。写真から出した窓は、写真 1 枚ずつ面に正面化して縁を測り、写真どうしのばらつきから出した σ。建物の中での位置の確かさであり、地図上の位置は PLATEAU の足元（地図情報レベル 2500）に従う。屋上・底の輪郭も足元に従うので 2500 より良くならない。± が実際に当たるか（独立に測った正解が ± に入る割合）はまだ確かめていない。</gen:value>
+        <gen:value>各地物の「精度.等級」は、棟 JSON の値の ± を σ×2 の幅とみなし（σ = ± × 0.5。棟の記録の ± は物差しの許容を積んだ幅で、標準偏差ではない）、作業規程の準則の地図情報レベルの標準偏差（PLATEAU 標準製品仕様書 6.3.3：500＝水平 0.25 m・標高 0.25 m、1000＝0.70・0.33、2500＝1.75・0.66）と比べたもの。水平と標高の悪い方を採る。棟の記録の窓は柱割り・幅・上下端の ± を縁の位置に伝えた値。写真から出した窓は、写真 1 枚ずつ面に正面化して縁を測り、写真どうしのばらつきに、面の縮尺の幅（柱割りの原点からの距離 × 縮尺の ± の割合）を足した σ。建物の中での位置の確かさであり、地図上の位置は PLATEAU の足元（地図情報レベル 2500）に従う。屋上・底の輪郭も足元に従うので 2500 より良くならない。± が実際に当たるか（独立に測った正解が ± に入る割合）はまだ確かめていない。</gen:value>
       </gen:stringAttribute>
       <gen:stringAttribute name="LOD3の等級の内訳">
         <gen:value>{"installation": {"500": 4, "1000": 3, "2500": 14, "2500外": 5}, "wall": {"2500": 17, "2500外": 28, "不明": 29}, "roof": {"2500": 6, "2500外": 6}, "ground": {"2500": 1}, "window": {"2500": 7, "2500外": 16}, "ceiling": {"2500": 1}}</gen:value>
       </gen:stringAttribute>
+      <gen:stringAttribute name="名称.出どころ">
+        <gen:value>Web で確認</gen:value>
+      </gen:stringAttribute>
+      <gen:stringAttribute name="名称.根拠">
+        <gen:value>https://www.meijo-u.ac.jp/about/campus/tempaku.html</gen:value>
+      </gen:stringAttribute>
+      <gen:stringAttribute name="名称.引用">
+        <gen:value>共通講義棟南</gen:value>
+      </gen:stringAttribute>
+      <gen:stringAttribute name="名称.照合">
+        <gen:value>引用をページの原文と照合して一致（2026-11-29T22:37:01、ページの sha256 67e61d454dd4）</gen:value>
+      </gen:stringAttribute>
+      <gen:stringAttribute name="名称.メモ">
+        <gen:value>天白キャンパスのページの施設の一覧</gen:value>
+      </gen:stringAttribute>
+      <gen:stringAttribute name="建築年.出どころ">
+        <gen:value>Web で確認</gen:value>
+      </gen:stringAttribute>
+      <gen:stringAttribute name="建築年.根拠">
+        <gen:value>https://www.meijo-u.ac.jp/100th/history/</gen:value>
+      </gen:stringAttribute>
+      <gen:stringAttribute name="建築年.引用">
+        <gen:value>「タワー75，共通講義棟南」が落成</gen:value>
+      </gen:stringAttribute>
+      <gen:stringAttribute name="建築年.照合">
+        <gen:value>引用をページの原文と照合して一致（2026-11-29T22:37:01、ページの sha256 afe59e6ad56d）</gen:value>
+      </gen:stringAttribute>
+      <gen:stringAttribute name="建築年.メモ">
+        <gen:value>大学の年表の 2002 年の行（開学 75 周年記念事業）。年表の言葉は「落成」</gen:value>
+      </gen:stringAttribute>
       <bldg:class codeSpace="../../codelists/Building_class.xml">3002</bldg:class>
       <bldg:usage codeSpace="../../codelists/Building_usage.xml">422</bldg:usage>
+      <bldg:yearOfConstruction>2002</bldg:yearOfConstruction>
       <bldg:measuredHeight uom="m">25.9</bldg:measuredHeight>
       <bldg:storeysAboveGround>5</bldg:storeysAboveGround>
       <bldg:lod0FootPrint>
@@ -137154,16 +137282,6 @@
               <app:textureCoordinates ring="#line_8ee25d65-b3ad-5e93-b7c9-2c5627ea5324_0">0.9461016 0.7716109 0.9572527 0.7716109 0.9572527 0.7980948 0.9461016 0.7980948 0.9461016 0.7716109</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_dbd57207-cc06-5999-bb84-30254f510323">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_dbd57207-cc06-5999-bb84-30254f510323_0">0.9461016 0.8325238 0.9572527 0.8325238 0.9572527 0.8590077 0.9461016 0.8590077 0.9461016 0.8325238</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_7de196fd-4dcd-5bb1-84a9-3dd7dd3cabda">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_7de196fd-4dcd-5bb1-84a9-3dd7dd3cabda_0">0.9461016 0.8934368 0.9572527 0.8934368 0.9572527 0.9199207 0.9461016 0.9199207 0.9461016 0.8934368</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
           <app:target uri="#poly_1754743a-7d0c-5af4-9ad8-d63f3a50723c">
             <app:TexCoordList>
               <app:textureCoordinates ring="#line_1754743a-7d0c-5af4-9ad8-d63f3a50723c_0">0.6452282 0.9995117 0.6445312 0.9995117 0.6445312 -0.0263905 0.8173553 -0.0263905 0.8173553 0.9995117 0.8166765 0.9995117 0.8166765 0.4956209 0.6452282 0.4956209 0.6452282 0.9995117</app:textureCoordinates>
@@ -137242,11 +137360,6 @@
           <app:target uri="#poly_c2f35b83-f601-58a8-aecf-07d24d727d07">
             <app:TexCoordList>
               <app:textureCoordinates ring="#line_c2f35b83-f601-58a8-aecf-07d24d727d07_0">0.8948630 0.4471136 0.9077286 0.4471136 0.9077286 0.4956209 0.8948630 0.4956209 0.8948630 0.4471136</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_c0068950-6148-5f35-8185-43cd5f28842d">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_c0068950-6148-5f35-8185-43cd5f28842d_0">0.8371769 0.9192237 0.8186382 0.9192237 0.8186382 0.1949591 0.8371769 0.1949591 0.8371769 0.9192237</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_0ccced84-8860-54de-964e-c07a2e3fdb35">
@@ -138006,11 +138119,6 @@
               <app:textureCoordinates ring="#line_de3fa988-67e9-509b-a403-43fcc498376e_0">0.2619206 0.4593032 0.2754616 0.4593032 0.2754616 0.5097418 0.2619206 0.5097418 0.2619206 0.4593032</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_cda1a707-c2b3-5281-862d-f4688ca4ee75">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_cda1a707-c2b3-5281-862d-f4688ca4ee75_0">0.2186109 0.1108186 0.2773602 0.1108186 0.2773602 0.1505103 0.2186109 0.1505103 0.2186109 0.1108186</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
           <app:target uri="#poly_e3800d9e-11c6-549c-a1cc-3ab41c4a658e">
             <app:TexCoordList>
               <app:textureCoordinates ring="#line_e3800d9e-11c6-549c-a1cc-3ab41c4a658e_0">0.2987798 0.1977965 0.3178403 0.1977965 0.3178403 0.9492164 0.2987798 0.9492164 0.2987798 0.1977965</app:textureCoordinates>
@@ -138192,9 +138300,39 @@
               <app:textureCoordinates ring="#line_c08041d8-2157-522c-8c7c-0a11fd61c320_0">0.0729705 0.0014873 0.0896972 0.0014873 0.0896972 0.0419101 0.0729705 0.0419101 0.0729705 0.0014873</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_dfcfada9-78d2-5e5b-8555-068f465c5059">
+          <app:target uri="#poly_c55c0989-5202-5f15-ac79-4a2afa04fa60">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_dfcfada9-78d2-5e5b-8555-068f465c5059_0">0.8000488 0.9995508 0.8000488 0.5776367 0.9820571 0.5776367 0.9820571 0.9995508 0.8000488 0.9995508</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_c55c0989-5202-5f15-ac79-4a2afa04fa60_0">0.9751410 0.9995508 0.8007618 0.9995508 0.8007618 0.5776367 0.9751410 0.5776367 0.9751410 0.8417578 0.9751410 0.9213477 0.9751410 0.9995508</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_c55c0989-5202-5f15-ac79-4a2afa04fa60_1">0.8143066 0.6487305 0.9623535 0.6487305 0.9623535 0.6053711 0.8143066 0.6053711 0.8143066 0.6487305</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_c55c0989-5202-5f15-ac79-4a2afa04fa60_2">0.8143066 0.7274414 0.9623535 0.7274414 0.9623535 0.6840820 0.8143066 0.6840820 0.8143066 0.7274414</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_c55c0989-5202-5f15-ac79-4a2afa04fa60_3">0.8143066 0.8061523 0.9623535 0.8061523 0.9623535 0.7627930 0.8143066 0.7627930 0.8143066 0.8061523</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_c55c0989-5202-5f15-ac79-4a2afa04fa60_4">0.9623535 0.8848633 0.9623535 0.8415039 0.8143066 0.8415039 0.8143066 0.8848633 0.9623535 0.8848633</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_c55c0989-5202-5f15-ac79-4a2afa04fa60_5">0.9623535 0.9635742 0.9623535 0.9202148 0.8143066 0.9202148 0.8143066 0.9635742 0.9623535 0.9635742</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_651bc7eb-b927-5e05-a093-b985c62d0569">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_651bc7eb-b927-5e05-a093-b985c62d0569_0">0.8143066 0.6053711 0.9623535 0.6053711 0.9623535 0.6487305 0.8143066 0.6487305 0.8143066 0.6053711</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_4c390073-c30f-5a8f-99a3-31c46498ebc2">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_4c390073-c30f-5a8f-99a3-31c46498ebc2_0">0.8143066 0.6840820 0.9623535 0.6840820 0.9623535 0.7274414 0.8143066 0.7274414 0.8143066 0.6840820</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_bed6ca74-104f-582c-95dd-82b7adbe033d">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_bed6ca74-104f-582c-95dd-82b7adbe033d_0">0.8143066 0.7627930 0.9623535 0.7627930 0.9623535 0.8061523 0.8143066 0.8061523 0.8143066 0.7627930</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_811a23da-9392-5d02-85ff-d9931847c85f">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_811a23da-9392-5d02-85ff-d9931847c85f_0">0.8143066 0.8415039 0.9623535 0.8415039 0.9623535 0.8848633 0.8143066 0.8848633 0.8143066 0.8415039</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_91673e12-df30-53e1-a0d6-3cc34051996a">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_91673e12-df30-53e1-a0d6-3cc34051996a_0">0.8143066 0.9202148 0.9623535 0.9202148 0.9623535 0.9635742 0.8143066 0.9635742 0.8143066 0.9202148</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
         </app:ParameterizedTexture>
@@ -138203,6 +138341,66 @@
         <app:ParameterizedTexture gml:id="tex_14049d77-8b5a-5b12-b4be-abb3966ddf20">
           <app:imageURI>52365768_bldg_6697_appearance/atlas_03.jpg</app:imageURI>
           <app:mimeType>image/jpeg</app:mimeType>
+          <app:target uri="#poly_97990f3c-1651-5fac-a44f-465ccf207386">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_97990f3c-1651-5fac-a44f-465ccf207386_0">0.0004883 0.5043945 0.0004883 0.0102539 0.7710425 0.0102539 0.7710425 0.5043945 0.0004883 0.5043945</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_97990f3c-1651-5fac-a44f-465ccf207386_1">0.5147461 0.0899414 0.5147461 0.0454102 0.4965820 0.0454102 0.4965820 0.0899414 0.5147461 0.0899414</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_97990f3c-1651-5fac-a44f-465ccf207386_2">0.0766602 0.2163086 0.0766602 0.1586914 0.0405273 0.1586914 0.0405273 0.2163086 0.0766602 0.2163086</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_97990f3c-1651-5fac-a44f-465ccf207386_3">0.5903320 0.2163086 0.5903320 0.1586914 0.5620117 0.1586914 0.5620117 0.2163086 0.5903320 0.2163086</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_97990f3c-1651-5fac-a44f-465ccf207386_4">0.7485352 0.1586914 0.7172852 0.1586914 0.7172852 0.2163086 0.7485352 0.2163086 0.7485352 0.1586914</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_97990f3c-1651-5fac-a44f-465ccf207386_5">0.0766602 0.2397461 0.0405273 0.2397461 0.0405273 0.3012695 0.0766602 0.3012695 0.0766602 0.2397461</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_97990f3c-1651-5fac-a44f-465ccf207386_6">0.7485352 0.3012695 0.7485352 0.2397461 0.7124023 0.2397461 0.7124023 0.3012695 0.7485352 0.3012695</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_97990f3c-1651-5fac-a44f-465ccf207386_7">0.4760742 0.3920898 0.4760742 0.1616211 0.3022461 0.1616211 0.3022461 0.3920898 0.4760742 0.3920898</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_97990f3c-1651-5fac-a44f-465ccf207386_8">0.0766602 0.3842773 0.0766602 0.3256836 0.0405273 0.3256836 0.0405273 0.3842773 0.0766602 0.3842773</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_97990f3c-1651-5fac-a44f-465ccf207386_9">0.7485352 0.3256836 0.7124023 0.3256836 0.7124023 0.3842773 0.7485352 0.3842773 0.7485352 0.3256836</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_97990f3c-1651-5fac-a44f-465ccf207386_10">0.4770508 0.4604492 0.3041992 0.4604492 0.3041992 0.4741211 0.4770508 0.4741211 0.4770508 0.4604492</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_14797c11-49e2-5de6-a6c6-0cb433800114">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_14797c11-49e2-5de6-a6c6-0cb433800114_0">0.7124023 0.3256836 0.7485352 0.3256836 0.7485352 0.3842773 0.7124023 0.3842773 0.7124023 0.3256836</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_62082903-75fb-5e4e-90c5-5bc8fd12ae16">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_62082903-75fb-5e4e-90c5-5bc8fd12ae16_0">0.7124023 0.2397461 0.7485352 0.2397461 0.7485352 0.3012695 0.7124023 0.3012695 0.7124023 0.2397461</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_9ecbb85f-3cd5-5461-9083-a993998f3858">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_9ecbb85f-3cd5-5461-9083-a993998f3858_0">0.7172852 0.1586914 0.7485352 0.1586914 0.7485352 0.2163086 0.7172852 0.2163086 0.7172852 0.1586914</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_17989a4c-2d81-55b8-acdc-2bd7883b0274">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_17989a4c-2d81-55b8-acdc-2bd7883b0274_0">0.5620117 0.1586914 0.5903320 0.1586914 0.5903320 0.2163086 0.5620117 0.2163086 0.5620117 0.1586914</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_7ffa57ee-48bb-5243-b03c-028fc075ae1d">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_7ffa57ee-48bb-5243-b03c-028fc075ae1d_0">0.0405273 0.3256836 0.0766602 0.3256836 0.0766602 0.3842773 0.0405273 0.3842773 0.0405273 0.3256836</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_c1537885-d335-58e4-ae12-191922cff814">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_c1537885-d335-58e4-ae12-191922cff814_0">0.0405273 0.2397461 0.0766602 0.2397461 0.0766602 0.3012695 0.0405273 0.3012695 0.0405273 0.2397461</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_d58e95d1-13af-5c8b-8299-156ac0dbe2af">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_d58e95d1-13af-5c8b-8299-156ac0dbe2af_0">0.3041992 0.4604492 0.4770508 0.4604492 0.4770508 0.4741211 0.3041992 0.4741211 0.3041992 0.4604492</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_6ea72626-3b65-5d78-af46-e925ac8d2a4d">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_6ea72626-3b65-5d78-af46-e925ac8d2a4d_0">0.3022461 0.1616211 0.4760742 0.1616211 0.4760742 0.3920898 0.3022461 0.3920898 0.3022461 0.1616211</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_514b7d4d-438c-52b8-ba4c-126c87184f6d">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_514b7d4d-438c-52b8-ba4c-126c87184f6d_0">0.4965820 0.0454102 0.5147461 0.0454102 0.5147461 0.0899414 0.4965820 0.0899414 0.4965820 0.0454102</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
           <app:target uri="#poly_6de14c5f-8b45-54a8-8819-62d5435489e4">
             <app:TexCoordList>
               <app:textureCoordinates ring="#line_6de14c5f-8b45-54a8-8819-62d5435489e4_0">0.0004883 0.9995117 0.0004883 0.5053711 0.9657117 0.5053711 0.9657117 0.9995117 0.0004883 0.9995117</app:textureCoordinates>
@@ -138473,279 +138671,90 @@
               <app:textureCoordinates ring="#line_6d3c740d-5a8c-5bd4-a98f-d1f7f7f5f5df_0">0.9125977 0.5483398 0.9321289 0.5483398 0.9321289 0.5971680 0.9125977 0.5971680 0.9125977 0.5483398</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_e699b72e-c594-5b8a-a9c4-8c5d37f59c90">
+          <app:target uri="#poly_9fa3c634-b1ed-5f46-a871-2e2ee488917f">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_e699b72e-c594-5b8a-a9c4-8c5d37f59c90_0">0.0004883 0.5043945 0.0004883 0.0102539 0.9658035 0.0102539 0.9658035 0.5043945 0.0004883 0.5043945</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_e699b72e-c594-5b8a-a9c4-8c5d37f59c90_1">0.0207520 0.1577148 0.0207520 0.2172852 0.1045410 0.2172852 0.1045410 0.1577148 0.0207520 0.1577148</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_e699b72e-c594-5b8a-a9c4-8c5d37f59c90_2">0.1259277 0.1577148 0.1259277 0.2172852 0.2097168 0.2172852 0.2097168 0.1577148 0.1259277 0.1577148</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_e699b72e-c594-5b8a-a9c4-8c5d37f59c90_3">0.2311035 0.1577148 0.2311035 0.2172852 0.3148926 0.2172852 0.3148926 0.1577148 0.2311035 0.1577148</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_e699b72e-c594-5b8a-a9c4-8c5d37f59c90_4">0.0207520 0.3041992 0.1045410 0.3041992 0.1045410 0.2397461 0.0207520 0.2397461 0.0207520 0.3041992</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_e699b72e-c594-5b8a-a9c4-8c5d37f59c90_5">0.1259277 0.3041992 0.2097168 0.3041992 0.2097168 0.2397461 0.1259277 0.2397461 0.1259277 0.3041992</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_e699b72e-c594-5b8a-a9c4-8c5d37f59c90_6">0.2311035 0.2397461 0.2311035 0.3041992 0.3148926 0.3041992 0.3148926 0.2397461 0.2311035 0.2397461</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_e699b72e-c594-5b8a-a9c4-8c5d37f59c90_7">0.0207520 0.3920898 0.1045410 0.3920898 0.1045410 0.3237305 0.0207520 0.3237305 0.0207520 0.3920898</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_e699b72e-c594-5b8a-a9c4-8c5d37f59c90_8">0.1259277 0.3920898 0.2097168 0.3920898 0.2097168 0.3237305 0.1259277 0.3237305 0.1259277 0.3920898</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_e699b72e-c594-5b8a-a9c4-8c5d37f59c90_9">0.2311035 0.3237305 0.2311035 0.3920898 0.3148926 0.3920898 0.3148926 0.3237305 0.2311035 0.3237305</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_e699b72e-c594-5b8a-a9c4-8c5d37f59c90_10">0.0198242 0.4711914 0.0528809 0.4711914 0.0528809 0.4116211 0.0198242 0.4116211 0.0198242 0.4711914</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_e699b72e-c594-5b8a-a9c4-8c5d37f59c90_11">0.0724121 0.4711914 0.1054688 0.4711914 0.1054688 0.4116211 0.0724121 0.4116211 0.0724121 0.4711914</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_e699b72e-c594-5b8a-a9c4-8c5d37f59c90_12">0.1250000 0.4116211 0.1250000 0.4711914 0.1580566 0.4711914 0.1580566 0.4116211 0.1250000 0.4116211</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_e699b72e-c594-5b8a-a9c4-8c5d37f59c90_13">0.1775879 0.4116211 0.1775879 0.4711914 0.2106445 0.4711914 0.2106445 0.4116211 0.1775879 0.4116211</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_e699b72e-c594-5b8a-a9c4-8c5d37f59c90_14">0.2301758 0.4116211 0.2301758 0.4711914 0.2632324 0.4711914 0.2632324 0.4116211 0.2301758 0.4116211</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_e699b72e-c594-5b8a-a9c4-8c5d37f59c90_15">0.2827637 0.4711914 0.3158203 0.4711914 0.3158203 0.4116211 0.2827637 0.4116211 0.2827637 0.4711914</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_e699b72e-c594-5b8a-a9c4-8c5d37f59c90_16">0.3362793 0.2172852 0.4200684 0.2172852 0.4200684 0.1577148 0.3362793 0.1577148 0.3362793 0.2172852</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_e699b72e-c594-5b8a-a9c4-8c5d37f59c90_17">0.4414551 0.1577148 0.4414551 0.2172852 0.5252441 0.2172852 0.5252441 0.1577148 0.4414551 0.1577148</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_e699b72e-c594-5b8a-a9c4-8c5d37f59c90_18">0.5466309 0.2172852 0.6304199 0.2172852 0.6304199 0.1577148 0.5466309 0.1577148 0.5466309 0.2172852</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_e699b72e-c594-5b8a-a9c4-8c5d37f59c90_19">0.3362793 0.3041992 0.4200684 0.3041992 0.4200684 0.2397461 0.3362793 0.2397461 0.3362793 0.3041992</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_e699b72e-c594-5b8a-a9c4-8c5d37f59c90_20">0.4414551 0.2397461 0.4414551 0.3041992 0.5252441 0.3041992 0.5252441 0.2397461 0.4414551 0.2397461</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_e699b72e-c594-5b8a-a9c4-8c5d37f59c90_21">0.5466309 0.3041992 0.6304199 0.3041992 0.6304199 0.2397461 0.5466309 0.2397461 0.5466309 0.3041992</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_e699b72e-c594-5b8a-a9c4-8c5d37f59c90_22">0.3362793 0.3920898 0.4200684 0.3920898 0.4200684 0.3237305 0.3362793 0.3237305 0.3362793 0.3920898</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_e699b72e-c594-5b8a-a9c4-8c5d37f59c90_23">0.4414551 0.3237305 0.4414551 0.3920898 0.5252441 0.3920898 0.5252441 0.3237305 0.4414551 0.3237305</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_e699b72e-c594-5b8a-a9c4-8c5d37f59c90_24">0.5466309 0.3237305 0.5466309 0.3920898 0.6304199 0.3920898 0.6304199 0.3237305 0.5466309 0.3237305</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_e699b72e-c594-5b8a-a9c4-8c5d37f59c90_25">0.3353516 0.4116211 0.3353516 0.4711914 0.3684082 0.4711914 0.3684082 0.4116211 0.3353516 0.4116211</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_e699b72e-c594-5b8a-a9c4-8c5d37f59c90_26">0.3879395 0.4711914 0.4209961 0.4711914 0.4209961 0.4116211 0.3879395 0.4116211 0.3879395 0.4711914</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_e699b72e-c594-5b8a-a9c4-8c5d37f59c90_27">0.4405273 0.4711914 0.4735840 0.4711914 0.4735840 0.4116211 0.4405273 0.4116211 0.4405273 0.4711914</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_e699b72e-c594-5b8a-a9c4-8c5d37f59c90_28">0.4931152 0.4116211 0.4931152 0.4711914 0.5261719 0.4711914 0.5261719 0.4116211 0.4931152 0.4116211</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_e699b72e-c594-5b8a-a9c4-8c5d37f59c90_29">0.5457031 0.4711914 0.5787598 0.4711914 0.5787598 0.4116211 0.5457031 0.4116211 0.5457031 0.4711914</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_e699b72e-c594-5b8a-a9c4-8c5d37f59c90_30">0.5982910 0.4711914 0.6313477 0.4711914 0.6313477 0.4116211 0.5982910 0.4116211 0.5982910 0.4711914</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_e699b72e-c594-5b8a-a9c4-8c5d37f59c90_31">0.6518066 0.1577148 0.6518066 0.2172852 0.7355957 0.2172852 0.7355957 0.1577148 0.6518066 0.1577148</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_e699b72e-c594-5b8a-a9c4-8c5d37f59c90_32">0.7569824 0.2172852 0.8407715 0.2172852 0.8407715 0.1577148 0.7569824 0.1577148 0.7569824 0.2172852</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_e699b72e-c594-5b8a-a9c4-8c5d37f59c90_33">0.8621582 0.2172852 0.9459473 0.2172852 0.9459473 0.1577148 0.8621582 0.1577148 0.8621582 0.2172852</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_e699b72e-c594-5b8a-a9c4-8c5d37f59c90_34">0.6518066 0.2397461 0.6518066 0.3041992 0.7355957 0.3041992 0.7355957 0.2397461 0.6518066 0.2397461</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_e699b72e-c594-5b8a-a9c4-8c5d37f59c90_35">0.7569824 0.3041992 0.8407715 0.3041992 0.8407715 0.2397461 0.7569824 0.2397461 0.7569824 0.3041992</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_e699b72e-c594-5b8a-a9c4-8c5d37f59c90_36">0.8621582 0.3041992 0.9459473 0.3041992 0.9459473 0.2397461 0.8621582 0.2397461 0.8621582 0.3041992</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_e699b72e-c594-5b8a-a9c4-8c5d37f59c90_37">0.6518066 0.3237305 0.6518066 0.3920898 0.7355957 0.3920898 0.7355957 0.3237305 0.6518066 0.3237305</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_e699b72e-c594-5b8a-a9c4-8c5d37f59c90_38">0.7569824 0.3920898 0.8407715 0.3920898 0.8407715 0.3237305 0.7569824 0.3237305 0.7569824 0.3920898</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_e699b72e-c594-5b8a-a9c4-8c5d37f59c90_39">0.8621582 0.3920898 0.9459473 0.3920898 0.9459473 0.3237305 0.8621582 0.3237305 0.8621582 0.3920898</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_e699b72e-c594-5b8a-a9c4-8c5d37f59c90_40">0.6508789 0.4116211 0.6508789 0.4711914 0.6839355 0.4711914 0.6839355 0.4116211 0.6508789 0.4116211</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_e699b72e-c594-5b8a-a9c4-8c5d37f59c90_41">0.7034668 0.4711914 0.7365234 0.4711914 0.7365234 0.4116211 0.7034668 0.4116211 0.7034668 0.4711914</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_e699b72e-c594-5b8a-a9c4-8c5d37f59c90_42">0.7560547 0.4711914 0.7891113 0.4711914 0.7891113 0.4116211 0.7560547 0.4116211 0.7560547 0.4711914</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_e699b72e-c594-5b8a-a9c4-8c5d37f59c90_43">0.8086426 0.4116211 0.8086426 0.4711914 0.8416992 0.4711914 0.8416992 0.4116211 0.8086426 0.4116211</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_e699b72e-c594-5b8a-a9c4-8c5d37f59c90_44">0.8612305 0.4711914 0.8942871 0.4711914 0.8942871 0.4116211 0.8612305 0.4116211 0.8612305 0.4711914</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_e699b72e-c594-5b8a-a9c4-8c5d37f59c90_45">0.9138184 0.4711914 0.9468750 0.4711914 0.9468750 0.4116211 0.9138184 0.4116211 0.9138184 0.4711914</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_9fa3c634-b1ed-5f46-a871-2e2ee488917f_0">0.8449890 0.4907227 0.8886604 0.4907227 0.8886604 0.5044336 0.8668247 0.5044336 0.8449890 0.5044336 0.8449890 0.4907227</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_582794fb-500f-579a-a94f-7b70226c17c0">
+          <app:target uri="#poly_96abb1f7-e75b-5346-8af9-8ead83185c86">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_582794fb-500f-579a-a94f-7b70226c17c0_0">0.0207520 0.1577148 0.1045410 0.1577148 0.1045410 0.2172852 0.0207520 0.2172852 0.0207520 0.1577148</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_96abb1f7-e75b-5346-8af9-8ead83185c86_0">0.8886604 0.4907227 0.8449890 0.4907227 0.8449890 0.4262305 0.8449890 0.0825195 0.8886604 0.0825195 0.8886604 0.4907227</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_96abb1f7-e75b-5346-8af9-8ead83185c86_1">0.8548828 0.1536133 0.8775391 0.1536133 0.8775391 0.1102539 0.8548828 0.1102539 0.8548828 0.1536133</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_96abb1f7-e75b-5346-8af9-8ead83185c86_2">0.8548828 0.2323242 0.8775391 0.2323242 0.8775391 0.1889648 0.8548828 0.1889648 0.8548828 0.2323242</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_96abb1f7-e75b-5346-8af9-8ead83185c86_3">0.8548828 0.3110352 0.8775391 0.3110352 0.8775391 0.2676758 0.8548828 0.2676758 0.8548828 0.3110352</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_96abb1f7-e75b-5346-8af9-8ead83185c86_4">0.8775391 0.3897461 0.8775391 0.3463867 0.8548828 0.3463867 0.8548828 0.3897461 0.8775391 0.3897461</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_96abb1f7-e75b-5346-8af9-8ead83185c86_5">0.8775391 0.4684570 0.8775391 0.4250977 0.8548828 0.4250977 0.8548828 0.4684570 0.8775391 0.4684570</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_da49aa42-bf3f-5540-8885-a3a30191981c">
+          <app:target uri="#poly_776ca36a-7b4a-5467-b89a-449b943043d4">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_da49aa42-bf3f-5540-8885-a3a30191981c_0">0.7569824 0.1577148 0.8407715 0.1577148 0.8407715 0.2172852 0.7569824 0.2172852 0.7569824 0.1577148</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_776ca36a-7b4a-5467-b89a-449b943043d4_0">0.8548828 0.1102539 0.8775391 0.1102539 0.8775391 0.1536133 0.8548828 0.1536133 0.8548828 0.1102539</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_0fe9b96a-eb2d-5ac7-9cf6-a12f6f867206">
+          <app:target uri="#poly_80862e45-5d58-5f3a-b41c-fadbd3c8f935">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_0fe9b96a-eb2d-5ac7-9cf6-a12f6f867206_0">0.8621582 0.1577148 0.9459473 0.1577148 0.9459473 0.2172852 0.8621582 0.2172852 0.8621582 0.1577148</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_80862e45-5d58-5f3a-b41c-fadbd3c8f935_0">0.8548828 0.1889648 0.8775391 0.1889648 0.8775391 0.2323242 0.8548828 0.2323242 0.8548828 0.1889648</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_1ba4ef32-2290-54d6-ac6c-49e943b31cd7">
+          <app:target uri="#poly_aa024afe-f851-5cc2-a1b2-4fb4eb5b4897">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_1ba4ef32-2290-54d6-ac6c-49e943b31cd7_0">0.1259277 0.1577148 0.2097168 0.1577148 0.2097168 0.2172852 0.1259277 0.2172852 0.1259277 0.1577148</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_aa024afe-f851-5cc2-a1b2-4fb4eb5b4897_0">0.8548828 0.2676758 0.8775391 0.2676758 0.8775391 0.3110352 0.8548828 0.3110352 0.8548828 0.2676758</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_70a8c617-bfa1-5840-a8aa-dd255c67cce6">
+          <app:target uri="#poly_5de15b07-fc3b-561b-926e-7dbb5e05a6ea">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_70a8c617-bfa1-5840-a8aa-dd255c67cce6_0">0.2311035 0.1577148 0.3148926 0.1577148 0.3148926 0.2172852 0.2311035 0.2172852 0.2311035 0.1577148</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_5de15b07-fc3b-561b-926e-7dbb5e05a6ea_0">0.8548828 0.3463867 0.8775391 0.3463867 0.8775391 0.3897461 0.8548828 0.3897461 0.8548828 0.3463867</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_a186f0b5-8f45-5116-aae3-80502da95d84">
+          <app:target uri="#poly_638f6485-8429-533e-b208-e3c1ef472b0e">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_a186f0b5-8f45-5116-aae3-80502da95d84_0">0.3362793 0.1577148 0.4200684 0.1577148 0.4200684 0.2172852 0.3362793 0.2172852 0.3362793 0.1577148</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_638f6485-8429-533e-b208-e3c1ef472b0e_0">0.8548828 0.4250977 0.8775391 0.4250977 0.8775391 0.4684570 0.8548828 0.4684570 0.8548828 0.4250977</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_8fb735cb-b90a-534d-aaf9-b97ec455d0f7">
+          <app:target uri="#poly_bb3807e5-6a08-5870-9c76-b61769af97dc">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_8fb735cb-b90a-534d-aaf9-b97ec455d0f7_0">0.4414551 0.1577148 0.5252441 0.1577148 0.5252441 0.2172852 0.4414551 0.2172852 0.4414551 0.1577148</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_bb3807e5-6a08-5870-9c76-b61769af97dc_0">0.8428367 0.5044336 0.7719727 0.5044336 0.7719727 0.0825195 0.8428367 0.0825195 0.8428367 0.5044336</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_bb3807e5-6a08-5870-9c76-b61769af97dc_1">0.8311523 0.1079102 0.7836914 0.1079102 0.7836914 0.4793945 0.8311523 0.4793945 0.8311523 0.1079102</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_00de5750-8833-503f-8a6b-91c479652fd8">
+          <app:target uri="#poly_88923795-ae3a-5ca0-9e4a-087c8a0944d1">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_00de5750-8833-503f-8a6b-91c479652fd8_0">0.5466309 0.1577148 0.6304199 0.1577148 0.6304199 0.2172852 0.5466309 0.2172852 0.5466309 0.1577148</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_88923795-ae3a-5ca0-9e4a-087c8a0944d1_0">0.7836914 0.1079102 0.8311523 0.1079102 0.8311523 0.4793945 0.7836914 0.4793945 0.7836914 0.1079102</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_d97971ef-ab22-58e0-b81b-6a7397568296">
+          <app:target uri="#poly_57a11e4c-3e75-5aaf-8f0b-f001b5875703">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_d97971ef-ab22-58e0-b81b-6a7397568296_0">0.6518066 0.1577148 0.7355957 0.1577148 0.7355957 0.2172852 0.6518066 0.2172852 0.6518066 0.1577148</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_57a11e4c-3e75-5aaf-8f0b-f001b5875703_0">0.9341122 0.5044336 0.9044697 0.5044336 0.8896484 0.5044336 0.8896484 0.0825195 0.9044697 0.0825195 0.9341122 0.0825195 0.9341122 0.2680664 0.9341122 0.3466406 0.9341122 0.4262305 0.9341122 0.5044336</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_57a11e4c-3e75-5aaf-8f0b-f001b5875703_1">0.9006836 0.1536133 0.9233398 0.1536133 0.9233398 0.1102539 0.9006836 0.1102539 0.9006836 0.1536133</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_57a11e4c-3e75-5aaf-8f0b-f001b5875703_2">0.9006836 0.2323242 0.9233398 0.2323242 0.9233398 0.1889648 0.9006836 0.1889648 0.9006836 0.2323242</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_57a11e4c-3e75-5aaf-8f0b-f001b5875703_3">0.9006836 0.3110352 0.9233398 0.3110352 0.9233398 0.2676758 0.9006836 0.2676758 0.9006836 0.3110352</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_57a11e4c-3e75-5aaf-8f0b-f001b5875703_4">0.9233398 0.3897461 0.9233398 0.3463867 0.9006836 0.3463867 0.9006836 0.3897461 0.9233398 0.3897461</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_57a11e4c-3e75-5aaf-8f0b-f001b5875703_5">0.9233398 0.4684570 0.9233398 0.4250977 0.9006836 0.4250977 0.9006836 0.4684570 0.9233398 0.4684570</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_4494d606-ea05-5d3c-8797-ba1350dc59bc">
+          <app:target uri="#poly_c3a145df-b826-5884-802a-1755fce29c05">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_4494d606-ea05-5d3c-8797-ba1350dc59bc_0">0.0207520 0.2397461 0.1045410 0.2397461 0.1045410 0.3041992 0.0207520 0.3041992 0.0207520 0.2397461</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_c3a145df-b826-5884-802a-1755fce29c05_0">0.9006836 0.1102539 0.9233398 0.1102539 0.9233398 0.1536133 0.9006836 0.1536133 0.9006836 0.1102539</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_d8ff2961-eb5d-561b-94e9-43c5e82b978f">
+          <app:target uri="#poly_5145e8b5-86b9-591b-b421-31e5ad2a13f3">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_d8ff2961-eb5d-561b-94e9-43c5e82b978f_0">0.1259277 0.2397461 0.2097168 0.2397461 0.2097168 0.3041992 0.1259277 0.3041992 0.1259277 0.2397461</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_5145e8b5-86b9-591b-b421-31e5ad2a13f3_0">0.9006836 0.1889648 0.9233398 0.1889648 0.9233398 0.2323242 0.9006836 0.2323242 0.9006836 0.1889648</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_902eefca-8f73-5f38-bbc8-d7beb7a9e83a">
+          <app:target uri="#poly_b8bded48-13ae-5373-91b3-4b6dc537d7e1">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_902eefca-8f73-5f38-bbc8-d7beb7a9e83a_0">0.2311035 0.2397461 0.3148926 0.2397461 0.3148926 0.3041992 0.2311035 0.3041992 0.2311035 0.2397461</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_b8bded48-13ae-5373-91b3-4b6dc537d7e1_0">0.9006836 0.2676758 0.9233398 0.2676758 0.9233398 0.3110352 0.9006836 0.3110352 0.9006836 0.2676758</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_9b35c390-3e05-58dd-b125-e90e92ecf006">
+          <app:target uri="#poly_fbfebc3e-eccd-55e5-8b77-3ac819df4624">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_9b35c390-3e05-58dd-b125-e90e92ecf006_0">0.3362793 0.2397461 0.4200684 0.2397461 0.4200684 0.3041992 0.3362793 0.3041992 0.3362793 0.2397461</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_fbfebc3e-eccd-55e5-8b77-3ac819df4624_0">0.9006836 0.3463867 0.9233398 0.3463867 0.9233398 0.3897461 0.9006836 0.3897461 0.9006836 0.3463867</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_0b49fcfc-cc91-5871-ae53-8cdfb166b005">
+          <app:target uri="#poly_5f2bc9ee-ba2a-5599-9b44-196c72b2d035">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_0b49fcfc-cc91-5871-ae53-8cdfb166b005_0">0.4414551 0.2397461 0.5252441 0.2397461 0.5252441 0.3041992 0.4414551 0.3041992 0.4414551 0.2397461</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_0f2eb948-e5ad-5a62-b32c-7f5c9eacc84e">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_0f2eb948-e5ad-5a62-b32c-7f5c9eacc84e_0">0.5466309 0.2397461 0.6304199 0.2397461 0.6304199 0.3041992 0.5466309 0.3041992 0.5466309 0.2397461</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_4aa78210-bdb8-5085-8a53-65be2a19b734">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_4aa78210-bdb8-5085-8a53-65be2a19b734_0">0.6518066 0.2397461 0.7355957 0.2397461 0.7355957 0.3041992 0.6518066 0.3041992 0.6518066 0.2397461</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_e4e53a8b-7d28-542d-9cd9-5f5ae9016faa">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_e4e53a8b-7d28-542d-9cd9-5f5ae9016faa_0">0.7569824 0.2397461 0.8407715 0.2397461 0.8407715 0.3041992 0.7569824 0.3041992 0.7569824 0.2397461</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_2301fc53-6376-55c6-b204-8678b9e17c05">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_2301fc53-6376-55c6-b204-8678b9e17c05_0">0.8621582 0.2397461 0.9459473 0.2397461 0.9459473 0.3041992 0.8621582 0.3041992 0.8621582 0.2397461</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_248ca48f-1502-5a19-a396-efc1c92e0c37">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_248ca48f-1502-5a19-a396-efc1c92e0c37_0">0.0207520 0.3237305 0.1045410 0.3237305 0.1045410 0.3920898 0.0207520 0.3920898 0.0207520 0.3237305</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_bbdacf52-5757-5530-aeb1-2f4ee628c684">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_bbdacf52-5757-5530-aeb1-2f4ee628c684_0">0.1259277 0.3237305 0.2097168 0.3237305 0.2097168 0.3920898 0.1259277 0.3920898 0.1259277 0.3237305</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_fa2b8496-6b7e-5420-8eca-694b2db44b70">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_fa2b8496-6b7e-5420-8eca-694b2db44b70_0">0.2311035 0.3237305 0.3148926 0.3237305 0.3148926 0.3920898 0.2311035 0.3920898 0.2311035 0.3237305</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_ddbbce9d-b05a-578a-aa60-476b02eccc29">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_ddbbce9d-b05a-578a-aa60-476b02eccc29_0">0.3362793 0.3237305 0.4200684 0.3237305 0.4200684 0.3920898 0.3362793 0.3920898 0.3362793 0.3237305</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_7182af63-ee54-583a-807b-b15fdedee45f">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_7182af63-ee54-583a-807b-b15fdedee45f_0">0.4414551 0.3237305 0.5252441 0.3237305 0.5252441 0.3920898 0.4414551 0.3920898 0.4414551 0.3237305</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_d1b6d973-8708-5233-aec2-504d63c4bf6d">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_d1b6d973-8708-5233-aec2-504d63c4bf6d_0">0.5466309 0.3237305 0.6304199 0.3237305 0.6304199 0.3920898 0.5466309 0.3920898 0.5466309 0.3237305</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_e8a8fca1-c12c-5dee-97e8-c4862e335c5c">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_e8a8fca1-c12c-5dee-97e8-c4862e335c5c_0">0.6518066 0.3237305 0.7355957 0.3237305 0.7355957 0.3920898 0.6518066 0.3920898 0.6518066 0.3237305</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_b34df1ce-f010-5692-983e-82b79d5ca687">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_b34df1ce-f010-5692-983e-82b79d5ca687_0">0.7569824 0.3237305 0.8407715 0.3237305 0.8407715 0.3920898 0.7569824 0.3920898 0.7569824 0.3237305</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_9373ee20-4182-5494-ba0e-bc2be7d02da6">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_9373ee20-4182-5494-ba0e-bc2be7d02da6_0">0.8621582 0.3237305 0.9459473 0.3237305 0.9459473 0.3920898 0.8621582 0.3920898 0.8621582 0.3237305</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_3ebd7f5b-2097-5033-afa4-80f55cf54ae2">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_3ebd7f5b-2097-5033-afa4-80f55cf54ae2_0">0.0198242 0.4116211 0.0528809 0.4116211 0.0528809 0.4711914 0.0198242 0.4711914 0.0198242 0.4116211</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_7834f004-6608-546f-a266-4951aa63a8ab">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_7834f004-6608-546f-a266-4951aa63a8ab_0">0.0724121 0.4116211 0.1054688 0.4116211 0.1054688 0.4711914 0.0724121 0.4711914 0.0724121 0.4116211</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_34cc2e82-9f38-5c8c-aa66-5f720dc0a6e7">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_34cc2e82-9f38-5c8c-aa66-5f720dc0a6e7_0">0.1250000 0.4116211 0.1580566 0.4116211 0.1580566 0.4711914 0.1250000 0.4711914 0.1250000 0.4116211</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_5626a78a-75d0-51d1-85e7-10c676cf16c9">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_5626a78a-75d0-51d1-85e7-10c676cf16c9_0">0.1775879 0.4116211 0.2106445 0.4116211 0.2106445 0.4711914 0.1775879 0.4711914 0.1775879 0.4116211</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_bf7a5f77-4924-56f8-8906-019e79584e9c">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_bf7a5f77-4924-56f8-8906-019e79584e9c_0">0.2301758 0.4116211 0.2632324 0.4116211 0.2632324 0.4711914 0.2301758 0.4711914 0.2301758 0.4116211</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_4b1c4bc6-c30c-5a09-bfc0-accce1970f58">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_4b1c4bc6-c30c-5a09-bfc0-accce1970f58_0">0.2827637 0.4116211 0.3158203 0.4116211 0.3158203 0.4711914 0.2827637 0.4711914 0.2827637 0.4116211</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_2a2b811a-eeca-53f3-810a-eea12cd1fac3">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_2a2b811a-eeca-53f3-810a-eea12cd1fac3_0">0.3353516 0.4116211 0.3684082 0.4116211 0.3684082 0.4711914 0.3353516 0.4711914 0.3353516 0.4116211</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_ed590804-599e-5593-81e3-2c4a6a4a17dc">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_ed590804-599e-5593-81e3-2c4a6a4a17dc_0">0.3879395 0.4116211 0.4209961 0.4116211 0.4209961 0.4711914 0.3879395 0.4711914 0.3879395 0.4116211</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_a6bf7ee6-6ddc-5c6e-bd81-d5c95584136d">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_a6bf7ee6-6ddc-5c6e-bd81-d5c95584136d_0">0.4405273 0.4116211 0.4735840 0.4116211 0.4735840 0.4711914 0.4405273 0.4711914 0.4405273 0.4116211</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_5a43ed34-afa0-5f5c-957b-ab006b365628">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_5a43ed34-afa0-5f5c-957b-ab006b365628_0">0.4931152 0.4116211 0.5261719 0.4116211 0.5261719 0.4711914 0.4931152 0.4711914 0.4931152 0.4116211</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_fd9f83bc-9bbc-5e1a-97ee-354da6e9e0a3">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_fd9f83bc-9bbc-5e1a-97ee-354da6e9e0a3_0">0.5457031 0.4116211 0.5787598 0.4116211 0.5787598 0.4711914 0.5457031 0.4711914 0.5457031 0.4116211</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_b9191420-c5d7-5a2d-979f-3e3574588121">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_b9191420-c5d7-5a2d-979f-3e3574588121_0">0.5982910 0.4116211 0.6313477 0.4116211 0.6313477 0.4711914 0.5982910 0.4711914 0.5982910 0.4116211</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_352de5c6-d5b9-5184-8ae1-f885e0e61a05">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_352de5c6-d5b9-5184-8ae1-f885e0e61a05_0">0.6508789 0.4116211 0.6839355 0.4116211 0.6839355 0.4711914 0.6508789 0.4711914 0.6508789 0.4116211</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_039062a4-a2e6-5be1-b201-7263d6119250">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_039062a4-a2e6-5be1-b201-7263d6119250_0">0.7034668 0.4116211 0.7365234 0.4116211 0.7365234 0.4711914 0.7034668 0.4711914 0.7034668 0.4116211</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_26e6dfbb-bdb9-5bb2-9169-2695158f0d13">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_26e6dfbb-bdb9-5bb2-9169-2695158f0d13_0">0.7560547 0.4116211 0.7891113 0.4116211 0.7891113 0.4711914 0.7560547 0.4711914 0.7560547 0.4116211</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_6723262d-8752-5539-8177-74cdac4c5901">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_6723262d-8752-5539-8177-74cdac4c5901_0">0.8086426 0.4116211 0.8416992 0.4116211 0.8416992 0.4711914 0.8086426 0.4711914 0.8086426 0.4116211</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_878385ca-c0ba-59ad-b4b6-7b235195538e">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_878385ca-c0ba-59ad-b4b6-7b235195538e_0">0.8612305 0.4116211 0.8942871 0.4116211 0.8942871 0.4711914 0.8612305 0.4711914 0.8612305 0.4116211</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_0a28597b-4ff5-5252-b424-318e16c93b11">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_0a28597b-4ff5-5252-b424-318e16c93b11_0">0.9138184 0.4116211 0.9468750 0.4116211 0.9468750 0.4711914 0.9138184 0.4711914 0.9138184 0.4116211</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_5f2bc9ee-ba2a-5599-9b44-196c72b2d035_0">0.9006836 0.4250977 0.9233398 0.4250977 0.9233398 0.4684570 0.9006836 0.4684570 0.9006836 0.4250977</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
         </app:ParameterizedTexture>
@@ -138754,250 +138763,386 @@
         <app:ParameterizedTexture gml:id="tex_a2505c68-300a-5027-a4f6-c70efd43edf2">
           <app:imageURI>52365768_bldg_6697_appearance/atlas_04.jpg</app:imageURI>
           <app:mimeType>image/jpeg</app:mimeType>
-          <app:target uri="#poly_97990f3c-1651-5fac-a44f-465ccf207386">
+          <app:target uri="#poly_735979a0-1791-5d44-8cb3-e9876a64597c">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_97990f3c-1651-5fac-a44f-465ccf207386_0">0.0004883 0.9995117 0.0004883 0.5053711 0.7710425 0.5053711 0.7710425 0.9995117 0.0004883 0.9995117</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_97990f3c-1651-5fac-a44f-465ccf207386_1">0.5147461 0.5850586 0.5147461 0.5405273 0.4965820 0.5405273 0.4965820 0.5850586 0.5147461 0.5850586</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_97990f3c-1651-5fac-a44f-465ccf207386_2">0.0766602 0.7114258 0.0766602 0.6538086 0.0405273 0.6538086 0.0405273 0.7114258 0.0766602 0.7114258</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_97990f3c-1651-5fac-a44f-465ccf207386_3">0.5903320 0.7114258 0.5903320 0.6538086 0.5620117 0.6538086 0.5620117 0.7114258 0.5903320 0.7114258</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_97990f3c-1651-5fac-a44f-465ccf207386_4">0.7485352 0.6538086 0.7172852 0.6538086 0.7172852 0.7114258 0.7485352 0.7114258 0.7485352 0.6538086</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_97990f3c-1651-5fac-a44f-465ccf207386_5">0.0766602 0.7348633 0.0405273 0.7348633 0.0405273 0.7963867 0.0766602 0.7963867 0.0766602 0.7348633</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_97990f3c-1651-5fac-a44f-465ccf207386_6">0.7485352 0.7963867 0.7485352 0.7348633 0.7124023 0.7348633 0.7124023 0.7963867 0.7485352 0.7963867</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_97990f3c-1651-5fac-a44f-465ccf207386_7">0.4760742 0.8872070 0.4760742 0.6567383 0.3022461 0.6567383 0.3022461 0.8872070 0.4760742 0.8872070</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_97990f3c-1651-5fac-a44f-465ccf207386_8">0.0766602 0.8793945 0.0766602 0.8208008 0.0405273 0.8208008 0.0405273 0.8793945 0.0766602 0.8793945</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_97990f3c-1651-5fac-a44f-465ccf207386_9">0.7485352 0.8208008 0.7124023 0.8208008 0.7124023 0.8793945 0.7485352 0.8793945 0.7485352 0.8208008</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_97990f3c-1651-5fac-a44f-465ccf207386_10">0.4770508 0.9555664 0.3041992 0.9555664 0.3041992 0.9692383 0.4770508 0.9692383 0.4770508 0.9555664</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_0">0.0004883 0.5043918 0.0004883 0.4084152 0.0004883 0.0529465 0.3293359 0.0529465 0.3293359 0.1536105 0.3675849 0.1536105 0.6225781 0.1536105 0.6225781 0.0529465 0.9716610 0.0529465 0.9716610 0.5043918 0.0004883 0.5043918</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_1">0.9579102 0.1536105 0.9579102 0.0866184 0.6405664 0.0866184 0.6405664 0.1536105 0.9579102 0.1536105</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_2">0.1041406 0.0672043 0.1041406 0.1537277 0.3292383 0.1537277 0.3292383 0.0672043 0.1041406 0.0672043</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_3">0.0192969 0.1740793 0.0192969 0.2326730 0.1020508 0.2326730 0.1020508 0.1740793 0.0192969 0.1740793</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_4">0.1218359 0.1740793 0.1218359 0.2326730 0.2077734 0.2326730 0.2077734 0.1740793 0.1218359 0.1740793</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_5">0.2253320 0.1897043 0.2253320 0.2326730 0.3107812 0.2326730 0.3107813 0.1897043 0.2253320 0.1897043</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_6">0.0192969 0.3112863 0.1020508 0.3112863 0.1020508 0.2531809 0.0192969 0.2531809 0.0192969 0.3112863</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_7">0.1218359 0.3117746 0.2077734 0.3117746 0.2077734 0.2531809 0.1218359 0.2531809 0.1218359 0.3117746</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_8">0.2258203 0.2536691 0.2258203 0.3117746 0.3107813 0.3117746 0.3107812 0.2536691 0.2258203 0.2536691</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_9">0.0192969 0.3898996 0.1020508 0.3898996 0.1020508 0.3322824 0.0192969 0.3322824 0.0192969 0.3898996</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_10">0.1218359 0.3903879 0.2077734 0.3903879 0.2077734 0.3322824 0.1218359 0.3322824 0.1218359 0.3903879</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_11">0.2253320 0.3327707 0.2253320 0.3908762 0.3107812 0.3908762 0.3107812 0.3327707 0.2253320 0.3327707</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_12">0.0183008 0.4690012 0.0520117 0.4690012 0.0520117 0.4108957 0.0183008 0.4108957 0.0183008 0.4690012</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_13">0.0700586 0.4694895 0.1037500 0.4694895 0.1037500 0.4113840 0.0700586 0.4113840 0.0700586 0.4694895</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_14">0.1218359 0.4113840 0.1218359 0.4699777 0.1555273 0.4699777 0.1555273 0.4113840 0.1218359 0.4113840</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_15">0.1735938 0.4118723 0.1735938 0.4707004 0.2077734 0.4707004 0.2077734 0.4118723 0.1735938 0.4118723</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_16">0.2255859 0.4121066 0.2255859 0.4707004 0.2595117 0.4707004 0.2595117 0.4121066 0.2255859 0.4121066</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_17">0.2780859 0.4707004 0.3110352 0.4707004 0.3110352 0.4123605 0.2780859 0.4123605 0.2780859 0.4707004</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_18">0.4328516 0.2326730 0.5190430 0.2326730 0.5190430 0.1740793 0.4328516 0.1740793 0.4328516 0.2326730</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_19">0.5368555 0.1745676 0.5368555 0.2329074 0.6228125 0.2329074 0.6228125 0.1745676 0.5368555 0.1745676</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_20">0.3288477 0.2326730 0.4143164 0.2326730 0.4143164 0.1794504 0.3288477 0.1794504 0.3288477 0.2326730</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_21">0.3288477 0.3117746 0.4143164 0.3117746 0.4143164 0.2531809 0.3288477 0.2531809 0.3288477 0.3117746</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_22">0.5368555 0.2536691 0.5368555 0.3112863 0.6228125 0.3112863 0.6228125 0.2536691 0.5368555 0.2536691</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_23">0.4323828 0.3117746 0.4855859 0.3117746 0.4855859 0.2536691 0.4323828 0.2536691 0.4323828 0.3117746</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_24">0.5368555 0.3906223 0.6228125 0.3906223 0.6228125 0.3325168 0.5368555 0.3325168 0.5368555 0.3906223</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_25">0.4328516 0.3327707 0.4328516 0.3908762 0.5190430 0.3908762 0.5190430 0.3327707 0.4328516 0.3327707</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_26">0.3288477 0.3331809 0.3288477 0.3908762 0.4143164 0.3908762 0.4143164 0.3331809 0.3288477 0.3331809</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_27">0.5363867 0.4118723 0.5363867 0.4704660 0.5705664 0.4704660 0.5705664 0.4118723 0.5363867 0.4118723</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_28">0.5888672 0.4709543 0.6228125 0.4709543 0.6228125 0.4118723 0.5888672 0.4118723 0.5888672 0.4709543</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_29">0.3288477 0.4709543 0.3630273 0.4709543 0.3630273 0.4123605 0.3288477 0.4123605 0.3288477 0.4709543</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_30">0.3811133 0.4123605 0.3811133 0.4709543 0.4147852 0.4709543 0.4147852 0.4123605 0.3811133 0.4123605</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_31">0.4328516 0.4709543 0.4665625 0.4709543 0.4665625 0.4123605 0.4328516 0.4123605 0.4328516 0.4709543</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_32">0.4850977 0.4709543 0.5190430 0.4709543 0.5190430 0.4123605 0.4850977 0.4123605 0.4850977 0.4709543</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_33">0.6635742 0.1745676 0.6635742 0.2326730 0.7265625 0.2326730 0.7265625 0.1745676 0.6635742 0.1745676</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_34">0.7448633 0.2326730 0.8298437 0.2326730 0.8298437 0.1745676 0.7448633 0.1745676 0.7448633 0.2326730</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_35">0.8479102 0.2331613 0.9343164 0.2331613 0.9343164 0.1745676 0.8479102 0.1745676 0.8479102 0.2331613</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_36">0.8479102 0.2539035 0.8479102 0.3115207 0.9343164 0.3115207 0.9343164 0.2539035 0.8479102 0.2539035</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_37">0.6635742 0.3117746 0.7265625 0.3117746 0.7265625 0.2536691 0.6635742 0.2536691 0.6635742 0.3117746</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_38">0.7448633 0.3117746 0.8298437 0.3117746 0.8298437 0.2541574 0.7448633 0.2541574 0.7448633 0.3117746</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_39">0.8479102 0.3327707 0.8479102 0.3693918 0.9343164 0.3693918 0.9343164 0.3327707 0.8479102 0.3327707</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_40">0.7448633 0.3742746 0.8298437 0.3742746 0.8298437 0.3327707 0.7448633 0.3327707 0.7448633 0.3742746</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_41">0.6635742 0.3898996 0.7265625 0.3898996 0.7265625 0.3327707 0.6635742 0.3327707 0.6635742 0.3898996</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_42">0.7438867 0.4118723 0.7438867 0.4704660 0.7773438 0.4704660 0.7773437 0.4118723 0.7438867 0.4118723</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_43">0.8474023 0.4699777 0.8811133 0.4699777 0.8811133 0.4123605 0.8474023 0.4123605 0.8474023 0.4699777</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_44">0.8991797 0.4699777 0.9333594 0.4699777 0.9333594 0.4123605 0.8991797 0.4123605 0.8991797 0.4699777</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_45">0.6926367 0.4121066 0.6926367 0.4704660 0.7260742 0.4704660 0.7260742 0.4121066 0.6926367 0.4121066</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_46">0.6403906 0.4704660 0.6745703 0.4704660 0.6745703 0.4123605 0.6403906 0.4123605 0.6403906 0.4704660</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_47">0.7954102 0.4704660 0.8293555 0.4704660 0.8293555 0.4123605 0.7954102 0.4123605 0.7954102 0.4704660</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_14797c11-49e2-5de6-a6c6-0cb433800114">
+          <app:target uri="#poly_54faf185-7a3b-56a7-bca3-67fef754a2a6">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_14797c11-49e2-5de6-a6c6-0cb433800114_0">0.7124023 0.8208008 0.7485352 0.8208008 0.7485352 0.8793945 0.7124023 0.8793945 0.7124023 0.8208008</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_54faf185-7a3b-56a7-bca3-67fef754a2a6_0">0.3288477 0.4123605 0.3630273 0.4123605 0.3630273 0.4709543 0.3288477 0.4709543 0.3288477 0.4123605</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_62082903-75fb-5e4e-90c5-5bc8fd12ae16">
+          <app:target uri="#poly_8db95f71-2378-59bc-b647-c5011b5e55d2">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_62082903-75fb-5e4e-90c5-5bc8fd12ae16_0">0.7124023 0.7348633 0.7485352 0.7348633 0.7485352 0.7963867 0.7124023 0.7963867 0.7124023 0.7348633</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_8db95f71-2378-59bc-b647-c5011b5e55d2_0">0.3811133 0.4123605 0.4147852 0.4123605 0.4147852 0.4709543 0.3811133 0.4709543 0.3811133 0.4123605</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_9ecbb85f-3cd5-5461-9083-a993998f3858">
+          <app:target uri="#poly_e6f47c50-a32a-5580-ac72-e2fe2e320d2d">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_9ecbb85f-3cd5-5461-9083-a993998f3858_0">0.7172852 0.6538086 0.7485352 0.6538086 0.7485352 0.7114258 0.7172852 0.7114258 0.7172852 0.6538086</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_e6f47c50-a32a-5580-ac72-e2fe2e320d2d_0">0.4328516 0.4123605 0.4665625 0.4123605 0.4665625 0.4709543 0.4328516 0.4709543 0.4328516 0.4123605</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_17989a4c-2d81-55b8-acdc-2bd7883b0274">
+          <app:target uri="#poly_b8158e0c-3cd9-52e6-b4b4-091ca242a8e6">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_17989a4c-2d81-55b8-acdc-2bd7883b0274_0">0.5620117 0.6538086 0.5903320 0.6538086 0.5903320 0.7114258 0.5620117 0.7114258 0.5620117 0.6538086</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_b8158e0c-3cd9-52e6-b4b4-091ca242a8e6_0">0.4850977 0.4123605 0.5190430 0.4123605 0.5190430 0.4709543 0.4850977 0.4709543 0.4850977 0.4123605</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_7ffa57ee-48bb-5243-b03c-028fc075ae1d">
+          <app:target uri="#poly_6976e58a-dc9f-5396-b913-04eabb2682ff">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_7ffa57ee-48bb-5243-b03c-028fc075ae1d_0">0.0405273 0.8208008 0.0766602 0.8208008 0.0766602 0.8793945 0.0405273 0.8793945 0.0405273 0.8208008</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_6976e58a-dc9f-5396-b913-04eabb2682ff_0">0.5888672 0.4118723 0.6228125 0.4118723 0.6228125 0.4709543 0.5888672 0.4709543 0.5888672 0.4118723</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_c1537885-d335-58e4-ae12-191922cff814">
+          <app:target uri="#poly_05f4602f-94a6-5a6d-a75a-35628a38e6b1">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_c1537885-d335-58e4-ae12-191922cff814_0">0.0405273 0.7348633 0.0766602 0.7348633 0.0766602 0.7963867 0.0405273 0.7963867 0.0405273 0.7348633</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_05f4602f-94a6-5a6d-a75a-35628a38e6b1_0">0.1735938 0.4118723 0.2077734 0.4118723 0.2077734 0.4707004 0.1735938 0.4707004 0.1735938 0.4118723</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_fd9b661f-d3fc-57be-86d2-29b65b794408">
+          <app:target uri="#poly_b04373f9-db47-5e0e-9cc0-1bf933dc7a41">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_fd9b661f-d3fc-57be-86d2-29b65b794408_0">0.0405273 0.6538086 0.0766602 0.6538086 0.0766602 0.7114258 0.0405273 0.7114258 0.0405273 0.6538086</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_b04373f9-db47-5e0e-9cc0-1bf933dc7a41_0">0.2255859 0.4121066 0.2595117 0.4121066 0.2595117 0.4707004 0.2255859 0.4707004 0.2255859 0.4121066</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_d58e95d1-13af-5c8b-8299-156ac0dbe2af">
+          <app:target uri="#poly_ea264b22-75e7-5d53-a960-66fd40cb9230">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_d58e95d1-13af-5c8b-8299-156ac0dbe2af_0">0.3041992 0.9555664 0.4770508 0.9555664 0.4770508 0.9692383 0.3041992 0.9692383 0.3041992 0.9555664</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_ea264b22-75e7-5d53-a960-66fd40cb9230_0">0.2780859 0.4123605 0.3110352 0.4123605 0.3110352 0.4707004 0.2780859 0.4707004 0.2780859 0.4123605</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_6ea72626-3b65-5d78-af46-e925ac8d2a4d">
+          <app:target uri="#poly_753e7796-2a03-5d0d-a471-1100457b8173">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_6ea72626-3b65-5d78-af46-e925ac8d2a4d_0">0.3022461 0.6567383 0.4760742 0.6567383 0.4760742 0.8872070 0.3022461 0.8872070 0.3022461 0.6567383</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_753e7796-2a03-5d0d-a471-1100457b8173_0">0.5363867 0.4118723 0.5705664 0.4118723 0.5705664 0.4704660 0.5363867 0.4704660 0.5363867 0.4118723</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_514b7d4d-438c-52b8-ba4c-126c87184f6d">
+          <app:target uri="#poly_7526ecc5-5a9c-5aab-8953-58cbf0a5be6e">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_514b7d4d-438c-52b8-ba4c-126c87184f6d_0">0.4965820 0.5405273 0.5147461 0.5405273 0.5147461 0.5850586 0.4965820 0.5850586 0.4965820 0.5405273</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_7526ecc5-5a9c-5aab-8953-58cbf0a5be6e_0">0.6403906 0.4123605 0.6745703 0.4123605 0.6745703 0.4704660 0.6403906 0.4704660 0.6403906 0.4123605</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_876e643c-f6ce-59b2-bc94-d8554ae20b82">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_876e643c-f6ce-59b2-bc94-d8554ae20b82_0">0.6926367 0.4121066 0.7260742 0.4121066 0.7260742 0.4704660 0.6926367 0.4704660 0.6926367 0.4121066</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_cdd72374-e8e8-5d6d-979e-2e1460d84415">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_cdd72374-e8e8-5d6d-979e-2e1460d84415_0">0.7438867 0.4118723 0.7773437 0.4118723 0.7773438 0.4704660 0.7438867 0.4704660 0.7438867 0.4118723</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_c67840e2-eb24-5cd6-abf5-ef60fb58980d">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_c67840e2-eb24-5cd6-abf5-ef60fb58980d_0">0.7954102 0.4123605 0.8293555 0.4123605 0.8293555 0.4704660 0.7954102 0.4704660 0.7954102 0.4123605</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_1bf4c2f5-b7c3-5376-8cf6-202245c020f8">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_1bf4c2f5-b7c3-5376-8cf6-202245c020f8_0">0.1218359 0.4113840 0.1555273 0.4113840 0.1555273 0.4699777 0.1218359 0.4699777 0.1218359 0.4113840</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_c6eaabc4-da92-5341-add8-9c38bc940d52">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_c6eaabc4-da92-5341-add8-9c38bc940d52_0">0.8474023 0.4123605 0.8811133 0.4123605 0.8811133 0.4699777 0.8474023 0.4699777 0.8474023 0.4123605</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_5ba514a4-d290-5c32-8f68-ad870e60e238">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_5ba514a4-d290-5c32-8f68-ad870e60e238_0">0.8991797 0.4123605 0.9333594 0.4123605 0.9333594 0.4699777 0.8991797 0.4699777 0.8991797 0.4123605</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_ecbfb9ce-2e39-58f9-a878-f31a99175fd5">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_ecbfb9ce-2e39-58f9-a878-f31a99175fd5_0">0.0700586 0.4113840 0.1037500 0.4113840 0.1037500 0.4694895 0.0700586 0.4694895 0.0700586 0.4113840</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_00e23e6d-d644-5026-84f3-a2b2c4813fb9">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_00e23e6d-d644-5026-84f3-a2b2c4813fb9_0">0.0183008 0.4108957 0.0520117 0.4108957 0.0520117 0.4690012 0.0183008 0.4690012 0.0183008 0.4108957</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_0938f3df-c24c-5055-84b4-84307d77033f">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_0938f3df-c24c-5055-84b4-84307d77033f_0">0.2253320 0.3327707 0.3107812 0.3327707 0.3107812 0.3908762 0.2253320 0.3908762 0.2253320 0.3327707</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_e8e5cd67-b719-50ef-9add-54f1877da416">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_e8e5cd67-b719-50ef-9add-54f1877da416_0">0.3288477 0.3331809 0.4143164 0.3331809 0.4143164 0.3908762 0.3288477 0.3908762 0.3288477 0.3331809</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_f22ab1ef-5463-5708-9f3d-9b17337507f1">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_f22ab1ef-5463-5708-9f3d-9b17337507f1_0">0.4328516 0.3327707 0.5190430 0.3327707 0.5190430 0.3908762 0.4328516 0.3908762 0.4328516 0.3327707</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_9e572961-1e86-5a07-af7f-d2084dc8969d">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_9e572961-1e86-5a07-af7f-d2084dc8969d_0">0.5368555 0.3325168 0.6228125 0.3325168 0.6228125 0.3906223 0.5368555 0.3906223 0.5368555 0.3325168</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_88e6e942-7553-5412-927c-d7bc3231543d">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_88e6e942-7553-5412-927c-d7bc3231543d_0">0.1218359 0.3322824 0.2077734 0.3322824 0.2077734 0.3903879 0.1218359 0.3903879 0.1218359 0.3322824</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_59450287-9773-526d-a231-a86ed239deda">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_59450287-9773-526d-a231-a86ed239deda_0">0.0192969 0.3322824 0.1020508 0.3322824 0.1020508 0.3898996 0.0192969 0.3898996 0.0192969 0.3322824</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_e2f3594b-568a-5414-8b86-392b5da51ad9">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_e2f3594b-568a-5414-8b86-392b5da51ad9_0">0.6635742 0.3327707 0.7265625 0.3327707 0.7265625 0.3898996 0.6635742 0.3898996 0.6635742 0.3327707</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_c4bc0f9d-953b-54d9-855f-2ffc467113f5">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_c4bc0f9d-953b-54d9-855f-2ffc467113f5_0">0.7448633 0.3327707 0.8298437 0.3327707 0.8298437 0.3742746 0.7448633 0.3742746 0.7448633 0.3327707</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_b440f3e1-92b3-5a06-9245-3848d1dc43f4">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_b440f3e1-92b3-5a06-9245-3848d1dc43f4_0">0.8479102 0.3327707 0.9343164 0.3327707 0.9343164 0.3693918 0.8479102 0.3693918 0.8479102 0.3327707</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_930fe888-7b8b-557c-b25c-2b21158e17c0">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_930fe888-7b8b-557c-b25c-2b21158e17c0_0">0.1218359 0.2531809 0.2077734 0.2531809 0.2077734 0.3117746 0.1218359 0.3117746 0.1218359 0.2531809</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_467ffdb6-1fd7-5a65-be47-c2bc62372629">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_467ffdb6-1fd7-5a65-be47-c2bc62372629_0">0.2258203 0.2536691 0.3107812 0.2536691 0.3107813 0.3117746 0.2258203 0.3117746 0.2258203 0.2536691</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_94c2a8c8-af23-54fb-a794-76cd1137bd86">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_94c2a8c8-af23-54fb-a794-76cd1137bd86_0">0.3288477 0.2531809 0.4143164 0.2531809 0.4143164 0.3117746 0.3288477 0.3117746 0.3288477 0.2531809</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_dff626be-7a4f-5279-a59f-9ff0e31f9973">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_dff626be-7a4f-5279-a59f-9ff0e31f9973_0">0.4323828 0.2536691 0.4855859 0.2536691 0.4855859 0.3117746 0.4323828 0.3117746 0.4323828 0.2536691</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_e37467fb-c3d2-5bfe-a637-50d06a2ae4ae">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_e37467fb-c3d2-5bfe-a637-50d06a2ae4ae_0">0.6635742 0.2536691 0.7265625 0.2536691 0.7265625 0.3117746 0.6635742 0.3117746 0.6635742 0.2536691</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_e7641fe2-e7a1-500c-806e-3a2cf4a712f1">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_e7641fe2-e7a1-500c-806e-3a2cf4a712f1_0">0.7448633 0.2541574 0.8298437 0.2541574 0.8298437 0.3117746 0.7448633 0.3117746 0.7448633 0.2541574</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_5b1753ea-ec6e-5779-b3e5-1e095b88d609">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_5b1753ea-ec6e-5779-b3e5-1e095b88d609_0">0.8479102 0.2539035 0.9343164 0.2539035 0.9343164 0.3115207 0.8479102 0.3115207 0.8479102 0.2539035</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_1534f079-6729-5ba1-9747-e8ef8b29daa2">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_1534f079-6729-5ba1-9747-e8ef8b29daa2_0">0.0192969 0.2531809 0.1020508 0.2531809 0.1020508 0.3112863 0.0192969 0.3112863 0.0192969 0.2531809</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_cefe854a-3ccb-505a-a43c-ac0b2d0b6414">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_cefe854a-3ccb-505a-a43c-ac0b2d0b6414_0">0.5368555 0.2536691 0.6228125 0.2536691 0.6228125 0.3112863 0.5368555 0.3112863 0.5368555 0.2536691</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_0f38949c-b3bb-5612-b513-176b99e9cc26">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_0f38949c-b3bb-5612-b513-176b99e9cc26_0">0.8479102 0.1745676 0.9343164 0.1745676 0.9343164 0.2331613 0.8479102 0.2331613 0.8479102 0.1745676</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_5b8baf80-0bc3-5a80-b359-2c78a8281807">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_5b8baf80-0bc3-5a80-b359-2c78a8281807_0">0.5368555 0.1745676 0.6228125 0.1745676 0.6228125 0.2329074 0.5368555 0.2329074 0.5368555 0.1745676</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_3c680328-712e-5ffd-88d1-960314da019e">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_3c680328-712e-5ffd-88d1-960314da019e_0">0.0192969 0.1740793 0.1020508 0.1740793 0.1020508 0.2326730 0.0192969 0.2326730 0.0192969 0.1740793</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_ebb3aa4e-f263-5257-84d7-16ecc3e65c9b">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_ebb3aa4e-f263-5257-84d7-16ecc3e65c9b_0">0.1218359 0.1740793 0.2077734 0.1740793 0.2077734 0.2326730 0.1218359 0.2326730 0.1218359 0.1740793</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_2e80693f-4b35-517e-b527-56b02ccd0655">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_2e80693f-4b35-517e-b527-56b02ccd0655_0">0.2253320 0.1897043 0.3107813 0.1897043 0.3107812 0.2326730 0.2253320 0.2326730 0.2253320 0.1897043</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_cca34792-6abc-53ec-8265-cc3e4afc8ad3">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_cca34792-6abc-53ec-8265-cc3e4afc8ad3_0">0.3288477 0.1794504 0.4143164 0.1794504 0.4143164 0.2326730 0.3288477 0.2326730 0.3288477 0.1794504</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_77877099-e60d-5dbd-a412-8127fdc3a7db">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_77877099-e60d-5dbd-a412-8127fdc3a7db_0">0.4328516 0.1740793 0.5190430 0.1740793 0.5190430 0.2326730 0.4328516 0.2326730 0.4328516 0.1740793</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_7053ef06-4a93-5c3c-8cf4-bc453f6a432f">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_7053ef06-4a93-5c3c-8cf4-bc453f6a432f_0">0.6635742 0.1745676 0.7265625 0.1745676 0.7265625 0.2326730 0.6635742 0.2326730 0.6635742 0.1745676</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_e41eaffd-901b-5e7a-83a9-387800f60c29">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_e41eaffd-901b-5e7a-83a9-387800f60c29_0">0.7448633 0.1745676 0.8298437 0.1745676 0.8298437 0.2326730 0.7448633 0.2326730 0.7448633 0.1745676</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_87cec7bc-5dfd-5fa9-b54a-9b4435c316e0">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_87cec7bc-5dfd-5fa9-b54a-9b4435c316e0_0">0.0004883 0.5043945 0.0004883 0.0102539 0.7708700 0.0102539 0.7708700 0.5043945 0.0004883 0.5043945</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_87cec7bc-5dfd-5fa9-b54a-9b4435c316e0_1">0.0883789 0.1391602 0.0200195 0.1391602 0.0200195 0.3012695 0.0883789 0.3012695 0.0883789 0.1391602</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_87cec7bc-5dfd-5fa9-b54a-9b4435c316e0_2">0.7504883 0.2075195 0.7504883 0.1547852 0.7016602 0.1547852 0.7016602 0.2075195 0.7504883 0.2075195</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_87cec7bc-5dfd-5fa9-b54a-9b4435c316e0_3">0.2114258 0.2954102 0.2114258 0.1391602 0.1059570 0.1391602 0.1059570 0.2954102 0.2114258 0.2954102</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_87cec7bc-5dfd-5fa9-b54a-9b4435c316e0_4">0.4819336 0.3844727 0.4819336 0.1391602 0.3038086 0.1391602 0.3038086 0.3844727 0.4819336 0.3844727</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_87cec7bc-5dfd-5fa9-b54a-9b4435c316e0_5">0.7504883 0.2954102 0.7504883 0.2387695 0.7241211 0.2387695 0.7241211 0.2954102 0.7504883 0.2954102</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_87cec7bc-5dfd-5fa9-b54a-9b4435c316e0_6">0.0600586 0.3803711 0.0600586 0.3188477 0.0215820 0.3188477 0.0215820 0.3803711 0.0600586 0.3803711</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_87cec7bc-5dfd-5fa9-b54a-9b4435c316e0_7">0.7504883 0.3745117 0.7504883 0.3305664 0.7319336 0.3305664 0.7319336 0.3745117 0.7504883 0.3745117</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_87cec7bc-5dfd-5fa9-b54a-9b4435c316e0_8">0.2153320 0.4698242 0.2153320 0.4202148 0.1961914 0.4202148 0.1961914 0.4698242 0.2153320 0.4698242</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_87cec7bc-5dfd-5fa9-b54a-9b4435c316e0_9">0.5903320 0.4202148 0.5702148 0.4202148 0.5702148 0.4698242 0.5903320 0.4698242 0.5903320 0.4202148</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_87cec7bc-5dfd-5fa9-b54a-9b4435c316e0_10">0.4819336 0.4573242 0.3038086 0.4573242 0.3038086 0.4686523 0.4819336 0.4686523 0.4819336 0.4573242</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_87cec7bc-5dfd-5fa9-b54a-9b4435c316e0_0">0.0004883 0.9995117 0.0004883 0.5053711 0.7708700 0.5053711 0.7708700 0.9995117 0.0004883 0.9995117</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_87cec7bc-5dfd-5fa9-b54a-9b4435c316e0_1">0.0883789 0.6342773 0.0200195 0.6342773 0.0200195 0.7963867 0.0883789 0.7963867 0.0883789 0.6342773</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_87cec7bc-5dfd-5fa9-b54a-9b4435c316e0_2">0.7504883 0.7026367 0.7504883 0.6499023 0.7016602 0.6499023 0.7016602 0.7026367 0.7504883 0.7026367</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_87cec7bc-5dfd-5fa9-b54a-9b4435c316e0_3">0.2114258 0.7905273 0.2114258 0.6342773 0.1059570 0.6342773 0.1059570 0.7905273 0.2114258 0.7905273</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_87cec7bc-5dfd-5fa9-b54a-9b4435c316e0_4">0.4819336 0.8795898 0.4819336 0.6342773 0.3038086 0.6342773 0.3038086 0.8795898 0.4819336 0.8795898</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_87cec7bc-5dfd-5fa9-b54a-9b4435c316e0_5">0.7504883 0.7905273 0.7504883 0.7338867 0.7241211 0.7338867 0.7241211 0.7905273 0.7504883 0.7905273</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_87cec7bc-5dfd-5fa9-b54a-9b4435c316e0_6">0.0600586 0.8754883 0.0600586 0.8139648 0.0215820 0.8139648 0.0215820 0.8754883 0.0600586 0.8754883</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_87cec7bc-5dfd-5fa9-b54a-9b4435c316e0_7">0.7504883 0.8696289 0.7504883 0.8256836 0.7319336 0.8256836 0.7319336 0.8696289 0.7504883 0.8696289</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_87cec7bc-5dfd-5fa9-b54a-9b4435c316e0_8">0.2153320 0.9649414 0.2153320 0.9153320 0.1961914 0.9153320 0.1961914 0.9649414 0.2153320 0.9649414</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_87cec7bc-5dfd-5fa9-b54a-9b4435c316e0_9">0.5903320 0.9153320 0.5702148 0.9153320 0.5702148 0.9649414 0.5903320 0.9649414 0.5903320 0.9153320</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_87cec7bc-5dfd-5fa9-b54a-9b4435c316e0_10">0.4819336 0.9524414 0.3038086 0.9524414 0.3038086 0.9637695 0.4819336 0.9637695 0.4819336 0.9524414</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_1e856185-bc06-51fe-8add-6236c223f25d">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_1e856185-bc06-51fe-8add-6236c223f25d_0">0.3038086 0.1391602 0.4819336 0.1391602 0.4819336 0.3844727 0.3038086 0.3844727 0.3038086 0.1391602</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_1e856185-bc06-51fe-8add-6236c223f25d_0">0.3038086 0.6342773 0.4819336 0.6342773 0.4819336 0.8795898 0.3038086 0.8795898 0.3038086 0.6342773</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_a8768565-7212-5acc-8e25-9a4ecffdf7d9">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_a8768565-7212-5acc-8e25-9a4ecffdf7d9_0">0.1059570 0.1391602 0.2114258 0.1391602 0.2114258 0.2954102 0.1059570 0.2954102 0.1059570 0.1391602</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_a8768565-7212-5acc-8e25-9a4ecffdf7d9_0">0.1059570 0.6342773 0.2114258 0.6342773 0.2114258 0.7905273 0.1059570 0.7905273 0.1059570 0.6342773</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_51376c99-b579-50ff-93a9-3268746ecba2">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_51376c99-b579-50ff-93a9-3268746ecba2_0">0.3038086 0.4573242 0.4819336 0.4573242 0.4819336 0.4686523 0.3038086 0.4686523 0.3038086 0.4573242</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_51376c99-b579-50ff-93a9-3268746ecba2_0">0.3038086 0.9524414 0.4819336 0.9524414 0.4819336 0.9637695 0.3038086 0.9637695 0.3038086 0.9524414</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_e8641364-ba91-5005-800c-54762f833982">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_e8641364-ba91-5005-800c-54762f833982_0">0.1961914 0.4202148 0.2153320 0.4202148 0.2153320 0.4698242 0.1961914 0.4698242 0.1961914 0.4202148</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_e8641364-ba91-5005-800c-54762f833982_0">0.1961914 0.9153320 0.2153320 0.9153320 0.2153320 0.9649414 0.1961914 0.9649414 0.1961914 0.9153320</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_c5d5078f-0752-52b4-a741-214c15c88f72">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_c5d5078f-0752-52b4-a741-214c15c88f72_0">0.5702148 0.4202148 0.5903320 0.4202148 0.5903320 0.4698242 0.5702148 0.4698242 0.5702148 0.4202148</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_c5d5078f-0752-52b4-a741-214c15c88f72_0">0.5702148 0.9153320 0.5903320 0.9153320 0.5903320 0.9649414 0.5702148 0.9649414 0.5702148 0.9153320</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_f46d4347-9d48-559f-9a02-2f9f5ccf5614">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_f46d4347-9d48-559f-9a02-2f9f5ccf5614_0">0.0215820 0.3188477 0.0600586 0.3188477 0.0600586 0.3803711 0.0215820 0.3803711 0.0215820 0.3188477</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_f46d4347-9d48-559f-9a02-2f9f5ccf5614_0">0.0215820 0.8139648 0.0600586 0.8139648 0.0600586 0.8754883 0.0215820 0.8754883 0.0215820 0.8139648</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_5aeeeee0-1039-5a7f-9157-6ef57d1b0505">
+          <app:target uri="#poly_d1548536-f83c-51e3-a8c4-6b8bf6f22683">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_5aeeeee0-1039-5a7f-9157-6ef57d1b0505_0">0.7016602 0.1547852 0.7504883 0.1547852 0.7504883 0.2075195 0.7016602 0.2075195 0.7016602 0.1547852</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_d1548536-f83c-51e3-a8c4-6b8bf6f22683_0">0.8427263 0.8122213 0.8447705 0.8160777 0.8365812 0.8207058 0.8345363 0.8168504 0.8427263 0.8122213</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_d5fce84f-d366-5ffa-8568-46711849d836">
+          <app:target uri="#poly_e6644a1a-8bf6-5a80-a10f-23009e4bdec5">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_d5fce84f-d366-5ffa-8568-46711849d836_0">0.7241211 0.2387695 0.7504883 0.2387695 0.7504883 0.2954102 0.7241211 0.2954102 0.7241211 0.2387695</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_e6644a1a-8bf6-5a80-a10f-23009e4bdec5_0">0.9116232 0.9604207 0.9110781 0.9607122 0.9068267 0.9629854 0.9058462 0.9635097 0.9038255 0.9645902 0.8993971 0.9562342 0.9079320 0.9516714 0.9123599 0.9600266 0.9121010 0.9601651 0.9120024 0.9602177 0.9116232 0.9604207</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_6fa38c26-28ab-5bee-876c-528242e4fa00">
+          <app:target uri="#poly_5adf9882-4656-5237-9860-31c1105f06f4">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_6fa38c26-28ab-5bee-876c-528242e4fa00_0">0.7319336 0.3305664 0.7504883 0.3305664 0.7504883 0.3745117 0.7319336 0.3745117 0.7319336 0.3305664</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_5adf9882-4656-5237-9860-31c1105f06f4_0">0.8124100 0.8297274 0.8345761 0.8178770 0.8366209 0.8217324 0.8448103 0.8171043 0.8603641 0.8087849 0.8642455 0.8161369 0.8677050 0.8142974 0.9355746 0.9418187 0.9318899 0.9437904 0.9329182 0.9457407 0.9164804 0.9545184 0.9182719 0.9579132 0.9123997 0.9610532 0.9079718 0.9526980 0.8994369 0.9572609 0.9038652 0.9656168 0.8811340 0.9777720 0.8621282 0.9418985 0.8802906 0.9321499 0.8719132 0.9163331 0.8538107 0.9259427 0.8348898 0.8902343 0.8532358 0.8803576 0.8521906 0.8783750 0.8511454 0.8763924 0.8449863 0.8796916 0.8415825 0.8732636 0.8474817 0.8701044 0.8467695 0.8687602 0.8453451 0.8660717 0.8346836 0.8717665 0.8124100 0.8297274</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_c55c0989-5202-5f15-ac79-4a2afa04fa60">
+          <app:target uri="#poly_50c6be4e-6d5b-5c16-a9ae-3e773be563a6">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_c55c0989-5202-5f15-ac79-4a2afa04fa60_0">0.9470649 0.9995508 0.7726857 0.9995508 0.7726857 0.5776367 0.9470649 0.5776367 0.9470649 0.8417578 0.9470649 0.9213477 0.9470649 0.9995508</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_c55c0989-5202-5f15-ac79-4a2afa04fa60_1">0.7862305 0.6487305 0.9342773 0.6487305 0.9342773 0.6053711 0.7862305 0.6053711 0.7862305 0.6487305</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_c55c0989-5202-5f15-ac79-4a2afa04fa60_2">0.7862305 0.7274414 0.9342773 0.7274414 0.9342773 0.6840820 0.7862305 0.6840820 0.7862305 0.7274414</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_c55c0989-5202-5f15-ac79-4a2afa04fa60_3">0.7862305 0.8061523 0.9342773 0.8061523 0.9342773 0.7627930 0.7862305 0.7627930 0.7862305 0.8061523</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_c55c0989-5202-5f15-ac79-4a2afa04fa60_4">0.9342773 0.8848633 0.9342773 0.8415039 0.7862305 0.8415039 0.7862305 0.8848633 0.9342773 0.8848633</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_c55c0989-5202-5f15-ac79-4a2afa04fa60_5">0.9342773 0.9635742 0.9342773 0.9202148 0.7862305 0.9202148 0.7862305 0.9635742 0.9342773 0.9635742</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_50c6be4e-6d5b-5c16-a9ae-3e773be563a6_0">0.8066701 0.8344035 0.8124709 0.8313024 0.8347446 0.8733415 0.8289422 0.8764408 0.8066701 0.8344035</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_651bc7eb-b927-5e05-a093-b985c62d0569">
+          <app:target uri="#poly_28b6d641-6ecc-5665-9728-ea10ea817346">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_651bc7eb-b927-5e05-a093-b985c62d0569_0">0.7862305 0.6053711 0.9342773 0.6053711 0.9342773 0.6487305 0.7862305 0.6487305 0.7862305 0.6053711</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_28b6d641-6ecc-5665-9728-ea10ea817346_0">0.8349508 0.8918092 0.8538717 0.9275177 0.8482375 0.9305086 0.8293347 0.8948327 0.8349508 0.8918092</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_4c390073-c30f-5a8f-99a3-31c46498ebc2">
+          <app:target uri="#poly_8955635b-423d-5ea5-8931-1d623db0b6ad">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_4c390073-c30f-5a8f-99a3-31c46498ebc2_0">0.7862305 0.6840820 0.9342773 0.6840820 0.9342773 0.7274414 0.7862305 0.7274414 0.7862305 0.6840820</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_8955635b-423d-5ea5-8931-1d623db0b6ad_0">0.8565677 0.9464909 0.8621892 0.9434735 0.8811950 0.9793469 0.8755689 0.9823554 0.8565677 0.9464909</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_bed6ca74-104f-582c-95dd-82b7adbe033d">
+          <app:target uri="#poly_79406df6-d6f4-54ce-8e22-6c167ac33eac">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_bed6ca74-104f-582c-95dd-82b7adbe033d_0">0.7862305 0.7627930 0.9342773 0.7627930 0.9342773 0.8061523 0.7862305 0.8061523 0.7862305 0.7627930</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_79406df6-d6f4-54ce-8e22-6c167ac33eac_0">0.7951090 0.8422203 0.8067322 0.8360064 0.8290042 0.8780437 0.8173804 0.8842526 0.7951090 0.8422203</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_811a23da-9392-5d02-85ff-d9931847c85f">
+          <app:target uri="#poly_f007afa2-b9f4-59a5-acbb-c2e0f2ba0e8d">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_811a23da-9392-5d02-85ff-d9931847c85f_0">0.7862305 0.8415039 0.9342773 0.8415039 0.9342773 0.8848633 0.7862305 0.8848633 0.7862305 0.8415039</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_f007afa2-b9f4-59a5-acbb-c2e0f2ba0e8d_0">0.8180566 0.9025405 0.8293967 0.8964356 0.8482996 0.9321115 0.8369244 0.9381501 0.8180566 0.9025405</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_91673e12-df30-53e1-a0d6-3cc34051996a">
+          <app:target uri="#poly_da7f29f2-5557-5922-814f-f3322fa7ffb5">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_91673e12-df30-53e1-a0d6-3cc34051996a_0">0.7862305 0.9202148 0.9342773 0.9202148 0.9342773 0.9635742 0.7862305 0.9635742 0.7862305 0.9202148</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_da7f29f2-5557-5922-814f-f3322fa7ffb5_0">0.8566297 0.9480938 0.8756310 0.9839582 0.8642759 0.9900303 0.8452830 0.9541841 0.8566297 0.9480938</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_9fa3c634-b1ed-5f46-a871-2e2ee488917f">
+          <app:target uri="#poly_b1fbcf8c-2553-56ce-8858-421f86cbc2c5">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_9fa3c634-b1ed-5f46-a871-2e2ee488917f_0">0.9507019 0.9858398 0.9943733 0.9858398 0.9943733 0.9995508 0.9725376 0.9995508 0.9507019 0.9995508 0.9507019 0.9858398</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_b1fbcf8c-2553-56ce-8858-421f86cbc2c5_0">0.7768489 0.8535974 0.7951702 0.8438027 0.8174417 0.8858350 0.7991225 0.8956204 0.7768489 0.8535974</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_96abb1f7-e75b-5346-8af9-8ead83185c86">
+          <app:target uri="#poly_fcb190b2-1b8c-5d4c-860e-48bbe7db821d">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_96abb1f7-e75b-5346-8af9-8ead83185c86_0">0.9943733 0.9858398 0.9507019 0.9858398 0.9507019 0.9213477 0.9507019 0.5776367 0.9943733 0.5776367 0.9943733 0.9858398</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_96abb1f7-e75b-5346-8af9-8ead83185c86_1">0.9605957 0.6487305 0.9832520 0.6487305 0.9832520 0.6053711 0.9605957 0.6053711 0.9605957 0.6487305</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_96abb1f7-e75b-5346-8af9-8ead83185c86_2">0.9605957 0.7274414 0.9832520 0.7274414 0.9832520 0.6840820 0.9605957 0.6840820 0.9605957 0.7274414</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_96abb1f7-e75b-5346-8af9-8ead83185c86_3">0.9605957 0.8061523 0.9832520 0.8061523 0.9832520 0.7627930 0.9605957 0.7627930 0.9605957 0.8061523</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_96abb1f7-e75b-5346-8af9-8ead83185c86_4">0.9832520 0.8848633 0.9832520 0.8415039 0.9605957 0.8415039 0.9605957 0.8848633 0.9832520 0.8848633</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_96abb1f7-e75b-5346-8af9-8ead83185c86_5">0.9832520 0.9635742 0.9832520 0.9202148 0.9605957 0.9202148 0.9605957 0.9635742 0.9832520 0.9635742</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_fcb190b2-1b8c-5d4c-860e-48bbe7db821d_0">0.8122450 0.9072845 0.8181178 0.9041229 0.8369856 0.9397325 0.8310950 0.9428595 0.8122450 0.9072845</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_776ca36a-7b4a-5467-b89a-449b943043d4">
+          <app:target uri="#poly_2d8421b0-7750-57ce-ac59-d29294f06dcc">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_776ca36a-7b4a-5467-b89a-449b943043d4_0">0.9605957 0.6053711 0.9832520 0.6053711 0.9832520 0.6487305 0.9605957 0.6487305 0.9605957 0.6053711</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_80862e45-5d58-5f3a-b41c-fadbd3c8f935">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_80862e45-5d58-5f3a-b41c-fadbd3c8f935_0">0.9605957 0.6840820 0.9832520 0.6840820 0.9832520 0.7274414 0.9605957 0.7274414 0.9605957 0.6840820</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_aa024afe-f851-5cc2-a1b2-4fb4eb5b4897">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_aa024afe-f851-5cc2-a1b2-4fb4eb5b4897_0">0.9605957 0.7627930 0.9832520 0.7627930 0.9832520 0.8061523 0.9605957 0.8061523 0.9605957 0.7627930</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_5de15b07-fc3b-561b-926e-7dbb5e05a6ea">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_5de15b07-fc3b-561b-926e-7dbb5e05a6ea_0">0.9605957 0.8415039 0.9832520 0.8415039 0.9832520 0.8848633 0.9605957 0.8848633 0.9605957 0.8415039</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_638f6485-8429-533e-b208-e3c1ef472b0e">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_638f6485-8429-533e-b208-e3c1ef472b0e_0">0.9605957 0.9202148 0.9832520 0.9202148 0.9832520 0.9635742 0.9605957 0.9635742 0.9605957 0.9202148</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_bb3807e5-6a08-5870-9c76-b61769af97dc">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_bb3807e5-6a08-5870-9c76-b61769af97dc_0">0.8425925 0.5044336 0.7717285 0.5044336 0.7717285 0.0825195 0.8425925 0.0825195 0.8425925 0.5044336</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_bb3807e5-6a08-5870-9c76-b61769af97dc_1">0.8309082 0.1079102 0.7834473 0.1079102 0.7834473 0.4793945 0.8309082 0.4793945 0.8309082 0.1079102</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_88923795-ae3a-5ca0-9e4a-087c8a0944d1">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_88923795-ae3a-5ca0-9e4a-087c8a0944d1_0">0.7834473 0.1079102 0.8309082 0.1079102 0.8309082 0.4793945 0.7834473 0.4793945 0.7834473 0.1079102</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_57a11e4c-3e75-5aaf-8f0b-f001b5875703">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_57a11e4c-3e75-5aaf-8f0b-f001b5875703_0">0.8879696 0.5044336 0.8583271 0.5044336 0.8435059 0.5044336 0.8435059 0.0825195 0.8583271 0.0825195 0.8879696 0.0825195 0.8879696 0.2680664 0.8879696 0.3466406 0.8879696 0.4262305 0.8879696 0.5044336</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_57a11e4c-3e75-5aaf-8f0b-f001b5875703_1">0.8545410 0.1536133 0.8771973 0.1536133 0.8771973 0.1102539 0.8545410 0.1102539 0.8545410 0.1536133</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_57a11e4c-3e75-5aaf-8f0b-f001b5875703_2">0.8545410 0.2323242 0.8771973 0.2323242 0.8771973 0.1889648 0.8545410 0.1889648 0.8545410 0.2323242</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_57a11e4c-3e75-5aaf-8f0b-f001b5875703_3">0.8545410 0.3110352 0.8771973 0.3110352 0.8771973 0.2676758 0.8545410 0.2676758 0.8545410 0.3110352</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_57a11e4c-3e75-5aaf-8f0b-f001b5875703_4">0.8771973 0.3897461 0.8771973 0.3463867 0.8545410 0.3463867 0.8545410 0.3897461 0.8771973 0.3897461</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_57a11e4c-3e75-5aaf-8f0b-f001b5875703_5">0.8771973 0.4684570 0.8771973 0.4250977 0.8545410 0.4250977 0.8545410 0.4684570 0.8771973 0.4684570</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_c3a145df-b826-5884-802a-1755fce29c05">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_c3a145df-b826-5884-802a-1755fce29c05_0">0.8545410 0.1102539 0.8771973 0.1102539 0.8771973 0.1536133 0.8545410 0.1536133 0.8545410 0.1102539</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_5145e8b5-86b9-591b-b421-31e5ad2a13f3">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_5145e8b5-86b9-591b-b421-31e5ad2a13f3_0">0.8545410 0.1889648 0.8771973 0.1889648 0.8771973 0.2323242 0.8545410 0.2323242 0.8545410 0.1889648</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_b8bded48-13ae-5373-91b3-4b6dc537d7e1">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_b8bded48-13ae-5373-91b3-4b6dc537d7e1_0">0.8545410 0.2676758 0.8771973 0.2676758 0.8771973 0.3110352 0.8545410 0.3110352 0.8545410 0.2676758</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_fbfebc3e-eccd-55e5-8b77-3ac819df4624">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_fbfebc3e-eccd-55e5-8b77-3ac819df4624_0">0.8545410 0.3463867 0.8771973 0.3463867 0.8771973 0.3897461 0.8545410 0.3897461 0.8545410 0.3463867</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_5f2bc9ee-ba2a-5599-9b44-196c72b2d035">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_5f2bc9ee-ba2a-5599-9b44-196c72b2d035_0">0.8545410 0.4250977 0.8771973 0.4250977 0.8771973 0.4684570 0.8545410 0.4684570 0.8545410 0.4250977</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_2d8421b0-7750-57ce-ac59-d29294f06dcc_0">0.8453443 0.9557665 0.8643371 0.9916127 0.8584041 0.9947853 0.8394146 0.9589491 0.8453443 0.9557665</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
         </app:ParameterizedTexture>
@@ -139006,520 +139151,355 @@
         <app:ParameterizedTexture gml:id="tex_87aad069-3d08-56bf-90df-3830f612864e">
           <app:imageURI>52365768_bldg_6697_appearance/atlas_05.jpg</app:imageURI>
           <app:mimeType>image/jpeg</app:mimeType>
-          <app:target uri="#poly_735979a0-1791-5d44-8cb3-e9876a64597c">
+          <app:target uri="#poly_cde24748-3442-56c1-afee-f06015253868">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_0">0.0004883 0.9995090 0.0004883 0.9035324 0.0004883 0.5480637 0.3293359 0.5480637 0.3293359 0.6487277 0.3675849 0.6487277 0.6225781 0.6487277 0.6225781 0.5480637 0.9716610 0.5480637 0.9716610 0.9995090 0.0004883 0.9995090</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_1">0.9579102 0.6487277 0.9579102 0.5817355 0.6405664 0.5817355 0.6405664 0.6487277 0.9579102 0.6487277</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_2">0.1041406 0.5623215 0.1041406 0.6488449 0.3292383 0.6488449 0.3292383 0.5623215 0.1041406 0.5623215</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_3">0.0192969 0.6691965 0.0192969 0.7277902 0.1020508 0.7277902 0.1020508 0.6691965 0.0192969 0.6691965</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_4">0.1218359 0.6691965 0.1218359 0.7277902 0.2077734 0.7277902 0.2077734 0.6691965 0.1218359 0.6691965</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_5">0.2253320 0.6848215 0.2253320 0.7277902 0.3107812 0.7277902 0.3107813 0.6848215 0.2253320 0.6848215</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_6">0.0192969 0.8064035 0.1020508 0.8064035 0.1020508 0.7482980 0.0192969 0.7482980 0.0192969 0.8064035</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_7">0.1218359 0.8068918 0.2077734 0.8068918 0.2077734 0.7482980 0.1218359 0.7482980 0.1218359 0.8068918</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_8">0.2258203 0.7487863 0.2258203 0.8068918 0.3107813 0.8068918 0.3107812 0.7487863 0.2258203 0.7487863</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_9">0.0192969 0.8850168 0.1020508 0.8850168 0.1020508 0.8273996 0.0192969 0.8273996 0.0192969 0.8850168</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_10">0.1218359 0.8855051 0.2077734 0.8855051 0.2077734 0.8273996 0.1218359 0.8273996 0.1218359 0.8855051</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_11">0.2253320 0.8278879 0.2253320 0.8859934 0.3107812 0.8859934 0.3107812 0.8278879 0.2253320 0.8278879</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_12">0.0183008 0.9641184 0.0520117 0.9641184 0.0520117 0.9060129 0.0183008 0.9060129 0.0183008 0.9641184</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_13">0.0700586 0.9646066 0.1037500 0.9646066 0.1037500 0.9065012 0.0700586 0.9065012 0.0700586 0.9646066</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_14">0.1218359 0.9065012 0.1218359 0.9650949 0.1555273 0.9650949 0.1555273 0.9065012 0.1218359 0.9065012</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_15">0.1735938 0.9069895 0.1735938 0.9658176 0.2077734 0.9658176 0.2077734 0.9069895 0.1735938 0.9069895</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_16">0.2255859 0.9072238 0.2255859 0.9658176 0.2595117 0.9658176 0.2595117 0.9072238 0.2255859 0.9072238</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_17">0.2780859 0.9658176 0.3110352 0.9658176 0.3110352 0.9074777 0.2780859 0.9074777 0.2780859 0.9658176</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_18">0.4328516 0.7277902 0.5190430 0.7277902 0.5190430 0.6691965 0.4328516 0.6691965 0.4328516 0.7277902</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_19">0.5368555 0.6696848 0.5368555 0.7280246 0.6228125 0.7280246 0.6228125 0.6696848 0.5368555 0.6696848</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_20">0.3288477 0.7277902 0.4143164 0.7277902 0.4143164 0.6745676 0.3288477 0.6745676 0.3288477 0.7277902</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_21">0.3288477 0.8068918 0.4143164 0.8068918 0.4143164 0.7482980 0.3288477 0.7482980 0.3288477 0.8068918</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_22">0.5368555 0.7487863 0.5368555 0.8064035 0.6228125 0.8064035 0.6228125 0.7487863 0.5368555 0.7487863</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_23">0.4323828 0.8068918 0.4855859 0.8068918 0.4855859 0.7487863 0.4323828 0.7487863 0.4323828 0.8068918</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_24">0.5368555 0.8857395 0.6228125 0.8857395 0.6228125 0.8276340 0.5368555 0.8276340 0.5368555 0.8857395</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_25">0.4328516 0.8278879 0.4328516 0.8859934 0.5190430 0.8859934 0.5190430 0.8278879 0.4328516 0.8278879</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_26">0.3288477 0.8282980 0.3288477 0.8859934 0.4143164 0.8859934 0.4143164 0.8282980 0.3288477 0.8282980</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_27">0.5363867 0.9069895 0.5363867 0.9655832 0.5705664 0.9655832 0.5705664 0.9069895 0.5363867 0.9069895</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_28">0.5888672 0.9660715 0.6228125 0.9660715 0.6228125 0.9069895 0.5888672 0.9069895 0.5888672 0.9660715</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_29">0.3288477 0.9660715 0.3630273 0.9660715 0.3630273 0.9074777 0.3288477 0.9074777 0.3288477 0.9660715</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_30">0.3811133 0.9074777 0.3811133 0.9660715 0.4147852 0.9660715 0.4147852 0.9074777 0.3811133 0.9074777</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_31">0.4328516 0.9660715 0.4665625 0.9660715 0.4665625 0.9074777 0.4328516 0.9074777 0.4328516 0.9660715</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_32">0.4850977 0.9660715 0.5190430 0.9660715 0.5190430 0.9074777 0.4850977 0.9074777 0.4850977 0.9660715</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_33">0.6635742 0.6696848 0.6635742 0.7277902 0.7265625 0.7277902 0.7265625 0.6696848 0.6635742 0.6696848</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_34">0.7448633 0.7277902 0.8298437 0.7277902 0.8298437 0.6696848 0.7448633 0.6696848 0.7448633 0.7277902</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_35">0.8479102 0.7282785 0.9343164 0.7282785 0.9343164 0.6696848 0.8479102 0.6696848 0.8479102 0.7282785</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_36">0.8479102 0.7490207 0.8479102 0.8066379 0.9343164 0.8066379 0.9343164 0.7490207 0.8479102 0.7490207</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_37">0.6635742 0.8068918 0.7265625 0.8068918 0.7265625 0.7487863 0.6635742 0.7487863 0.6635742 0.8068918</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_38">0.7448633 0.8068918 0.8298437 0.8068918 0.8298437 0.7492746 0.7448633 0.7492746 0.7448633 0.8068918</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_39">0.8479102 0.8278879 0.8479102 0.8645090 0.9343164 0.8645090 0.9343164 0.8278879 0.8479102 0.8278879</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_40">0.7448633 0.8693918 0.8298437 0.8693918 0.8298437 0.8278879 0.7448633 0.8278879 0.7448633 0.8693918</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_41">0.6635742 0.8850168 0.7265625 0.8850168 0.7265625 0.8278879 0.6635742 0.8278879 0.6635742 0.8850168</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_42">0.7438867 0.9069895 0.7438867 0.9655832 0.7773438 0.9655832 0.7773437 0.9069895 0.7438867 0.9069895</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_43">0.8474023 0.9650949 0.8811133 0.9650949 0.8811133 0.9074777 0.8474023 0.9074777 0.8474023 0.9650949</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_44">0.8991797 0.9650949 0.9333594 0.9650949 0.9333594 0.9074777 0.8991797 0.9074777 0.8991797 0.9650949</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_45">0.6926367 0.9072238 0.6926367 0.9655832 0.7260742 0.9655832 0.7260742 0.9072238 0.6926367 0.9072238</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_46">0.6403906 0.9655832 0.6745703 0.9655832 0.6745703 0.9074777 0.6403906 0.9074777 0.6403906 0.9655832</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_735979a0-1791-5d44-8cb3-e9876a64597c_47">0.7954102 0.9655832 0.8293555 0.9655832 0.8293555 0.9074777 0.7954102 0.9074777 0.7954102 0.9655832</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_cde24748-3442-56c1-afee-f06015253868_0">0.7374502 0.9269960 0.7560213 0.9172013 0.7617918 0.9282377 0.7432201 0.9380353 0.7374502 0.9269960</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_54faf185-7a3b-56a7-bca3-67fef754a2a6">
+          <app:target uri="#poly_6d72cd2e-c895-5cbf-8054-43c6fc56bcfa">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_54faf185-7a3b-56a7-bca3-67fef754a2a6_0">0.3288477 0.9074777 0.3630273 0.9074777 0.3630273 0.9660715 0.3288477 0.9660715 0.3288477 0.9074777</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_6d72cd2e-c895-5cbf-8054-43c6fc56bcfa_0">0.7400839 0.9433104 0.7253910 0.9152187 0.8133370 0.8688340 0.8280260 0.8969155 0.8278491 0.8970089 0.7629164 0.9312644 0.7627398 0.9313582 0.7621849 0.9316509 0.7564144 0.9206145 0.7378433 0.9304092 0.7436132 0.9414484 0.7400839 0.9433104</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_8db95f71-2378-59bc-b647-c5011b5e55d2">
+          <app:target uri="#poly_cafc39e7-082a-5014-918f-e275c0d2af98">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_8db95f71-2378-59bc-b647-c5011b5e55d2_0">0.3811133 0.9074777 0.4147852 0.9074777 0.4147852 0.9660715 0.3811133 0.9660715 0.3811133 0.9074777</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_cafc39e7-082a-5014-918f-e275c0d2af98_0">0.7403157 0.9453225 0.7629715 0.9333702 0.7631483 0.9332768 0.7892198 0.9831166 0.7675254 0.9945888 0.7473231 0.9559413 0.7461833 0.9565411 0.7403157 0.9453225</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_e6f47c50-a32a-5580-ac72-e2fe2e320d2d">
+          <app:target uri="#poly_a82609eb-3e09-5f35-8f7e-3004a7a08e77">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_e6f47c50-a32a-5580-ac72-e2fe2e320d2d_0">0.4328516 0.9074777 0.4665625 0.9074777 0.4665625 0.9660715 0.4328516 0.9660715 0.4328516 0.9074777</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_a82609eb-3e09-5f35-8f7e-3004a7a08e77_0">0.3103071 0.5559082 0.3103027 0.2004395 0.3142090 0.2004395 0.3142090 0.2932129 0.8495605 0.2932129 0.8495605 0.2004395 0.8582992 0.2004395 0.8582992 0.5559082 0.3103071 0.5559082</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_a82609eb-3e09-5f35-8f7e-3004a7a08e77_1">0.3649902 0.3156738 0.3142090 0.3156738 0.3142090 0.3602051 0.3649902 0.3602051 0.3649902 0.3156738</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_a82609eb-3e09-5f35-8f7e-3004a7a08e77_2">0.4824316 0.3156738 0.3857520 0.3156738 0.3857520 0.3602051 0.4824316 0.3602051 0.4824316 0.3156738</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_a82609eb-3e09-5f35-8f7e-3004a7a08e77_3">0.6018848 0.3156738 0.5052051 0.3156738 0.5052051 0.3602051 0.6018848 0.3602051 0.6018848 0.3156738</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_a82609eb-3e09-5f35-8f7e-3004a7a08e77_4">0.3649902 0.3797363 0.3142090 0.3797363 0.3142090 0.4432129 0.3649902 0.4432129 0.3649902 0.3797363</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_a82609eb-3e09-5f35-8f7e-3004a7a08e77_5">0.4824316 0.3937988 0.3857520 0.3937988 0.3857520 0.4432129 0.4824316 0.4432129 0.4824316 0.3937988</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_a82609eb-3e09-5f35-8f7e-3004a7a08e77_6">0.6018848 0.3937988 0.5052051 0.3937988 0.5052051 0.4432129 0.6018848 0.4432129 0.6018848 0.3937988</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_a82609eb-3e09-5f35-8f7e-3004a7a08e77_7">0.3649902 0.4807129 0.3235840 0.4807129 0.3235840 0.5152832 0.3649902 0.5152832 0.3649902 0.4807129</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_a82609eb-3e09-5f35-8f7e-3004a7a08e77_8">0.3832129 0.4807129 0.3832129 0.5152832 0.4255957 0.5152832 0.4255957 0.4807129 0.3832129 0.4807129</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_a82609eb-3e09-5f35-8f7e-3004a7a08e77_9">0.4425879 0.4807129 0.4425879 0.5152832 0.4849707 0.5152832 0.4849707 0.4807129 0.4425879 0.4807129</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_a82609eb-3e09-5f35-8f7e-3004a7a08e77_10">0.5450488 0.4807129 0.5026660 0.4807129 0.5026660 0.5152832 0.5450488 0.5152832 0.5450488 0.4807129</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_a82609eb-3e09-5f35-8f7e-3004a7a08e77_11">0.7213379 0.3156738 0.6246582 0.3156738 0.6246582 0.3602051 0.7213379 0.3602051 0.7213379 0.3156738</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_a82609eb-3e09-5f35-8f7e-3004a7a08e77_12">0.8407910 0.3156738 0.7441113 0.3156738 0.7441113 0.3602051 0.8407910 0.3602051 0.8407910 0.3156738</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_a82609eb-3e09-5f35-8f7e-3004a7a08e77_13">0.6246582 0.3937988 0.6246582 0.4432129 0.7213379 0.4432129 0.7213379 0.3937988 0.6246582 0.3937988</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_a82609eb-3e09-5f35-8f7e-3004a7a08e77_14">0.7441113 0.3937988 0.7441113 0.4432129 0.8407910 0.4432129 0.8407910 0.3937988 0.7441113 0.3937988</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_a82609eb-3e09-5f35-8f7e-3004a7a08e77_15">0.6044238 0.4807129 0.5620410 0.4807129 0.5620410 0.5152832 0.6044238 0.5152832 0.6044238 0.4807129</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_a82609eb-3e09-5f35-8f7e-3004a7a08e77_16">0.6645020 0.4807129 0.6221191 0.4807129 0.6221191 0.5152832 0.6645020 0.5152832 0.6645020 0.4807129</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_a82609eb-3e09-5f35-8f7e-3004a7a08e77_17">0.7238770 0.4807129 0.6814941 0.4807129 0.6814941 0.5152832 0.7238770 0.5152832 0.7238770 0.4807129</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_a82609eb-3e09-5f35-8f7e-3004a7a08e77_18">0.7415723 0.4807129 0.7415723 0.5152832 0.7839551 0.5152832 0.7839551 0.4807129 0.7415723 0.4807129</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_a82609eb-3e09-5f35-8f7e-3004a7a08e77_19">0.8009473 0.4807129 0.8009473 0.5152832 0.8433301 0.5152832 0.8433301 0.4807129 0.8009473 0.4807129</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_b8158e0c-3cd9-52e6-b4b4-091ca242a8e6">
+          <app:target uri="#poly_428cbfe0-d42c-5cf0-b01f-1b66538ecd51">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_b8158e0c-3cd9-52e6-b4b4-091ca242a8e6_0">0.4850977 0.9074777 0.5190430 0.9074777 0.5190430 0.9660715 0.4850977 0.9660715 0.4850977 0.9074777</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_428cbfe0-d42c-5cf0-b01f-1b66538ecd51_0">0.3857520 0.3156738 0.4824316 0.3156738 0.4824316 0.3602051 0.3857520 0.3602051 0.3857520 0.3156738</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_6976e58a-dc9f-5396-b913-04eabb2682ff">
+          <app:target uri="#poly_4e46c149-9227-5f39-80ce-8468c85914cc">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_6976e58a-dc9f-5396-b913-04eabb2682ff_0">0.5888672 0.9069895 0.6228125 0.9069895 0.6228125 0.9660715 0.5888672 0.9660715 0.5888672 0.9069895</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_4e46c149-9227-5f39-80ce-8468c85914cc_0">0.5052051 0.3156738 0.6018848 0.3156738 0.6018848 0.3602051 0.5052051 0.3602051 0.5052051 0.3156738</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_05f4602f-94a6-5a6d-a75a-35628a38e6b1">
+          <app:target uri="#poly_25bfaac7-8d50-502e-a479-b68ce0c757cd">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_05f4602f-94a6-5a6d-a75a-35628a38e6b1_0">0.1735938 0.9069895 0.2077734 0.9069895 0.2077734 0.9658176 0.1735938 0.9658176 0.1735938 0.9069895</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_25bfaac7-8d50-502e-a479-b68ce0c757cd_0">0.6246582 0.3156738 0.7213379 0.3156738 0.7213379 0.3602051 0.6246582 0.3602051 0.6246582 0.3156738</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_b04373f9-db47-5e0e-9cc0-1bf933dc7a41">
+          <app:target uri="#poly_3ee8f5d1-0446-56bb-b807-3dd2811b36a5">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_b04373f9-db47-5e0e-9cc0-1bf933dc7a41_0">0.2255859 0.9072238 0.2595117 0.9072238 0.2595117 0.9658176 0.2255859 0.9658176 0.2255859 0.9072238</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_3ee8f5d1-0446-56bb-b807-3dd2811b36a5_0">0.7441113 0.3156738 0.8407910 0.3156738 0.8407910 0.3602051 0.7441113 0.3602051 0.7441113 0.3156738</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_ea264b22-75e7-5d53-a960-66fd40cb9230">
+          <app:target uri="#poly_a3500a4c-80ec-55c0-95a9-c89484b4eb84">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_ea264b22-75e7-5d53-a960-66fd40cb9230_0">0.2780859 0.9074777 0.3110352 0.9074777 0.3110352 0.9658176 0.2780859 0.9658176 0.2780859 0.9074777</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_a3500a4c-80ec-55c0-95a9-c89484b4eb84_0">0.3857520 0.3937988 0.4824316 0.3937988 0.4824316 0.4432129 0.3857520 0.4432129 0.3857520 0.3937988</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_753e7796-2a03-5d0d-a471-1100457b8173">
+          <app:target uri="#poly_c57d3c7e-e206-57ff-a613-b66e4b83d2a4">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_753e7796-2a03-5d0d-a471-1100457b8173_0">0.5363867 0.9069895 0.5705664 0.9069895 0.5705664 0.9655832 0.5363867 0.9655832 0.5363867 0.9069895</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_c57d3c7e-e206-57ff-a613-b66e4b83d2a4_0">0.5052051 0.3937988 0.6018848 0.3937988 0.6018848 0.4432129 0.5052051 0.4432129 0.5052051 0.3937988</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_7526ecc5-5a9c-5aab-8953-58cbf0a5be6e">
+          <app:target uri="#poly_d1fe406b-3564-5f67-bdcd-e68ed32b1719">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_7526ecc5-5a9c-5aab-8953-58cbf0a5be6e_0">0.6403906 0.9074777 0.6745703 0.9074777 0.6745703 0.9655832 0.6403906 0.9655832 0.6403906 0.9074777</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_d1fe406b-3564-5f67-bdcd-e68ed32b1719_0">0.6246582 0.3937988 0.7213379 0.3937988 0.7213379 0.4432129 0.6246582 0.4432129 0.6246582 0.3937988</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_876e643c-f6ce-59b2-bc94-d8554ae20b82">
+          <app:target uri="#poly_2b08a65b-4c08-563b-b33d-276618b96b0d">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_876e643c-f6ce-59b2-bc94-d8554ae20b82_0">0.6926367 0.9072238 0.7260742 0.9072238 0.7260742 0.9655832 0.6926367 0.9655832 0.6926367 0.9072238</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_2b08a65b-4c08-563b-b33d-276618b96b0d_0">0.7441113 0.3937988 0.8407910 0.3937988 0.8407910 0.4432129 0.7441113 0.4432129 0.7441113 0.3937988</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_cdd72374-e8e8-5d6d-979e-2e1460d84415">
+          <app:target uri="#poly_dc21d390-9bb6-59a9-8b24-c352da72b12b">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_cdd72374-e8e8-5d6d-979e-2e1460d84415_0">0.7438867 0.9069895 0.7773437 0.9069895 0.7773438 0.9655832 0.7438867 0.9655832 0.7438867 0.9069895</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_dc21d390-9bb6-59a9-8b24-c352da72b12b_0">0.3832129 0.4807129 0.4255957 0.4807129 0.4255957 0.5152832 0.3832129 0.5152832 0.3832129 0.4807129</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_c67840e2-eb24-5cd6-abf5-ef60fb58980d">
+          <app:target uri="#poly_cc2eb946-c462-5783-b093-7bb7fa3da758">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_c67840e2-eb24-5cd6-abf5-ef60fb58980d_0">0.7954102 0.9074777 0.8293555 0.9074777 0.8293555 0.9655832 0.7954102 0.9655832 0.7954102 0.9074777</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_cc2eb946-c462-5783-b093-7bb7fa3da758_0">0.4425879 0.4807129 0.4849707 0.4807129 0.4849707 0.5152832 0.4425879 0.5152832 0.4425879 0.4807129</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_1bf4c2f5-b7c3-5376-8cf6-202245c020f8">
+          <app:target uri="#poly_cbc140b6-e204-59c0-a1c5-ea2b002dd276">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_1bf4c2f5-b7c3-5376-8cf6-202245c020f8_0">0.1218359 0.9065012 0.1555273 0.9065012 0.1555273 0.9650949 0.1218359 0.9650949 0.1218359 0.9065012</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_cbc140b6-e204-59c0-a1c5-ea2b002dd276_0">0.5026660 0.4807129 0.5450488 0.4807129 0.5450488 0.5152832 0.5026660 0.5152832 0.5026660 0.4807129</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_c6eaabc4-da92-5341-add8-9c38bc940d52">
+          <app:target uri="#poly_027ddf3f-b32a-53da-aa1c-9c54b8604a56">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_c6eaabc4-da92-5341-add8-9c38bc940d52_0">0.8474023 0.9074777 0.8811133 0.9074777 0.8811133 0.9650949 0.8474023 0.9650949 0.8474023 0.9074777</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_027ddf3f-b32a-53da-aa1c-9c54b8604a56_0">0.5620410 0.4807129 0.6044238 0.4807129 0.6044238 0.5152832 0.5620410 0.5152832 0.5620410 0.4807129</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_5ba514a4-d290-5c32-8f68-ad870e60e238">
+          <app:target uri="#poly_241d6696-1141-554c-afd8-9729bbdfab40">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_5ba514a4-d290-5c32-8f68-ad870e60e238_0">0.8991797 0.9074777 0.9333594 0.9074777 0.9333594 0.9650949 0.8991797 0.9650949 0.8991797 0.9074777</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_241d6696-1141-554c-afd8-9729bbdfab40_0">0.6221191 0.4807129 0.6645020 0.4807129 0.6645020 0.5152832 0.6221191 0.5152832 0.6221191 0.4807129</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_ecbfb9ce-2e39-58f9-a878-f31a99175fd5">
+          <app:target uri="#poly_43398edc-b2a5-5a69-860a-59f37d1e99f8">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_ecbfb9ce-2e39-58f9-a878-f31a99175fd5_0">0.0700586 0.9065012 0.1037500 0.9065012 0.1037500 0.9646066 0.0700586 0.9646066 0.0700586 0.9065012</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_43398edc-b2a5-5a69-860a-59f37d1e99f8_0">0.6814941 0.4807129 0.7238770 0.4807129 0.7238770 0.5152832 0.6814941 0.5152832 0.6814941 0.4807129</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_00e23e6d-d644-5026-84f3-a2b2c4813fb9">
+          <app:target uri="#poly_cc097ad0-5de1-52b0-a9a7-bb8ead702161">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_00e23e6d-d644-5026-84f3-a2b2c4813fb9_0">0.0183008 0.9060129 0.0520117 0.9060129 0.0520117 0.9641184 0.0183008 0.9641184 0.0183008 0.9060129</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_cc097ad0-5de1-52b0-a9a7-bb8ead702161_0">0.7415723 0.4807129 0.7839551 0.4807129 0.7839551 0.5152832 0.7415723 0.5152832 0.7415723 0.4807129</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_0938f3df-c24c-5055-84b4-84307d77033f">
+          <app:target uri="#poly_50db50e7-5fd4-5293-bc4a-94ea5afa1c27">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_0938f3df-c24c-5055-84b4-84307d77033f_0">0.2253320 0.8278879 0.3107812 0.8278879 0.3107812 0.8859934 0.2253320 0.8859934 0.2253320 0.8278879</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_50db50e7-5fd4-5293-bc4a-94ea5afa1c27_0">0.8009473 0.4807129 0.8433301 0.4807129 0.8433301 0.5152832 0.8009473 0.5152832 0.8009473 0.4807129</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_e8e5cd67-b719-50ef-9add-54f1877da416">
+          <app:target uri="#poly_d698f90a-ae0e-52d4-82df-5bb60e909633">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_e8e5cd67-b719-50ef-9add-54f1877da416_0">0.3288477 0.8282980 0.4143164 0.8282980 0.4143164 0.8859934 0.3288477 0.8859934 0.3288477 0.8282980</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_d698f90a-ae0e-52d4-82df-5bb60e909633_0">0.3235840 0.4807129 0.3649902 0.4807129 0.3649902 0.5152832 0.3235840 0.5152832 0.3235840 0.4807129</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_f22ab1ef-5463-5708-9f3d-9b17337507f1">
+          <app:target uri="#poly_5d74325e-6b7c-5402-9f94-45f225daaaf5">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_f22ab1ef-5463-5708-9f3d-9b17337507f1_0">0.4328516 0.8278879 0.5190430 0.8278879 0.5190430 0.8859934 0.4328516 0.8859934 0.4328516 0.8278879</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_5d74325e-6b7c-5402-9f94-45f225daaaf5_0">0.3142090 0.3797363 0.3649902 0.3797363 0.3649902 0.4432129 0.3142090 0.4432129 0.3142090 0.3797363</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_9e572961-1e86-5a07-af7f-d2084dc8969d">
+          <app:target uri="#poly_c20a7933-9193-5379-b5af-566dfe5a7f41">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_9e572961-1e86-5a07-af7f-d2084dc8969d_0">0.5368555 0.8276340 0.6228125 0.8276340 0.6228125 0.8857395 0.5368555 0.8857395 0.5368555 0.8276340</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_c20a7933-9193-5379-b5af-566dfe5a7f41_0">0.3142090 0.3156738 0.3649902 0.3156738 0.3649902 0.3602051 0.3142090 0.3602051 0.3142090 0.3156738</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_88e6e942-7553-5412-927c-d7bc3231543d">
+          <app:target uri="#poly_65c29bfb-d3f0-560f-8c3d-b9632f50939a">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_88e6e942-7553-5412-927c-d7bc3231543d_0">0.1218359 0.8273996 0.2077734 0.8273996 0.2077734 0.8855051 0.1218359 0.8855051 0.1218359 0.8273996</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_65c29bfb-d3f0-560f-8c3d-b9632f50939a_0">0.3092457 0.5559055 0.0004883 0.5559055 0.0004883 0.1044602 0.3092457 0.1044602 0.3092457 0.5559055</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_65c29bfb-d3f0-560f-8c3d-b9632f50939a_1">0.1802246 0.2831711 0.1802246 0.2439133 0.1464355 0.2439133 0.1464355 0.2831711 0.1802246 0.2831711</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_65c29bfb-d3f0-560f-8c3d-b9632f50939a_2">0.2147949 0.2831711 0.2147949 0.2487961 0.1991699 0.2487961 0.1991699 0.2831711 0.2147949 0.2831711</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_65c29bfb-d3f0-560f-8c3d-b9632f50939a_3">0.1802246 0.3661789 0.1802246 0.3318039 0.1464355 0.3318039 0.1464355 0.3661789 0.1802246 0.3661789</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_65c29bfb-d3f0-560f-8c3d-b9632f50939a_4">0.2147949 0.3661789 0.2147949 0.3318039 0.1991699 0.3318039 0.1991699 0.3661789 0.2147949 0.3661789</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_65c29bfb-d3f0-560f-8c3d-b9632f50939a_5">0.1802246 0.4489914 0.1802246 0.4146164 0.1464355 0.4146164 0.1464355 0.4489914 0.1802246 0.4489914</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_65c29bfb-d3f0-560f-8c3d-b9632f50939a_6">0.2147949 0.4489914 0.2147949 0.4146164 0.1991699 0.4146164 0.1991699 0.4489914 0.2147949 0.4489914</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_65c29bfb-d3f0-560f-8c3d-b9632f50939a_7">0.1802246 0.5319992 0.1802246 0.4976242 0.1464355 0.4976242 0.1464355 0.5319992 0.1802246 0.5319992</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_65c29bfb-d3f0-560f-8c3d-b9632f50939a_8">0.2147949 0.5319992 0.2147949 0.4976242 0.1991699 0.4976242 0.1991699 0.5319992 0.2147949 0.5319992</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_59450287-9773-526d-a231-a86ed239deda">
+          <app:target uri="#poly_9bcba026-78eb-5f85-ae36-058216ed8fc8">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_59450287-9773-526d-a231-a86ed239deda_0">0.0192969 0.8273996 0.1020508 0.8273996 0.1020508 0.8850168 0.0192969 0.8850168 0.0192969 0.8273996</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_9bcba026-78eb-5f85-ae36-058216ed8fc8_0">0.1464355 0.2439133 0.1802246 0.2439133 0.1802246 0.2831711 0.1464355 0.2831711 0.1464355 0.2439133</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_e2f3594b-568a-5414-8b86-392b5da51ad9">
+          <app:target uri="#poly_822e0f07-ed77-5e61-8437-911cb8be0d7c">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_e2f3594b-568a-5414-8b86-392b5da51ad9_0">0.6635742 0.8278879 0.7265625 0.8278879 0.7265625 0.8850168 0.6635742 0.8850168 0.6635742 0.8278879</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_822e0f07-ed77-5e61-8437-911cb8be0d7c_0">0.1464355 0.3318039 0.1802246 0.3318039 0.1802246 0.3661789 0.1464355 0.3661789 0.1464355 0.3318039</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_c4bc0f9d-953b-54d9-855f-2ffc467113f5">
+          <app:target uri="#poly_5436a005-53b9-5fde-8a74-35a2edec667e">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_c4bc0f9d-953b-54d9-855f-2ffc467113f5_0">0.7448633 0.8278879 0.8298437 0.8278879 0.8298437 0.8693918 0.7448633 0.8693918 0.7448633 0.8278879</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_5436a005-53b9-5fde-8a74-35a2edec667e_0">0.1991699 0.2487961 0.2147949 0.2487961 0.2147949 0.2831711 0.1991699 0.2831711 0.1991699 0.2487961</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_b440f3e1-92b3-5a06-9245-3848d1dc43f4">
+          <app:target uri="#poly_5080403d-e312-5e89-903f-9c67c1c7e70f">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_b440f3e1-92b3-5a06-9245-3848d1dc43f4_0">0.8479102 0.8278879 0.9343164 0.8278879 0.9343164 0.8645090 0.8479102 0.8645090 0.8479102 0.8278879</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_930fe888-7b8b-557c-b25c-2b21158e17c0">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_930fe888-7b8b-557c-b25c-2b21158e17c0_0">0.1218359 0.7482980 0.2077734 0.7482980 0.2077734 0.8068918 0.1218359 0.8068918 0.1218359 0.7482980</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_467ffdb6-1fd7-5a65-be47-c2bc62372629">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_467ffdb6-1fd7-5a65-be47-c2bc62372629_0">0.2258203 0.7487863 0.3107812 0.7487863 0.3107813 0.8068918 0.2258203 0.8068918 0.2258203 0.7487863</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_94c2a8c8-af23-54fb-a794-76cd1137bd86">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_94c2a8c8-af23-54fb-a794-76cd1137bd86_0">0.3288477 0.7482980 0.4143164 0.7482980 0.4143164 0.8068918 0.3288477 0.8068918 0.3288477 0.7482980</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_dff626be-7a4f-5279-a59f-9ff0e31f9973">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_dff626be-7a4f-5279-a59f-9ff0e31f9973_0">0.4323828 0.7487863 0.4855859 0.7487863 0.4855859 0.8068918 0.4323828 0.8068918 0.4323828 0.7487863</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_e37467fb-c3d2-5bfe-a637-50d06a2ae4ae">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_e37467fb-c3d2-5bfe-a637-50d06a2ae4ae_0">0.6635742 0.7487863 0.7265625 0.7487863 0.7265625 0.8068918 0.6635742 0.8068918 0.6635742 0.7487863</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_e7641fe2-e7a1-500c-806e-3a2cf4a712f1">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_e7641fe2-e7a1-500c-806e-3a2cf4a712f1_0">0.7448633 0.7492746 0.8298437 0.7492746 0.8298437 0.8068918 0.7448633 0.8068918 0.7448633 0.7492746</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_5b1753ea-ec6e-5779-b3e5-1e095b88d609">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_5b1753ea-ec6e-5779-b3e5-1e095b88d609_0">0.8479102 0.7490207 0.9343164 0.7490207 0.9343164 0.8066379 0.8479102 0.8066379 0.8479102 0.7490207</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_1534f079-6729-5ba1-9747-e8ef8b29daa2">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_1534f079-6729-5ba1-9747-e8ef8b29daa2_0">0.0192969 0.7482980 0.1020508 0.7482980 0.1020508 0.8064035 0.0192969 0.8064035 0.0192969 0.7482980</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_cefe854a-3ccb-505a-a43c-ac0b2d0b6414">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_cefe854a-3ccb-505a-a43c-ac0b2d0b6414_0">0.5368555 0.7487863 0.6228125 0.7487863 0.6228125 0.8064035 0.5368555 0.8064035 0.5368555 0.7487863</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_0f38949c-b3bb-5612-b513-176b99e9cc26">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_0f38949c-b3bb-5612-b513-176b99e9cc26_0">0.8479102 0.6696848 0.9343164 0.6696848 0.9343164 0.7282785 0.8479102 0.7282785 0.8479102 0.6696848</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_5b8baf80-0bc3-5a80-b359-2c78a8281807">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_5b8baf80-0bc3-5a80-b359-2c78a8281807_0">0.5368555 0.6696848 0.6228125 0.6696848 0.6228125 0.7280246 0.5368555 0.7280246 0.5368555 0.6696848</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_3c680328-712e-5ffd-88d1-960314da019e">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_3c680328-712e-5ffd-88d1-960314da019e_0">0.0192969 0.6691965 0.1020508 0.6691965 0.1020508 0.7277902 0.0192969 0.7277902 0.0192969 0.6691965</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_ebb3aa4e-f263-5257-84d7-16ecc3e65c9b">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_ebb3aa4e-f263-5257-84d7-16ecc3e65c9b_0">0.1218359 0.6691965 0.2077734 0.6691965 0.2077734 0.7277902 0.1218359 0.7277902 0.1218359 0.6691965</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_2e80693f-4b35-517e-b527-56b02ccd0655">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_2e80693f-4b35-517e-b527-56b02ccd0655_0">0.2253320 0.6848215 0.3107813 0.6848215 0.3107812 0.7277902 0.2253320 0.7277902 0.2253320 0.6848215</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_cca34792-6abc-53ec-8265-cc3e4afc8ad3">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_cca34792-6abc-53ec-8265-cc3e4afc8ad3_0">0.3288477 0.6745676 0.4143164 0.6745676 0.4143164 0.7277902 0.3288477 0.7277902 0.3288477 0.6745676</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_77877099-e60d-5dbd-a412-8127fdc3a7db">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_77877099-e60d-5dbd-a412-8127fdc3a7db_0">0.4328516 0.6691965 0.5190430 0.6691965 0.5190430 0.7277902 0.4328516 0.7277902 0.4328516 0.6691965</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_7053ef06-4a93-5c3c-8cf4-bc453f6a432f">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_7053ef06-4a93-5c3c-8cf4-bc453f6a432f_0">0.6635742 0.6696848 0.7265625 0.6696848 0.7265625 0.7277902 0.6635742 0.7277902 0.6635742 0.6696848</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_e41eaffd-901b-5e7a-83a9-387800f60c29">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_e41eaffd-901b-5e7a-83a9-387800f60c29_0">0.7448633 0.6696848 0.8298437 0.6696848 0.8298437 0.7277902 0.7448633 0.7277902 0.7448633 0.6696848</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_5080403d-e312-5e89-903f-9c67c1c7e70f_0">0.1991699 0.3318039 0.2147949 0.3318039 0.2147949 0.3661789 0.1991699 0.3661789 0.1991699 0.3318039</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_3dcc658e-028b-5ebe-a2ba-690e9a003352">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_3dcc658e-028b-5ebe-a2ba-690e9a003352_0">0.0024427 0.5559055 0.0024427 0.1044602 0.3496640 0.1044602 0.3496640 0.2051242 0.5391757 0.2051242 0.5391757 0.1044602 0.7195211 0.1044602 0.7195212 0.4599289 0.7195211 0.5559055 0.0024427 0.5559055</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_3dcc658e-028b-5ebe-a2ba-690e9a003352_1">0.2134570 0.2196945 0.1255664 0.2196945 0.1255664 0.2874680 0.2134570 0.2874680 0.2134570 0.2196945</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_3dcc658e-028b-5ebe-a2ba-690e9a003352_2">0.2311914 0.2196945 0.2311914 0.2874680 0.3190820 0.2874680 0.3190820 0.2196945 0.2311914 0.2196945</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_3dcc658e-028b-5ebe-a2ba-690e9a003352_3">0.3368164 0.2196945 0.3368164 0.2874680 0.4247070 0.2874680 0.4247070 0.2196945 0.3368164 0.2196945</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_3dcc658e-028b-5ebe-a2ba-690e9a003352_4">0.1255664 0.3212570 0.1255664 0.3691086 0.2134570 0.3691086 0.2134570 0.3212570 0.1255664 0.3212570</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_3dcc658e-028b-5ebe-a2ba-690e9a003352_5">0.2311914 0.3212570 0.2311914 0.3691086 0.3190820 0.3691086 0.3190820 0.3212570 0.2311914 0.3212570</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_3dcc658e-028b-5ebe-a2ba-690e9a003352_6">0.3368164 0.3212570 0.3368164 0.3691086 0.4247070 0.3691086 0.4247070 0.3212570 0.3368164 0.3212570</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_3dcc658e-028b-5ebe-a2ba-690e9a003352_7">0.1255664 0.4028977 0.1255664 0.4491867 0.2134570 0.4491867 0.2134570 0.4028977 0.1255664 0.4028977</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_3dcc658e-028b-5ebe-a2ba-690e9a003352_8">0.3190820 0.4028977 0.2311914 0.4028977 0.2311914 0.4491867 0.3190820 0.4491867 0.3190820 0.4028977</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_3dcc658e-028b-5ebe-a2ba-690e9a003352_9">0.3368164 0.4028977 0.3368164 0.4491867 0.4247070 0.4491867 0.4247070 0.4028977 0.3368164 0.4028977</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_3dcc658e-028b-5ebe-a2ba-690e9a003352_10">0.1265430 0.4726242 0.1265430 0.5327805 0.1601367 0.5327805 0.1601367 0.4726242 0.1265430 0.4726242</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_3dcc658e-028b-5ebe-a2ba-690e9a003352_11">0.1788867 0.4726242 0.1788867 0.5327805 0.2124805 0.5327805 0.2124805 0.4726242 0.1788867 0.4726242</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_3dcc658e-028b-5ebe-a2ba-690e9a003352_12">0.2321680 0.4726242 0.2321680 0.5327805 0.2657617 0.5327805 0.2657617 0.4726242 0.2321680 0.4726242</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_3dcc658e-028b-5ebe-a2ba-690e9a003352_13">0.2845117 0.4726242 0.2845117 0.5327805 0.3181055 0.5327805 0.3181055 0.4726242 0.2845117 0.4726242</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_3dcc658e-028b-5ebe-a2ba-690e9a003352_14">0.3377930 0.4726242 0.3377930 0.5327805 0.3713867 0.5327805 0.3713867 0.4726242 0.3377930 0.4726242</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_3dcc658e-028b-5ebe-a2ba-690e9a003352_15">0.4237305 0.4726242 0.3901367 0.4726242 0.3901367 0.5327805 0.4237305 0.5327805 0.4237305 0.4726242</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_3dcc658e-028b-5ebe-a2ba-690e9a003352_16">0.4424414 0.2196945 0.4424414 0.2874680 0.5303320 0.2874680 0.5303320 0.2196945 0.4424414 0.2196945</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_3dcc658e-028b-5ebe-a2ba-690e9a003352_17">0.5480664 0.2196945 0.5480664 0.2874680 0.6359570 0.2874680 0.6359570 0.2196945 0.5480664 0.2196945</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_3dcc658e-028b-5ebe-a2ba-690e9a003352_18">0.6536914 0.2196945 0.6536914 0.2874680 0.7191305 0.2874680 0.7191305 0.2196945 0.6536914 0.2196945</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_3dcc658e-028b-5ebe-a2ba-690e9a003352_19">0.4424414 0.3212570 0.4424414 0.3691086 0.5303320 0.3691086 0.5303320 0.3212570 0.4424414 0.3212570</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_3dcc658e-028b-5ebe-a2ba-690e9a003352_20">0.5480664 0.3212570 0.5480664 0.3691086 0.6359570 0.3691086 0.6359570 0.3212570 0.5480664 0.3212570</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_3dcc658e-028b-5ebe-a2ba-690e9a003352_21">0.6536914 0.3212570 0.6536914 0.3691086 0.7191305 0.3691086 0.7191305 0.3212570 0.6536914 0.3212570</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_3dcc658e-028b-5ebe-a2ba-690e9a003352_22">0.4424414 0.4028977 0.4424414 0.4491867 0.5303320 0.4491867 0.5303320 0.4028977 0.4424414 0.4028977</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_3dcc658e-028b-5ebe-a2ba-690e9a003352_23">0.5480664 0.4028977 0.5480664 0.4491867 0.6359570 0.4491867 0.6359570 0.4028977 0.5480664 0.4028977</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_3dcc658e-028b-5ebe-a2ba-690e9a003352_24">0.6536914 0.4028977 0.6536914 0.4491867 0.7191305 0.4491867 0.7191305 0.4028977 0.6536914 0.4028977</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_3dcc658e-028b-5ebe-a2ba-690e9a003352_25">0.4434180 0.4726242 0.4434180 0.5327805 0.4770117 0.5327805 0.4770117 0.4726242 0.4434180 0.4726242</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_3dcc658e-028b-5ebe-a2ba-690e9a003352_26">0.4957617 0.4726242 0.4957617 0.5327805 0.5293555 0.5327805 0.5293555 0.4726242 0.4957617 0.4726242</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_3dcc658e-028b-5ebe-a2ba-690e9a003352_27">0.5490430 0.4726242 0.5490430 0.5327805 0.5826367 0.5327805 0.5826367 0.4726242 0.5490430 0.4726242</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_3dcc658e-028b-5ebe-a2ba-690e9a003352_28">0.6013867 0.4726242 0.6013867 0.5327805 0.6349805 0.5327805 0.6349805 0.4726242 0.6013867 0.4726242</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_3dcc658e-028b-5ebe-a2ba-690e9a003352_29">0.6546680 0.4726242 0.6546680 0.5327805 0.6882617 0.5327805 0.6882617 0.4726242 0.6546680 0.4726242</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_3dcc658e-028b-5ebe-a2ba-690e9a003352_0">0.0024427 0.9995090 0.0024427 0.5480637 0.3496640 0.5480637 0.3496640 0.6487277 0.5391757 0.6487277 0.5391757 0.5480637 0.7195211 0.5480637 0.7195212 0.9035324 0.7195211 0.9995090 0.0024427 0.9995090</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_3dcc658e-028b-5ebe-a2ba-690e9a003352_1">0.2134570 0.6632980 0.1255664 0.6632980 0.1255664 0.7310715 0.2134570 0.7310715 0.2134570 0.6632980</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_3dcc658e-028b-5ebe-a2ba-690e9a003352_2">0.2311914 0.6632980 0.2311914 0.7310715 0.3190820 0.7310715 0.3190820 0.6632980 0.2311914 0.6632980</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_3dcc658e-028b-5ebe-a2ba-690e9a003352_3">0.3368164 0.6632980 0.3368164 0.7310715 0.4247070 0.7310715 0.4247070 0.6632980 0.3368164 0.6632980</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_3dcc658e-028b-5ebe-a2ba-690e9a003352_4">0.1255664 0.7648605 0.1255664 0.8127121 0.2134570 0.8127121 0.2134570 0.7648605 0.1255664 0.7648605</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_3dcc658e-028b-5ebe-a2ba-690e9a003352_5">0.2311914 0.7648605 0.2311914 0.8127121 0.3190820 0.8127121 0.3190820 0.7648605 0.2311914 0.7648605</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_3dcc658e-028b-5ebe-a2ba-690e9a003352_6">0.3368164 0.7648605 0.3368164 0.8127121 0.4247070 0.8127121 0.4247070 0.7648605 0.3368164 0.7648605</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_3dcc658e-028b-5ebe-a2ba-690e9a003352_7">0.1255664 0.8465012 0.1255664 0.8927902 0.2134570 0.8927902 0.2134570 0.8465012 0.1255664 0.8465012</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_3dcc658e-028b-5ebe-a2ba-690e9a003352_8">0.3190820 0.8465012 0.2311914 0.8465012 0.2311914 0.8927902 0.3190820 0.8927902 0.3190820 0.8465012</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_3dcc658e-028b-5ebe-a2ba-690e9a003352_9">0.3368164 0.8465012 0.3368164 0.8927902 0.4247070 0.8927902 0.4247070 0.8465012 0.3368164 0.8465012</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_3dcc658e-028b-5ebe-a2ba-690e9a003352_10">0.1265430 0.9162277 0.1265430 0.9763840 0.1601367 0.9763840 0.1601367 0.9162277 0.1265430 0.9162277</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_3dcc658e-028b-5ebe-a2ba-690e9a003352_11">0.1788867 0.9162277 0.1788867 0.9763840 0.2124805 0.9763840 0.2124805 0.9162277 0.1788867 0.9162277</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_3dcc658e-028b-5ebe-a2ba-690e9a003352_12">0.2321680 0.9162277 0.2321680 0.9763840 0.2657617 0.9763840 0.2657617 0.9162277 0.2321680 0.9162277</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_3dcc658e-028b-5ebe-a2ba-690e9a003352_13">0.2845117 0.9162277 0.2845117 0.9763840 0.3181055 0.9763840 0.3181055 0.9162277 0.2845117 0.9162277</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_3dcc658e-028b-5ebe-a2ba-690e9a003352_14">0.3377930 0.9162277 0.3377930 0.9763840 0.3713867 0.9763840 0.3713867 0.9162277 0.3377930 0.9162277</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_3dcc658e-028b-5ebe-a2ba-690e9a003352_15">0.4237305 0.9162277 0.3901367 0.9162277 0.3901367 0.9763840 0.4237305 0.9763840 0.4237305 0.9162277</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_3dcc658e-028b-5ebe-a2ba-690e9a003352_16">0.4424414 0.6632980 0.4424414 0.7310715 0.5303320 0.7310715 0.5303320 0.6632980 0.4424414 0.6632980</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_3dcc658e-028b-5ebe-a2ba-690e9a003352_17">0.5480664 0.6632980 0.5480664 0.7310715 0.6359570 0.7310715 0.6359570 0.6632980 0.5480664 0.6632980</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_3dcc658e-028b-5ebe-a2ba-690e9a003352_18">0.6536914 0.6632980 0.6536914 0.7310715 0.7191305 0.7310715 0.7191305 0.6632980 0.6536914 0.6632980</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_3dcc658e-028b-5ebe-a2ba-690e9a003352_19">0.4424414 0.7648605 0.4424414 0.8127121 0.5303320 0.8127121 0.5303320 0.7648605 0.4424414 0.7648605</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_3dcc658e-028b-5ebe-a2ba-690e9a003352_20">0.5480664 0.7648605 0.5480664 0.8127121 0.6359570 0.8127121 0.6359570 0.7648605 0.5480664 0.7648605</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_3dcc658e-028b-5ebe-a2ba-690e9a003352_21">0.6536914 0.7648605 0.6536914 0.8127121 0.7191305 0.8127121 0.7191305 0.7648605 0.6536914 0.7648605</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_3dcc658e-028b-5ebe-a2ba-690e9a003352_22">0.4424414 0.8465012 0.4424414 0.8927902 0.5303320 0.8927902 0.5303320 0.8465012 0.4424414 0.8465012</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_3dcc658e-028b-5ebe-a2ba-690e9a003352_23">0.5480664 0.8465012 0.5480664 0.8927902 0.6359570 0.8927902 0.6359570 0.8465012 0.5480664 0.8465012</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_3dcc658e-028b-5ebe-a2ba-690e9a003352_24">0.6536914 0.8465012 0.6536914 0.8927902 0.7191305 0.8927902 0.7191305 0.8465012 0.6536914 0.8465012</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_3dcc658e-028b-5ebe-a2ba-690e9a003352_25">0.4434180 0.9162277 0.4434180 0.9763840 0.4770117 0.9763840 0.4770117 0.9162277 0.4434180 0.9162277</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_3dcc658e-028b-5ebe-a2ba-690e9a003352_26">0.4957617 0.9162277 0.4957617 0.9763840 0.5293555 0.9763840 0.5293555 0.9162277 0.4957617 0.9162277</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_3dcc658e-028b-5ebe-a2ba-690e9a003352_27">0.5490430 0.9162277 0.5490430 0.9763840 0.5826367 0.9763840 0.5826367 0.9162277 0.5490430 0.9162277</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_3dcc658e-028b-5ebe-a2ba-690e9a003352_28">0.6013867 0.9162277 0.6013867 0.9763840 0.6349805 0.9763840 0.6349805 0.9162277 0.6013867 0.9162277</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_3dcc658e-028b-5ebe-a2ba-690e9a003352_29">0.6546680 0.9162277 0.6546680 0.9763840 0.6882617 0.9763840 0.6882617 0.9162277 0.6546680 0.9162277</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_38288fac-b728-5c83-b397-baa067bc27ef">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_38288fac-b728-5c83-b397-baa067bc27ef_0">0.1255664 0.2196945 0.2134570 0.2196945 0.2134570 0.2874680 0.1255664 0.2874680 0.1255664 0.2196945</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_38288fac-b728-5c83-b397-baa067bc27ef_0">0.1255664 0.6632980 0.2134570 0.6632980 0.2134570 0.7310715 0.1255664 0.7310715 0.1255664 0.6632980</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_8a502932-00ea-5394-a393-4ddae2fa9018">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_8a502932-00ea-5394-a393-4ddae2fa9018_0">0.2311914 0.2196945 0.3190820 0.2196945 0.3190820 0.2874680 0.2311914 0.2874680 0.2311914 0.2196945</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_8a502932-00ea-5394-a393-4ddae2fa9018_0">0.2311914 0.6632980 0.3190820 0.6632980 0.3190820 0.7310715 0.2311914 0.7310715 0.2311914 0.6632980</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_1797b11c-0118-51e9-966c-9ccd7e7e7834">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_1797b11c-0118-51e9-966c-9ccd7e7e7834_0">0.3368164 0.2196945 0.4247070 0.2196945 0.4247070 0.2874680 0.3368164 0.2874680 0.3368164 0.2196945</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_1797b11c-0118-51e9-966c-9ccd7e7e7834_0">0.3368164 0.6632980 0.4247070 0.6632980 0.4247070 0.7310715 0.3368164 0.7310715 0.3368164 0.6632980</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_d39f72f3-3215-5a03-a505-04596fd2128e">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_d39f72f3-3215-5a03-a505-04596fd2128e_0">0.4424414 0.2196945 0.5303320 0.2196945 0.5303320 0.2874680 0.4424414 0.2874680 0.4424414 0.2196945</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_d39f72f3-3215-5a03-a505-04596fd2128e_0">0.4424414 0.6632980 0.5303320 0.6632980 0.5303320 0.7310715 0.4424414 0.7310715 0.4424414 0.6632980</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_f21d9ff8-9feb-5fec-8a54-04eb82569805">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_f21d9ff8-9feb-5fec-8a54-04eb82569805_0">0.5480664 0.2196945 0.6359570 0.2196945 0.6359570 0.2874680 0.5480664 0.2874680 0.5480664 0.2196945</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_f21d9ff8-9feb-5fec-8a54-04eb82569805_0">0.5480664 0.6632980 0.6359570 0.6632980 0.6359570 0.7310715 0.5480664 0.7310715 0.5480664 0.6632980</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_92d4222d-d3a2-5c57-9d1c-850447c758bc">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_92d4222d-d3a2-5c57-9d1c-850447c758bc_0">0.6536914 0.2196945 0.7191305 0.2196945 0.7191305 0.2874680 0.6536914 0.2874680 0.6536914 0.2196945</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_92d4222d-d3a2-5c57-9d1c-850447c758bc_0">0.6536914 0.6632980 0.7191305 0.6632980 0.7191305 0.7310715 0.6536914 0.7310715 0.6536914 0.6632980</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_a36d61d6-318c-5c4c-bb6f-e6d2148944fe">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_a36d61d6-318c-5c4c-bb6f-e6d2148944fe_0">0.1255664 0.3212570 0.2134570 0.3212570 0.2134570 0.3691086 0.1255664 0.3691086 0.1255664 0.3212570</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_a36d61d6-318c-5c4c-bb6f-e6d2148944fe_0">0.1255664 0.7648605 0.2134570 0.7648605 0.2134570 0.8127121 0.1255664 0.8127121 0.1255664 0.7648605</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_f4ee127f-9b88-5533-bd03-0f99bf5cb836">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_f4ee127f-9b88-5533-bd03-0f99bf5cb836_0">0.2311914 0.3212570 0.3190820 0.3212570 0.3190820 0.3691086 0.2311914 0.3691086 0.2311914 0.3212570</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_f4ee127f-9b88-5533-bd03-0f99bf5cb836_0">0.2311914 0.7648605 0.3190820 0.7648605 0.3190820 0.8127121 0.2311914 0.8127121 0.2311914 0.7648605</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_44fbde86-3317-5319-9f65-937b16eb37c3">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_44fbde86-3317-5319-9f65-937b16eb37c3_0">0.3368164 0.3212570 0.4247070 0.3212570 0.4247070 0.3691086 0.3368164 0.3691086 0.3368164 0.3212570</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_44fbde86-3317-5319-9f65-937b16eb37c3_0">0.3368164 0.7648605 0.4247070 0.7648605 0.4247070 0.8127121 0.3368164 0.8127121 0.3368164 0.7648605</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_65332ed8-2403-5242-a388-864b2fd1678d">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_65332ed8-2403-5242-a388-864b2fd1678d_0">0.4424414 0.3212570 0.5303320 0.3212570 0.5303320 0.3691086 0.4424414 0.3691086 0.4424414 0.3212570</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_65332ed8-2403-5242-a388-864b2fd1678d_0">0.4424414 0.7648605 0.5303320 0.7648605 0.5303320 0.8127121 0.4424414 0.8127121 0.4424414 0.7648605</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_91d066db-83f6-5292-98e4-47f621f7bcb9">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_91d066db-83f6-5292-98e4-47f621f7bcb9_0">0.5480664 0.3212570 0.6359570 0.3212570 0.6359570 0.3691086 0.5480664 0.3691086 0.5480664 0.3212570</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_91d066db-83f6-5292-98e4-47f621f7bcb9_0">0.5480664 0.7648605 0.6359570 0.7648605 0.6359570 0.8127121 0.5480664 0.8127121 0.5480664 0.7648605</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_22ea40eb-a002-510b-befb-7f3ccb56d345">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_22ea40eb-a002-510b-befb-7f3ccb56d345_0">0.6536914 0.3212570 0.7191305 0.3212570 0.7191305 0.3691086 0.6536914 0.3691086 0.6536914 0.3212570</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_22ea40eb-a002-510b-befb-7f3ccb56d345_0">0.6536914 0.7648605 0.7191305 0.7648605 0.7191305 0.8127121 0.6536914 0.8127121 0.6536914 0.7648605</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_fa6f688b-0655-529a-8516-fa6e8bed1746">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_fa6f688b-0655-529a-8516-fa6e8bed1746_0">0.1255664 0.4028977 0.2134570 0.4028977 0.2134570 0.4491867 0.1255664 0.4491867 0.1255664 0.4028977</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_fa6f688b-0655-529a-8516-fa6e8bed1746_0">0.1255664 0.8465012 0.2134570 0.8465012 0.2134570 0.8927902 0.1255664 0.8927902 0.1255664 0.8465012</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_eb93954d-9fcd-5bd8-97bb-86bcb7de29dd">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_eb93954d-9fcd-5bd8-97bb-86bcb7de29dd_0">0.2311914 0.4028977 0.3190820 0.4028977 0.3190820 0.4491867 0.2311914 0.4491867 0.2311914 0.4028977</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_eb93954d-9fcd-5bd8-97bb-86bcb7de29dd_0">0.2311914 0.8465012 0.3190820 0.8465012 0.3190820 0.8927902 0.2311914 0.8927902 0.2311914 0.8465012</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_4eb7a13c-77fb-5bf9-aece-5f590f68b5ea">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_4eb7a13c-77fb-5bf9-aece-5f590f68b5ea_0">0.3368164 0.4028977 0.4247070 0.4028977 0.4247070 0.4491867 0.3368164 0.4491867 0.3368164 0.4028977</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_4eb7a13c-77fb-5bf9-aece-5f590f68b5ea_0">0.3368164 0.8465012 0.4247070 0.8465012 0.4247070 0.8927902 0.3368164 0.8927902 0.3368164 0.8465012</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_6cda3288-4275-5e73-9d99-cc3509d70dce">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_6cda3288-4275-5e73-9d99-cc3509d70dce_0">0.4424414 0.4028977 0.5303320 0.4028977 0.5303320 0.4491867 0.4424414 0.4491867 0.4424414 0.4028977</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_6cda3288-4275-5e73-9d99-cc3509d70dce_0">0.4424414 0.8465012 0.5303320 0.8465012 0.5303320 0.8927902 0.4424414 0.8927902 0.4424414 0.8465012</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_04df2f42-c48c-5c1d-bf8f-ed58b788f4d0">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_04df2f42-c48c-5c1d-bf8f-ed58b788f4d0_0">0.5480664 0.4028977 0.6359570 0.4028977 0.6359570 0.4491867 0.5480664 0.4491867 0.5480664 0.4028977</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_04df2f42-c48c-5c1d-bf8f-ed58b788f4d0_0">0.5480664 0.8465012 0.6359570 0.8465012 0.6359570 0.8927902 0.5480664 0.8927902 0.5480664 0.8465012</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_0a56bac8-806f-5bbe-8f7c-7e66f6689e10">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_0a56bac8-806f-5bbe-8f7c-7e66f6689e10_0">0.6536914 0.4028977 0.7191305 0.4028977 0.7191305 0.4491867 0.6536914 0.4491867 0.6536914 0.4028977</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_0a56bac8-806f-5bbe-8f7c-7e66f6689e10_0">0.6536914 0.8465012 0.7191305 0.8465012 0.7191305 0.8927902 0.6536914 0.8927902 0.6536914 0.8465012</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_20cfe905-d3f0-5e84-9485-4fd2fb85249d">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_20cfe905-d3f0-5e84-9485-4fd2fb85249d_0">0.1265430 0.4726242 0.1601367 0.4726242 0.1601367 0.5327805 0.1265430 0.5327805 0.1265430 0.4726242</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_20cfe905-d3f0-5e84-9485-4fd2fb85249d_0">0.1265430 0.9162277 0.1601367 0.9162277 0.1601367 0.9763840 0.1265430 0.9763840 0.1265430 0.9162277</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_f51e38ca-3b86-5d6e-b63a-074a09749482">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_f51e38ca-3b86-5d6e-b63a-074a09749482_0">0.1788867 0.4726242 0.2124805 0.4726242 0.2124805 0.5327805 0.1788867 0.5327805 0.1788867 0.4726242</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_f51e38ca-3b86-5d6e-b63a-074a09749482_0">0.1788867 0.9162277 0.2124805 0.9162277 0.2124805 0.9763840 0.1788867 0.9763840 0.1788867 0.9162277</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_deaf8166-1315-5579-b7a4-c938ec4f32d4">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_deaf8166-1315-5579-b7a4-c938ec4f32d4_0">0.2321680 0.4726242 0.2657617 0.4726242 0.2657617 0.5327805 0.2321680 0.5327805 0.2321680 0.4726242</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_deaf8166-1315-5579-b7a4-c938ec4f32d4_0">0.2321680 0.9162277 0.2657617 0.9162277 0.2657617 0.9763840 0.2321680 0.9763840 0.2321680 0.9162277</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_fdf9df0e-9e92-57db-8b5e-b32d786d0632">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_fdf9df0e-9e92-57db-8b5e-b32d786d0632_0">0.2845117 0.4726242 0.3181055 0.4726242 0.3181055 0.5327805 0.2845117 0.5327805 0.2845117 0.4726242</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_fdf9df0e-9e92-57db-8b5e-b32d786d0632_0">0.2845117 0.9162277 0.3181055 0.9162277 0.3181055 0.9763840 0.2845117 0.9763840 0.2845117 0.9162277</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_ef1e23ea-6347-55b7-9b7a-49624b9dd128">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_ef1e23ea-6347-55b7-9b7a-49624b9dd128_0">0.3377930 0.4726242 0.3713867 0.4726242 0.3713867 0.5327805 0.3377930 0.5327805 0.3377930 0.4726242</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_ef1e23ea-6347-55b7-9b7a-49624b9dd128_0">0.3377930 0.9162277 0.3713867 0.9162277 0.3713867 0.9763840 0.3377930 0.9763840 0.3377930 0.9162277</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_d6536322-fa26-59f9-bbef-339e1bfe862c">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_d6536322-fa26-59f9-bbef-339e1bfe862c_0">0.3901367 0.4726242 0.4237305 0.4726242 0.4237305 0.5327805 0.3901367 0.5327805 0.3901367 0.4726242</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_d6536322-fa26-59f9-bbef-339e1bfe862c_0">0.3901367 0.9162277 0.4237305 0.9162277 0.4237305 0.9763840 0.3901367 0.9763840 0.3901367 0.9162277</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_bf997459-0204-50d0-95cb-9d3e7adaf780">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_bf997459-0204-50d0-95cb-9d3e7adaf780_0">0.4434180 0.4726242 0.4770117 0.4726242 0.4770117 0.5327805 0.4434180 0.5327805 0.4434180 0.4726242</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_bf997459-0204-50d0-95cb-9d3e7adaf780_0">0.4434180 0.9162277 0.4770117 0.9162277 0.4770117 0.9763840 0.4434180 0.9763840 0.4434180 0.9162277</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_c1d45983-0b6e-5191-af40-0aee8ae999fe">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_c1d45983-0b6e-5191-af40-0aee8ae999fe_0">0.4957617 0.4726242 0.5293555 0.4726242 0.5293555 0.5327805 0.4957617 0.5327805 0.4957617 0.4726242</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_c1d45983-0b6e-5191-af40-0aee8ae999fe_0">0.4957617 0.9162277 0.5293555 0.9162277 0.5293555 0.9763840 0.4957617 0.9763840 0.4957617 0.9162277</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_3e4d5ddb-fe0a-5167-a1cc-96293003a9c4">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_3e4d5ddb-fe0a-5167-a1cc-96293003a9c4_0">0.5490430 0.4726242 0.5826367 0.4726242 0.5826367 0.5327805 0.5490430 0.5327805 0.5490430 0.4726242</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_3e4d5ddb-fe0a-5167-a1cc-96293003a9c4_0">0.5490430 0.9162277 0.5826367 0.9162277 0.5826367 0.9763840 0.5490430 0.9763840 0.5490430 0.9162277</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_631c8886-fdec-512b-afe5-1b06753b9f04">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_631c8886-fdec-512b-afe5-1b06753b9f04_0">0.6013867 0.4726242 0.6349805 0.4726242 0.6349805 0.5327805 0.6013867 0.5327805 0.6013867 0.4726242</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_631c8886-fdec-512b-afe5-1b06753b9f04_0">0.6013867 0.9162277 0.6349805 0.9162277 0.6349805 0.9763840 0.6013867 0.9763840 0.6013867 0.9162277</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_e0d2c25c-faea-59c2-934d-83c4572aba0a">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_e0d2c25c-faea-59c2-934d-83c4572aba0a_0">0.6546680 0.4726242 0.6882617 0.4726242 0.6882617 0.5327805 0.6546680 0.5327805 0.6546680 0.4726242</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_e0d2c25c-faea-59c2-934d-83c4572aba0a_0">0.6546680 0.9162277 0.6882617 0.9162277 0.6882617 0.9763840 0.6546680 0.9763840 0.6546680 0.9162277</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
-          <app:target uri="#poly_d1548536-f83c-51e3-a8c4-6b8bf6f22683">
+          <app:target uri="#poly_f504aa76-6228-556a-abd8-010b251bf906">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_d1548536-f83c-51e3-a8c4-6b8bf6f22683_0">0.7914568 0.3686178 0.7935010 0.3724742 0.7853117 0.3771023 0.7832668 0.3732469 0.7914568 0.3686178</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_e6644a1a-8bf6-5a80-a10f-23009e4bdec5">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_e6644a1a-8bf6-5a80-a10f-23009e4bdec5_0">0.8603537 0.5168172 0.8598086 0.5171087 0.8555571 0.5193819 0.8545767 0.5199062 0.8525559 0.5209867 0.8481276 0.5126307 0.8566625 0.5080679 0.8610904 0.5164231 0.8608314 0.5165616 0.8607328 0.5166142 0.8603537 0.5168172</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_5adf9882-4656-5237-9860-31c1105f06f4">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_5adf9882-4656-5237-9860-31c1105f06f4_0">0.7611404 0.3861239 0.7833066 0.3742735 0.7853514 0.3781289 0.7935407 0.3735008 0.8090946 0.3651814 0.8129760 0.3725333 0.8164355 0.3706939 0.8843051 0.4982152 0.8806204 0.5001869 0.8816487 0.5021371 0.8652109 0.5109149 0.8670024 0.5143097 0.8611301 0.5174497 0.8567022 0.5090945 0.8481674 0.5136573 0.8525957 0.5220133 0.8298645 0.5341685 0.8108586 0.4982950 0.8290211 0.4885464 0.8206436 0.4727295 0.8025412 0.4823392 0.7836203 0.4466308 0.8019663 0.4367541 0.8009211 0.4347715 0.7998759 0.4327889 0.7937167 0.4360880 0.7903130 0.4296601 0.7962122 0.4265009 0.7955000 0.4251566 0.7940756 0.4224681 0.7834141 0.4281630 0.7611404 0.3861239</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_50c6be4e-6d5b-5c16-a9ae-3e773be563a6">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_50c6be4e-6d5b-5c16-a9ae-3e773be563a6_0">0.7554006 0.3908000 0.7612014 0.3876988 0.7834750 0.4297379 0.7776726 0.4328373 0.7554006 0.3908000</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_28b6d641-6ecc-5665-9728-ea10ea817346">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_28b6d641-6ecc-5665-9728-ea10ea817346_0">0.7836812 0.4482057 0.8026022 0.4839141 0.7969680 0.4869051 0.7780651 0.4512292 0.7836812 0.4482057</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_8955635b-423d-5ea5-8931-1d623db0b6ad">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_8955635b-423d-5ea5-8931-1d623db0b6ad_0">0.8052982 0.5028874 0.8109196 0.4998700 0.8299255 0.5357434 0.8242994 0.5387518 0.8052982 0.5028874</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_79406df6-d6f4-54ce-8e22-6c167ac33eac">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_79406df6-d6f4-54ce-8e22-6c167ac33eac_0">0.7438394 0.3986168 0.7554627 0.3924029 0.7777347 0.4344402 0.7661109 0.4406491 0.7438394 0.3986168</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_f007afa2-b9f4-59a5-acbb-c2e0f2ba0e8d">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_f007afa2-b9f4-59a5-acbb-c2e0f2ba0e8d_0">0.7667870 0.4589370 0.7781272 0.4528320 0.7970300 0.4885080 0.7856548 0.4945466 0.7667870 0.4589370</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_da7f29f2-5557-5922-814f-f3322fa7ffb5">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_da7f29f2-5557-5922-814f-f3322fa7ffb5_0">0.8053602 0.5044903 0.8243615 0.5403547 0.8130063 0.5464268 0.7940135 0.5105806 0.8053602 0.5044903</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_b1fbcf8c-2553-56ce-8858-421f86cbc2c5">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_b1fbcf8c-2553-56ce-8858-421f86cbc2c5_0">0.7255794 0.4099939 0.7439007 0.4001992 0.7661721 0.4422315 0.7478530 0.4520169 0.7255794 0.4099939</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_fcb190b2-1b8c-5d4c-860e-48bbe7db821d">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_fcb190b2-1b8c-5d4c-860e-48bbe7db821d_0">0.7609755 0.4636810 0.7668483 0.4605194 0.7857160 0.4961290 0.7798255 0.4992559 0.7609755 0.4636810</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_2d8421b0-7750-57ce-ac59-d29294f06dcc">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_2d8421b0-7750-57ce-ac59-d29294f06dcc_0">0.7940747 0.5121630 0.8130676 0.5480092 0.8071346 0.5511818 0.7881451 0.5153456 0.7940747 0.5121630</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_f504aa76-6228-556a-abd8-010b251bf906_0">0.8374966 0.9249992 0.9247430 0.8785726 0.9616263 0.9485356 0.8743797 0.9949424 0.8374966 0.9249992</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
         </app:ParameterizedTexture>
@@ -139528,343 +139508,198 @@
         <app:ParameterizedTexture gml:id="tex_74421565-e420-5389-a9ef-b11cb4f3eedd">
           <app:imageURI>52365768_bldg_6697_appearance/atlas_06.jpg</app:imageURI>
           <app:mimeType>image/jpeg</app:mimeType>
-          <app:target uri="#poly_cde24748-3442-56c1-afee-f06015253868">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_cde24748-3442-56c1-afee-f06015253868_0">0.8363271 0.4833925 0.8548982 0.4735978 0.8606687 0.4846342 0.8420970 0.4944317 0.8363271 0.4833925</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_6d72cd2e-c895-5cbf-8054-43c6fc56bcfa">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_6d72cd2e-c895-5cbf-8054-43c6fc56bcfa_0">0.8389609 0.4997069 0.8242680 0.4716152 0.9122139 0.4252305 0.9269030 0.4533120 0.9267260 0.4534054 0.8617933 0.4876609 0.8616167 0.4877546 0.8610618 0.4880473 0.8552913 0.4770110 0.8367203 0.4868057 0.8424901 0.4978449 0.8389609 0.4997069</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_cafc39e7-082a-5014-918f-e275c0d2af98">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_cafc39e7-082a-5014-918f-e275c0d2af98_0">0.8391926 0.5017190 0.8618485 0.4897667 0.8620253 0.4896733 0.8880967 0.5395130 0.8664024 0.5509852 0.8462001 0.5123378 0.8450603 0.5129376 0.8391926 0.5017190</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_a82609eb-3e09-5f35-8f7e-3004a7a08e77">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_a82609eb-3e09-5f35-8f7e-3004a7a08e77_0">0.3103071 0.9995117 0.3103027 0.6440430 0.3142090 0.6440430 0.3142090 0.7368164 0.8495605 0.7368164 0.8495605 0.6440430 0.8582992 0.6440430 0.8582992 0.9995117 0.3103071 0.9995117</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_a82609eb-3e09-5f35-8f7e-3004a7a08e77_1">0.3649902 0.7592773 0.3142090 0.7592773 0.3142090 0.8038086 0.3649902 0.8038086 0.3649902 0.7592773</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_a82609eb-3e09-5f35-8f7e-3004a7a08e77_2">0.4824316 0.7592773 0.3857520 0.7592773 0.3857520 0.8038086 0.4824316 0.8038086 0.4824316 0.7592773</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_a82609eb-3e09-5f35-8f7e-3004a7a08e77_3">0.6018848 0.7592773 0.5052051 0.7592773 0.5052051 0.8038086 0.6018848 0.8038086 0.6018848 0.7592773</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_a82609eb-3e09-5f35-8f7e-3004a7a08e77_4">0.3649902 0.8233398 0.3142090 0.8233398 0.3142090 0.8868164 0.3649902 0.8868164 0.3649902 0.8233398</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_a82609eb-3e09-5f35-8f7e-3004a7a08e77_5">0.4824316 0.8374023 0.3857520 0.8374023 0.3857520 0.8868164 0.4824316 0.8868164 0.4824316 0.8374023</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_a82609eb-3e09-5f35-8f7e-3004a7a08e77_6">0.6018848 0.8374023 0.5052051 0.8374023 0.5052051 0.8868164 0.6018848 0.8868164 0.6018848 0.8374023</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_a82609eb-3e09-5f35-8f7e-3004a7a08e77_7">0.3649902 0.9243164 0.3235840 0.9243164 0.3235840 0.9588867 0.3649902 0.9588867 0.3649902 0.9243164</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_a82609eb-3e09-5f35-8f7e-3004a7a08e77_8">0.3832129 0.9243164 0.3832129 0.9588867 0.4255957 0.9588867 0.4255957 0.9243164 0.3832129 0.9243164</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_a82609eb-3e09-5f35-8f7e-3004a7a08e77_9">0.4425879 0.9243164 0.4425879 0.9588867 0.4849707 0.9588867 0.4849707 0.9243164 0.4425879 0.9243164</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_a82609eb-3e09-5f35-8f7e-3004a7a08e77_10">0.5450488 0.9243164 0.5026660 0.9243164 0.5026660 0.9588867 0.5450488 0.9588867 0.5450488 0.9243164</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_a82609eb-3e09-5f35-8f7e-3004a7a08e77_11">0.7213379 0.7592773 0.6246582 0.7592773 0.6246582 0.8038086 0.7213379 0.8038086 0.7213379 0.7592773</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_a82609eb-3e09-5f35-8f7e-3004a7a08e77_12">0.8407910 0.7592773 0.7441113 0.7592773 0.7441113 0.8038086 0.8407910 0.8038086 0.8407910 0.7592773</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_a82609eb-3e09-5f35-8f7e-3004a7a08e77_13">0.6246582 0.8374023 0.6246582 0.8868164 0.7213379 0.8868164 0.7213379 0.8374023 0.6246582 0.8374023</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_a82609eb-3e09-5f35-8f7e-3004a7a08e77_14">0.7441113 0.8374023 0.7441113 0.8868164 0.8407910 0.8868164 0.8407910 0.8374023 0.7441113 0.8374023</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_a82609eb-3e09-5f35-8f7e-3004a7a08e77_15">0.6044238 0.9243164 0.5620410 0.9243164 0.5620410 0.9588867 0.6044238 0.9588867 0.6044238 0.9243164</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_a82609eb-3e09-5f35-8f7e-3004a7a08e77_16">0.6645020 0.9243164 0.6221191 0.9243164 0.6221191 0.9588867 0.6645020 0.9588867 0.6645020 0.9243164</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_a82609eb-3e09-5f35-8f7e-3004a7a08e77_17">0.7238770 0.9243164 0.6814941 0.9243164 0.6814941 0.9588867 0.7238770 0.9588867 0.7238770 0.9243164</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_a82609eb-3e09-5f35-8f7e-3004a7a08e77_18">0.7415723 0.9243164 0.7415723 0.9588867 0.7839551 0.9588867 0.7839551 0.9243164 0.7415723 0.9243164</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_a82609eb-3e09-5f35-8f7e-3004a7a08e77_19">0.8009473 0.9243164 0.8009473 0.9588867 0.8433301 0.9588867 0.8433301 0.9243164 0.8009473 0.9243164</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_428cbfe0-d42c-5cf0-b01f-1b66538ecd51">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_428cbfe0-d42c-5cf0-b01f-1b66538ecd51_0">0.3857520 0.7592773 0.4824316 0.7592773 0.4824316 0.8038086 0.3857520 0.8038086 0.3857520 0.7592773</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_4e46c149-9227-5f39-80ce-8468c85914cc">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_4e46c149-9227-5f39-80ce-8468c85914cc_0">0.5052051 0.7592773 0.6018848 0.7592773 0.6018848 0.8038086 0.5052051 0.8038086 0.5052051 0.7592773</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_25bfaac7-8d50-502e-a479-b68ce0c757cd">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_25bfaac7-8d50-502e-a479-b68ce0c757cd_0">0.6246582 0.7592773 0.7213379 0.7592773 0.7213379 0.8038086 0.6246582 0.8038086 0.6246582 0.7592773</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_3ee8f5d1-0446-56bb-b807-3dd2811b36a5">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_3ee8f5d1-0446-56bb-b807-3dd2811b36a5_0">0.7441113 0.7592773 0.8407910 0.7592773 0.8407910 0.8038086 0.7441113 0.8038086 0.7441113 0.7592773</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_a3500a4c-80ec-55c0-95a9-c89484b4eb84">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_a3500a4c-80ec-55c0-95a9-c89484b4eb84_0">0.3857520 0.8374023 0.4824316 0.8374023 0.4824316 0.8868164 0.3857520 0.8868164 0.3857520 0.8374023</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_c57d3c7e-e206-57ff-a613-b66e4b83d2a4">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_c57d3c7e-e206-57ff-a613-b66e4b83d2a4_0">0.5052051 0.8374023 0.6018848 0.8374023 0.6018848 0.8868164 0.5052051 0.8868164 0.5052051 0.8374023</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_d1fe406b-3564-5f67-bdcd-e68ed32b1719">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_d1fe406b-3564-5f67-bdcd-e68ed32b1719_0">0.6246582 0.8374023 0.7213379 0.8374023 0.7213379 0.8868164 0.6246582 0.8868164 0.6246582 0.8374023</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_2b08a65b-4c08-563b-b33d-276618b96b0d">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_2b08a65b-4c08-563b-b33d-276618b96b0d_0">0.7441113 0.8374023 0.8407910 0.8374023 0.8407910 0.8868164 0.7441113 0.8868164 0.7441113 0.8374023</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_dc21d390-9bb6-59a9-8b24-c352da72b12b">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_dc21d390-9bb6-59a9-8b24-c352da72b12b_0">0.3832129 0.9243164 0.4255957 0.9243164 0.4255957 0.9588867 0.3832129 0.9588867 0.3832129 0.9243164</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_cc2eb946-c462-5783-b093-7bb7fa3da758">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_cc2eb946-c462-5783-b093-7bb7fa3da758_0">0.4425879 0.9243164 0.4849707 0.9243164 0.4849707 0.9588867 0.4425879 0.9588867 0.4425879 0.9243164</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_cbc140b6-e204-59c0-a1c5-ea2b002dd276">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_cbc140b6-e204-59c0-a1c5-ea2b002dd276_0">0.5026660 0.9243164 0.5450488 0.9243164 0.5450488 0.9588867 0.5026660 0.9588867 0.5026660 0.9243164</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_027ddf3f-b32a-53da-aa1c-9c54b8604a56">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_027ddf3f-b32a-53da-aa1c-9c54b8604a56_0">0.5620410 0.9243164 0.6044238 0.9243164 0.6044238 0.9588867 0.5620410 0.9588867 0.5620410 0.9243164</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_241d6696-1141-554c-afd8-9729bbdfab40">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_241d6696-1141-554c-afd8-9729bbdfab40_0">0.6221191 0.9243164 0.6645020 0.9243164 0.6645020 0.9588867 0.6221191 0.9588867 0.6221191 0.9243164</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_43398edc-b2a5-5a69-860a-59f37d1e99f8">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_43398edc-b2a5-5a69-860a-59f37d1e99f8_0">0.6814941 0.9243164 0.7238770 0.9243164 0.7238770 0.9588867 0.6814941 0.9588867 0.6814941 0.9243164</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_cc097ad0-5de1-52b0-a9a7-bb8ead702161">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_cc097ad0-5de1-52b0-a9a7-bb8ead702161_0">0.7415723 0.9243164 0.7839551 0.9243164 0.7839551 0.9588867 0.7415723 0.9588867 0.7415723 0.9243164</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_50db50e7-5fd4-5293-bc4a-94ea5afa1c27">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_50db50e7-5fd4-5293-bc4a-94ea5afa1c27_0">0.8009473 0.9243164 0.8433301 0.9243164 0.8433301 0.9588867 0.8009473 0.9588867 0.8009473 0.9243164</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_d698f90a-ae0e-52d4-82df-5bb60e909633">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_d698f90a-ae0e-52d4-82df-5bb60e909633_0">0.3235840 0.9243164 0.3649902 0.9243164 0.3649902 0.9588867 0.3235840 0.9588867 0.3235840 0.9243164</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_5d74325e-6b7c-5402-9f94-45f225daaaf5">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_5d74325e-6b7c-5402-9f94-45f225daaaf5_0">0.3142090 0.8233398 0.3649902 0.8233398 0.3649902 0.8868164 0.3142090 0.8868164 0.3142090 0.8233398</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_c20a7933-9193-5379-b5af-566dfe5a7f41">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_c20a7933-9193-5379-b5af-566dfe5a7f41_0">0.3142090 0.7592773 0.3649902 0.7592773 0.3649902 0.8038086 0.3142090 0.8038086 0.3142090 0.7592773</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
           <app:target uri="#poly_75825332-f4ca-50f3-b4cf-02fe14df8286">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_75825332-f4ca-50f3-b4cf-02fe14df8286_0">0.0004883 0.5559082 0.0004883 0.2004395 0.4253547 0.2004395 0.4253547 0.5559082 0.0004883 0.5559082</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_75825332-f4ca-50f3-b4cf-02fe14df8286_1">0.1174316 0.2209473 0.0187988 0.2209473 0.0187988 0.2756348 0.1174316 0.2756348 0.1174316 0.2209473</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_75825332-f4ca-50f3-b4cf-02fe14df8286_2">0.2374512 0.2209473 0.1388184 0.2209473 0.1388184 0.2756348 0.2374512 0.2756348 0.2374512 0.2209473</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_75825332-f4ca-50f3-b4cf-02fe14df8286_3">0.1174316 0.3088379 0.0187988 0.3088379 0.0187988 0.3553223 0.1174316 0.3553223 0.1174316 0.3088379</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_75825332-f4ca-50f3-b4cf-02fe14df8286_4">0.2374512 0.3088379 0.1388184 0.3088379 0.1388184 0.3553223 0.2374512 0.3553223 0.2374512 0.3088379</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_75825332-f4ca-50f3-b4cf-02fe14df8286_5">0.1174316 0.3895020 0.0187988 0.3895020 0.0187988 0.4334473 0.1174316 0.4334473 0.1174316 0.3895020</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_75825332-f4ca-50f3-b4cf-02fe14df8286_6">0.2374512 0.3895020 0.1388184 0.3895020 0.1388184 0.4334473 0.2374512 0.4334473 0.2374512 0.3895020</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_75825332-f4ca-50f3-b4cf-02fe14df8286_7">0.0590332 0.4758301 0.0180176 0.4758301 0.0180176 0.5105957 0.0590332 0.5105957 0.0590332 0.4758301</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_75825332-f4ca-50f3-b4cf-02fe14df8286_8">0.1182129 0.4758301 0.0771973 0.4758301 0.0771973 0.5105957 0.1182129 0.5105957 0.1182129 0.4758301</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_75825332-f4ca-50f3-b4cf-02fe14df8286_9">0.1790527 0.4758301 0.1380371 0.4758301 0.1380371 0.5105957 0.1790527 0.5105957 0.1790527 0.4758301</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_75825332-f4ca-50f3-b4cf-02fe14df8286_10">0.3574707 0.2209473 0.2588379 0.2209473 0.2588379 0.2756348 0.3574707 0.2756348 0.3574707 0.2209473</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_75825332-f4ca-50f3-b4cf-02fe14df8286_11">0.4145508 0.3088379 0.3774414 0.3088379 0.3774414 0.3459473 0.4145508 0.3459473 0.4145508 0.3088379</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_75825332-f4ca-50f3-b4cf-02fe14df8286_12">0.3574707 0.3088379 0.2588379 0.3088379 0.2588379 0.3553223 0.3574707 0.3553223 0.3574707 0.3088379</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_75825332-f4ca-50f3-b4cf-02fe14df8286_13">0.3574707 0.3895020 0.2588379 0.3895020 0.2588379 0.4334473 0.3574707 0.4334473 0.3574707 0.3895020</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_75825332-f4ca-50f3-b4cf-02fe14df8286_14">0.2382324 0.4758301 0.1972168 0.4758301 0.1972168 0.5105957 0.2382324 0.5105957 0.2382324 0.4758301</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_75825332-f4ca-50f3-b4cf-02fe14df8286_15">0.2990723 0.4758301 0.2580566 0.4758301 0.2580566 0.5105957 0.2990723 0.5105957 0.2990723 0.4758301</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_75825332-f4ca-50f3-b4cf-02fe14df8286_16">0.3172363 0.4758301 0.3172363 0.5105957 0.3582520 0.5105957 0.3582520 0.4758301 0.3172363 0.4758301</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_75825332-f4ca-50f3-b4cf-02fe14df8286_17">0.3774414 0.4758301 0.3774414 0.5105957 0.4145508 0.5105957 0.4145508 0.4758301 0.3774414 0.4758301</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_75825332-f4ca-50f3-b4cf-02fe14df8286_0">0.0004883 0.9995117 0.0004883 0.6440430 0.4253547 0.6440430 0.4253547 0.9995117 0.0004883 0.9995117</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_75825332-f4ca-50f3-b4cf-02fe14df8286_1">0.1174316 0.6645508 0.0187988 0.6645508 0.0187988 0.7192383 0.1174316 0.7192383 0.1174316 0.6645508</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_75825332-f4ca-50f3-b4cf-02fe14df8286_2">0.2374512 0.6645508 0.1388184 0.6645508 0.1388184 0.7192383 0.2374512 0.7192383 0.2374512 0.6645508</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_75825332-f4ca-50f3-b4cf-02fe14df8286_3">0.1174316 0.7524414 0.0187988 0.7524414 0.0187988 0.7989258 0.1174316 0.7989258 0.1174316 0.7524414</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_75825332-f4ca-50f3-b4cf-02fe14df8286_4">0.2374512 0.7524414 0.1388184 0.7524414 0.1388184 0.7989258 0.2374512 0.7989258 0.2374512 0.7524414</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_75825332-f4ca-50f3-b4cf-02fe14df8286_5">0.1174316 0.8331055 0.0187988 0.8331055 0.0187988 0.8770508 0.1174316 0.8770508 0.1174316 0.8331055</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_75825332-f4ca-50f3-b4cf-02fe14df8286_6">0.2374512 0.8331055 0.1388184 0.8331055 0.1388184 0.8770508 0.2374512 0.8770508 0.2374512 0.8331055</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_75825332-f4ca-50f3-b4cf-02fe14df8286_7">0.0590332 0.9194336 0.0180176 0.9194336 0.0180176 0.9541992 0.0590332 0.9541992 0.0590332 0.9194336</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_75825332-f4ca-50f3-b4cf-02fe14df8286_8">0.1182129 0.9194336 0.0771973 0.9194336 0.0771973 0.9541992 0.1182129 0.9541992 0.1182129 0.9194336</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_75825332-f4ca-50f3-b4cf-02fe14df8286_9">0.1790527 0.9194336 0.1380371 0.9194336 0.1380371 0.9541992 0.1790527 0.9541992 0.1790527 0.9194336</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_75825332-f4ca-50f3-b4cf-02fe14df8286_10">0.3574707 0.6645508 0.2588379 0.6645508 0.2588379 0.7192383 0.3574707 0.7192383 0.3574707 0.6645508</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_75825332-f4ca-50f3-b4cf-02fe14df8286_11">0.4145508 0.7524414 0.3774414 0.7524414 0.3774414 0.7895508 0.4145508 0.7895508 0.4145508 0.7524414</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_75825332-f4ca-50f3-b4cf-02fe14df8286_12">0.3574707 0.7524414 0.2588379 0.7524414 0.2588379 0.7989258 0.3574707 0.7989258 0.3574707 0.7524414</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_75825332-f4ca-50f3-b4cf-02fe14df8286_13">0.3574707 0.8331055 0.2588379 0.8331055 0.2588379 0.8770508 0.3574707 0.8770508 0.3574707 0.8331055</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_75825332-f4ca-50f3-b4cf-02fe14df8286_14">0.2382324 0.9194336 0.1972168 0.9194336 0.1972168 0.9541992 0.2382324 0.9541992 0.2382324 0.9194336</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_75825332-f4ca-50f3-b4cf-02fe14df8286_15">0.2990723 0.9194336 0.2580566 0.9194336 0.2580566 0.9541992 0.2990723 0.9541992 0.2990723 0.9194336</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_75825332-f4ca-50f3-b4cf-02fe14df8286_16">0.3172363 0.9194336 0.3172363 0.9541992 0.3582520 0.9541992 0.3582520 0.9194336 0.3172363 0.9194336</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_75825332-f4ca-50f3-b4cf-02fe14df8286_17">0.3774414 0.9194336 0.3774414 0.9541992 0.4145508 0.9541992 0.4145508 0.9194336 0.3774414 0.9194336</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_b32e7604-df84-5373-b7e4-0d23434b30cd">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_b32e7604-df84-5373-b7e4-0d23434b30cd_0">0.0187988 0.2209473 0.1174316 0.2209473 0.1174316 0.2756348 0.0187988 0.2756348 0.0187988 0.2209473</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_b32e7604-df84-5373-b7e4-0d23434b30cd_0">0.0187988 0.6645508 0.1174316 0.6645508 0.1174316 0.7192383 0.0187988 0.7192383 0.0187988 0.6645508</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_ed1e9427-61f2-5a62-b3a8-0d2f468fa4d7">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_ed1e9427-61f2-5a62-b3a8-0d2f468fa4d7_0">0.1388184 0.2209473 0.2374512 0.2209473 0.2374512 0.2756348 0.1388184 0.2756348 0.1388184 0.2209473</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_ed1e9427-61f2-5a62-b3a8-0d2f468fa4d7_0">0.1388184 0.6645508 0.2374512 0.6645508 0.2374512 0.7192383 0.1388184 0.7192383 0.1388184 0.6645508</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_dff32ec7-d4be-5827-8577-2a4e58459fea">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_dff32ec7-d4be-5827-8577-2a4e58459fea_0">0.2588379 0.2209473 0.3574707 0.2209473 0.3574707 0.2756348 0.2588379 0.2756348 0.2588379 0.2209473</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_dff32ec7-d4be-5827-8577-2a4e58459fea_0">0.2588379 0.6645508 0.3574707 0.6645508 0.3574707 0.7192383 0.2588379 0.7192383 0.2588379 0.6645508</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_a0031ce8-ea9c-5832-ac0e-f6b9b0b88122">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_a0031ce8-ea9c-5832-ac0e-f6b9b0b88122_0">0.0187988 0.3088379 0.1174316 0.3088379 0.1174316 0.3553223 0.0187988 0.3553223 0.0187988 0.3088379</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_a0031ce8-ea9c-5832-ac0e-f6b9b0b88122_0">0.0187988 0.7524414 0.1174316 0.7524414 0.1174316 0.7989258 0.0187988 0.7989258 0.0187988 0.7524414</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_378a97ab-0579-5512-964c-2d2e0f1d109b">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_378a97ab-0579-5512-964c-2d2e0f1d109b_0">0.1388184 0.3088379 0.2374512 0.3088379 0.2374512 0.3553223 0.1388184 0.3553223 0.1388184 0.3088379</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_378a97ab-0579-5512-964c-2d2e0f1d109b_0">0.1388184 0.7524414 0.2374512 0.7524414 0.2374512 0.7989258 0.1388184 0.7989258 0.1388184 0.7524414</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_e8c38bf6-37e1-51f4-a6b6-56c263727273">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_e8c38bf6-37e1-51f4-a6b6-56c263727273_0">0.2588379 0.3088379 0.3574707 0.3088379 0.3574707 0.3553223 0.2588379 0.3553223 0.2588379 0.3088379</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_e8c38bf6-37e1-51f4-a6b6-56c263727273_0">0.2588379 0.7524414 0.3574707 0.7524414 0.3574707 0.7989258 0.2588379 0.7989258 0.2588379 0.7524414</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_4f2bfe01-f4a9-52d2-9023-4f9bb9a8bfd7">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_4f2bfe01-f4a9-52d2-9023-4f9bb9a8bfd7_0">0.0187988 0.3895020 0.1174316 0.3895020 0.1174316 0.4334473 0.0187988 0.4334473 0.0187988 0.3895020</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_4f2bfe01-f4a9-52d2-9023-4f9bb9a8bfd7_0">0.0187988 0.8331055 0.1174316 0.8331055 0.1174316 0.8770508 0.0187988 0.8770508 0.0187988 0.8331055</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_e63d34f0-d960-59dd-a523-275dd24dfb34">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_e63d34f0-d960-59dd-a523-275dd24dfb34_0">0.1388184 0.3895020 0.2374512 0.3895020 0.2374512 0.4334473 0.1388184 0.4334473 0.1388184 0.3895020</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_e63d34f0-d960-59dd-a523-275dd24dfb34_0">0.1388184 0.8331055 0.2374512 0.8331055 0.2374512 0.8770508 0.1388184 0.8770508 0.1388184 0.8331055</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_ff2b4efe-0d64-50e6-b936-42f7e6d1db6b">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_ff2b4efe-0d64-50e6-b936-42f7e6d1db6b_0">0.2588379 0.3895020 0.3574707 0.3895020 0.3574707 0.4334473 0.2588379 0.4334473 0.2588379 0.3895020</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_ff2b4efe-0d64-50e6-b936-42f7e6d1db6b_0">0.2588379 0.8331055 0.3574707 0.8331055 0.3574707 0.8770508 0.2588379 0.8770508 0.2588379 0.8331055</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_7905baf3-1038-50f7-b9e3-19bfe089c301">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_7905baf3-1038-50f7-b9e3-19bfe089c301_0">0.0180176 0.4758301 0.0590332 0.4758301 0.0590332 0.5105957 0.0180176 0.5105957 0.0180176 0.4758301</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_7905baf3-1038-50f7-b9e3-19bfe089c301_0">0.0180176 0.9194336 0.0590332 0.9194336 0.0590332 0.9541992 0.0180176 0.9541992 0.0180176 0.9194336</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_c7c2290e-3356-5fe3-bcc2-27bc321fb12f">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_c7c2290e-3356-5fe3-bcc2-27bc321fb12f_0">0.0771973 0.4758301 0.1182129 0.4758301 0.1182129 0.5105957 0.0771973 0.5105957 0.0771973 0.4758301</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_c7c2290e-3356-5fe3-bcc2-27bc321fb12f_0">0.0771973 0.9194336 0.1182129 0.9194336 0.1182129 0.9541992 0.0771973 0.9541992 0.0771973 0.9194336</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_98cdc50d-fb8b-5d39-9226-f1dbd438fd36">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_98cdc50d-fb8b-5d39-9226-f1dbd438fd36_0">0.1380371 0.4758301 0.1790527 0.4758301 0.1790527 0.5105957 0.1380371 0.5105957 0.1380371 0.4758301</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_98cdc50d-fb8b-5d39-9226-f1dbd438fd36_0">0.1380371 0.9194336 0.1790527 0.9194336 0.1790527 0.9541992 0.1380371 0.9541992 0.1380371 0.9194336</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_e6f1a9b2-ddd3-5af5-8434-9609b06e4cf6">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_e6f1a9b2-ddd3-5af5-8434-9609b06e4cf6_0">0.1972168 0.4758301 0.2382324 0.4758301 0.2382324 0.5105957 0.1972168 0.5105957 0.1972168 0.4758301</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_e6f1a9b2-ddd3-5af5-8434-9609b06e4cf6_0">0.1972168 0.9194336 0.2382324 0.9194336 0.2382324 0.9541992 0.1972168 0.9541992 0.1972168 0.9194336</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_78c5919d-aa4a-55fa-8010-252432ac8e93">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_78c5919d-aa4a-55fa-8010-252432ac8e93_0">0.2580566 0.4758301 0.2990723 0.4758301 0.2990723 0.5105957 0.2580566 0.5105957 0.2580566 0.4758301</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_78c5919d-aa4a-55fa-8010-252432ac8e93_0">0.2580566 0.9194336 0.2990723 0.9194336 0.2990723 0.9541992 0.2580566 0.9541992 0.2580566 0.9194336</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_bec3580c-4307-58af-bd96-2eb8b50497db">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_bec3580c-4307-58af-bd96-2eb8b50497db_0">0.3172363 0.4758301 0.3582520 0.4758301 0.3582520 0.5105957 0.3172363 0.5105957 0.3172363 0.4758301</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_bec3580c-4307-58af-bd96-2eb8b50497db_0">0.3172363 0.9194336 0.3582520 0.9194336 0.3582520 0.9541992 0.3172363 0.9541992 0.3172363 0.9194336</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_8519c166-c8cc-54cb-a5f9-7c1497d1b0cc">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_8519c166-c8cc-54cb-a5f9-7c1497d1b0cc_0">0.3774414 0.4758301 0.4145508 0.4758301 0.4145508 0.5105957 0.3774414 0.5105957 0.3774414 0.4758301</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_8519c166-c8cc-54cb-a5f9-7c1497d1b0cc_0">0.3774414 0.9194336 0.4145508 0.9194336 0.4145508 0.9541992 0.3774414 0.9541992 0.3774414 0.9194336</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_48faa7c2-2a47-5ff7-a914-bb130a7fda57">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_48faa7c2-2a47-5ff7-a914-bb130a7fda57_0">0.3774414 0.3088379 0.4145508 0.3088379 0.4145508 0.3459473 0.3774414 0.3459473 0.3774414 0.3088379</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_65c29bfb-d3f0-560f-8c3d-b9632f50939a">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_65c29bfb-d3f0-560f-8c3d-b9632f50939a_0">0.3092457 0.9995090 0.0004883 0.9995090 0.0004883 0.5480637 0.3092457 0.5480637 0.3092457 0.9995090</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_65c29bfb-d3f0-560f-8c3d-b9632f50939a_1">0.1802246 0.7267746 0.1802246 0.6875168 0.1464355 0.6875168 0.1464355 0.7267746 0.1802246 0.7267746</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_65c29bfb-d3f0-560f-8c3d-b9632f50939a_2">0.2147949 0.7267746 0.2147949 0.6923996 0.1991699 0.6923996 0.1991699 0.7267746 0.2147949 0.7267746</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_65c29bfb-d3f0-560f-8c3d-b9632f50939a_3">0.1802246 0.8097824 0.1802246 0.7754074 0.1464355 0.7754074 0.1464355 0.8097824 0.1802246 0.8097824</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_65c29bfb-d3f0-560f-8c3d-b9632f50939a_4">0.2147949 0.8097824 0.2147949 0.7754074 0.1991699 0.7754074 0.1991699 0.8097824 0.2147949 0.8097824</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_65c29bfb-d3f0-560f-8c3d-b9632f50939a_5">0.1802246 0.8925949 0.1802246 0.8582199 0.1464355 0.8582199 0.1464355 0.8925949 0.1802246 0.8925949</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_65c29bfb-d3f0-560f-8c3d-b9632f50939a_6">0.2147949 0.8925949 0.2147949 0.8582199 0.1991699 0.8582199 0.1991699 0.8925949 0.2147949 0.8925949</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_65c29bfb-d3f0-560f-8c3d-b9632f50939a_7">0.1802246 0.9756027 0.1802246 0.9412277 0.1464355 0.9412277 0.1464355 0.9756027 0.1802246 0.9756027</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_65c29bfb-d3f0-560f-8c3d-b9632f50939a_8">0.2147949 0.9756027 0.2147949 0.9412277 0.1991699 0.9412277 0.1991699 0.9756027 0.2147949 0.9756027</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_9bcba026-78eb-5f85-ae36-058216ed8fc8">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_9bcba026-78eb-5f85-ae36-058216ed8fc8_0">0.1464355 0.6875168 0.1802246 0.6875168 0.1802246 0.7267746 0.1464355 0.7267746 0.1464355 0.6875168</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_822e0f07-ed77-5e61-8437-911cb8be0d7c">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_822e0f07-ed77-5e61-8437-911cb8be0d7c_0">0.1464355 0.7754074 0.1802246 0.7754074 0.1802246 0.8097824 0.1464355 0.8097824 0.1464355 0.7754074</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_9371828b-805c-5179-af31-04f7c4cedcf7">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_9371828b-805c-5179-af31-04f7c4cedcf7_0">0.1464355 0.8582199 0.1802246 0.8582199 0.1802246 0.8925949 0.1464355 0.8925949 0.1464355 0.8582199</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_97da719f-a91a-53be-b6a4-2f81aa5f8fd5">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_97da719f-a91a-53be-b6a4-2f81aa5f8fd5_0">0.1464355 0.9412277 0.1802246 0.9412277 0.1802246 0.9756027 0.1464355 0.9756027 0.1464355 0.9412277</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_5436a005-53b9-5fde-8a74-35a2edec667e">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_5436a005-53b9-5fde-8a74-35a2edec667e_0">0.1991699 0.6923996 0.2147949 0.6923996 0.2147949 0.7267746 0.1991699 0.7267746 0.1991699 0.6923996</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_5080403d-e312-5e89-903f-9c67c1c7e70f">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_5080403d-e312-5e89-903f-9c67c1c7e70f_0">0.1991699 0.7754074 0.2147949 0.7754074 0.2147949 0.8097824 0.1991699 0.8097824 0.1991699 0.7754074</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_f263c3a1-308d-5ac2-b393-c65bdba919d9">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_f263c3a1-308d-5ac2-b393-c65bdba919d9_0">0.1991699 0.8582199 0.2147949 0.8582199 0.2147949 0.8925949 0.1991699 0.8925949 0.1991699 0.8582199</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_7ef96f9d-d7c4-5d9c-82d9-4db40367c577">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_7ef96f9d-d7c4-5d9c-82d9-4db40367c577_0">0.1991699 0.9412277 0.2147949 0.9412277 0.2147949 0.9756027 0.1991699 0.9756027 0.1991699 0.9412277</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_f504aa76-6228-556a-abd8-010b251bf906">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_f504aa76-6228-556a-abd8-010b251bf906_0">0.7371548 0.1337394 0.8244012 0.0873128 0.8612845 0.1572758 0.7740379 0.2036827 0.7371548 0.1337394</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_48faa7c2-2a47-5ff7-a914-bb130a7fda57_0">0.3774414 0.7524414 0.4145508 0.7524414 0.4145508 0.7895508 0.3774414 0.7895508 0.3774414 0.7524414</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_0a907a73-62ba-506f-9562-dc87bc3c9697">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_0a907a73-62ba-506f-9562-dc87bc3c9697_0">0.8831430 0.1320882 0.8957410 0.1254704 0.8984676 0.1307933 0.8985562 0.1307470 0.9015048 0.1364445 0.9233061 0.1250598 0.9203575 0.1193624 0.9204438 0.1193173 0.9180157 0.1146170 0.9306535 0.1079792 0.9329425 0.1123581 0.9471200 0.1049607 0.9750846 0.1588534 0.9658862 0.1636517 0.9680954 0.1679703 0.9522581 0.1762475 0.9532335 0.1780755 0.9281577 0.1912111 0.9272422 0.1894034 0.9015064 0.2028989 0.8778541 0.1573015 0.8922867 0.1497364 0.8858037 0.1372236 0.8857901 0.1372304 0.8831430 0.1320882</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_0a907a73-62ba-506f-9562-dc87bc3c9697_0">0.8362680 0.9233480 0.8488660 0.9167301 0.8515926 0.9220531 0.8516812 0.9220068 0.8546298 0.9277042 0.8764311 0.9163196 0.8734825 0.9106221 0.8735688 0.9105771 0.8711407 0.9058768 0.8837785 0.8992389 0.8860675 0.9036179 0.9002450 0.8962205 0.9282096 0.9501131 0.9190112 0.9549115 0.9212204 0.9592301 0.9053831 0.9675073 0.9063585 0.9693352 0.8812827 0.9824709 0.8803672 0.9806631 0.8546314 0.9941587 0.8309791 0.9485612 0.8454117 0.9409962 0.8389287 0.9284833 0.8389151 0.9284901 0.8362680 0.9233480</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_22ff7b31-945a-587c-b79b-00cd08bcae4e">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_22ff7b31-945a-587c-b79b-00cd08bcae4e_0">0.8713718 0.1455398 0.8858093 0.1380026 0.8858229 0.1379956 0.8923058 0.1505085 0.8778732 0.1580735 0.8713718 0.1455398</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_22ff7b31-945a-587c-b79b-00cd08bcae4e_0">0.8244968 0.9367996 0.8389343 0.9292624 0.8389479 0.9292554 0.8454308 0.9417682 0.8309982 0.9493333 0.8244968 0.9367996</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_9aedb1eb-ffe8-54d4-9437-d207fd7904bb">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_9aedb1eb-ffe8-54d4-9437-d207fd7904bb_0">0.9207130 0.1336754 0.9262416 0.1443581 0.9044403 0.1557428 0.8989117 0.1450601 0.9207130 0.1336754</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_9aedb1eb-ffe8-54d4-9437-d207fd7904bb_0">0.8738380 0.9249352 0.8793666 0.9356179 0.8575653 0.9470026 0.8520367 0.9363198 0.8738380 0.9249352</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_08dfb330-80da-5f7e-b142-0d949db65ab1">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_08dfb330-80da-5f7e-b142-0d949db65ab1_0">0.4262695 0.3703613 0.8185147 0.3703613 0.8185147 0.5559082 0.4262695 0.5559082 0.4262695 0.3703613</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_08dfb330-80da-5f7e-b142-0d949db65ab1_0">0.4262695 0.8139648 0.8185147 0.8139648 0.8185147 0.9995117 0.4262695 0.9995117 0.4262695 0.8139648</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_2b9c1928-043e-569c-8ea1-d2758131a556">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_2b9c1928-043e-569c-8ea1-d2758131a556_0">0.6418833 0.3664160 0.6418833 0.4446191 0.3963829 0.4446191 0.3963829 0.3664160 0.6418833 0.3664160</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_2b9c1928-043e-569c-8ea1-d2758131a556_0">0.6418833 0.5133887 0.6418833 0.5915918 0.3963829 0.5915918 0.3963829 0.5133887 0.6418833 0.5133887</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_5e4fac36-8f10-5a63-97df-0094d3d7b4c4">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_5e4fac36-8f10-5a63-97df-0094d3d7b4c4_0">0.3321366 0.3664160 0.3321366 0.2868262 0.6418833 0.2868262 0.6418833 0.3664160 0.3963829 0.3664160 0.3321366 0.3664160</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_5e4fac36-8f10-5a63-97df-0094d3d7b4c4_0">0.3321366 0.5133887 0.3321366 0.4337988 0.6418833 0.4337988 0.6418833 0.5133887 0.3963829 0.5133887 0.3321366 0.5133887</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_8c6f0bfc-0b98-5c8b-9f28-7f961af25438">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_8c6f0bfc-0b98-5c8b-9f28-7f961af25438_0">0.2034044 0.2082520 0.6418833 0.2082520 0.6418833 0.2868262 0.3321366 0.2868262 0.2034044 0.2868262 0.2034044 0.2082520</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_8c6f0bfc-0b98-5c8b-9f28-7f961af25438_0">0.2034044 0.3552246 0.6418833 0.3552246 0.6418833 0.4337988 0.3321366 0.4337988 0.2034044 0.4337988 0.2034044 0.3552246</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_d4c7d5ac-b6e9-58e2-86b6-736fd21d9d59">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_d4c7d5ac-b6e9-58e2-86b6-736fd21d9d59_0">0.0004883 0.0227051 0.6418833 0.0227051 0.6418833 0.2082520 0.2034044 0.2082520 0.0004883 0.2082520 0.0004883 0.0227051</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_d4c7d5ac-b6e9-58e2-86b6-736fd21d9d59_0">0.0004883 0.1696777 0.6418833 0.1696777 0.6418833 0.3552246 0.2034044 0.3552246 0.0004883 0.3552246 0.0004883 0.1696777</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_ea00b70c-c09d-5416-b6f3-6218afa54fc7">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_ea00b70c-c09d-5416-b6f3-6218afa54fc7_0">1.0003134 0.6518832 0.0004883 0.6518832 0.0004883 0.3521568 0.2502372 0.3521568 0.2502372 0.4127903 0.3235849 0.4127903 0.9647966 0.4127903 0.9647966 0.3521568 1.0003134 0.3521568 1.0003134 0.6518832</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_ea00b70c-c09d-5416-b6f3-6218afa54fc7_1">0.2502364 0.4631563 0.3806604 0.4631563 0.3806604 0.4201440 0.2502364 0.4201440 0.2502364 0.4631563</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_ea00b70c-c09d-5416-b6f3-6218afa54fc7_2">0.7608325 0.4631563 0.7608325 0.4201440 0.6179211 0.4201440 0.6179211 0.4631563 0.7608325 0.4631563</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_ea00b70c-c09d-5416-b6f3-6218afa54fc7_3">0.3806604 0.5189335 0.3806604 0.4759212 0.2502364 0.4759212 0.2502364 0.5189335 0.3806604 0.5189335</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_ea00b70c-c09d-5416-b6f3-6218afa54fc7_4">0.7608325 0.5189335 0.7608325 0.4759212 0.6179211 0.4759212 0.6179211 0.5189335 0.7608325 0.5189335</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_ea00b70c-c09d-5416-b6f3-6218afa54fc7_5">0.3806604 0.5783183 0.3806604 0.5321147 0.2502364 0.5321147 0.2502364 0.5783183 0.3806604 0.5783183</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_ea00b70c-c09d-5416-b6f3-6218afa54fc7_6">0.7608325 0.5783183 0.7608325 0.5321147 0.6179211 0.5321147 0.6179211 0.5783183 0.7608325 0.5783183</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_ea00b70c-c09d-5416-b6f3-6218afa54fc7_7">0.9647934 0.6102306 0.9647934 0.5887245 0.2502364 0.5887245 0.2502364 0.6102306 0.9647934 0.6102306</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_0d9f762c-bddd-579e-8983-8657ca5aca82">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_0d9f762c-bddd-579e-8983-8657ca5aca82_0">0.2502364 0.4201440 0.3806604 0.4201440 0.3806604 0.4631563 0.2502364 0.4631563 0.2502364 0.4201440</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_194f3e09-2086-549d-9ca9-b1b1b6d3bd8b">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_194f3e09-2086-549d-9ca9-b1b1b6d3bd8b_0">0.2502364 0.4759212 0.3806604 0.4759212 0.3806604 0.5189335 0.2502364 0.5189335 0.2502364 0.4759212</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_b49065fe-0d5a-5b1d-b6c8-e72b8d55f3cd">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_b49065fe-0d5a-5b1d-b6c8-e72b8d55f3cd_0">0.2502364 0.5321147 0.3806604 0.5321147 0.3806604 0.5783183 0.2502364 0.5783183 0.2502364 0.5321147</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_a7728b5d-2a23-5907-94e3-c79558b7e819">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_a7728b5d-2a23-5907-94e3-c79558b7e819_0">0.6179211 0.4201440 0.7608325 0.4201440 0.7608325 0.4631563 0.6179211 0.4631563 0.6179211 0.4201440</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_d37e76bc-1bcb-548f-b4d1-c0b5f661fe16">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_d37e76bc-1bcb-548f-b4d1-c0b5f661fe16_0">0.6179211 0.4759212 0.7608325 0.4759212 0.7608325 0.5189335 0.6179211 0.5189335 0.6179211 0.4759212</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_ac583c0f-0666-5379-ac5b-de899e42d489">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_ac583c0f-0666-5379-ac5b-de899e42d489_0">0.6179211 0.5321147 0.7608325 0.5321147 0.7608325 0.5783183 0.6179211 0.5783183 0.6179211 0.5321147</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_74a44268-4cac-529d-894e-2b53b55d9c0c">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_74a44268-4cac-529d-894e-2b53b55d9c0c_0">0.2502364 0.5887245 0.9647934 0.5887245 0.9647934 0.6102306 0.2502364 0.6102306 0.2502364 0.5887245</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
         </app:ParameterizedTexture>
@@ -139873,192 +139708,99 @@
         <app:ParameterizedTexture gml:id="tex_e88997c9-649c-5f44-8084-662f28f098c0">
           <app:imageURI>52365768_bldg_6697_appearance/atlas_07.jpg</app:imageURI>
           <app:mimeType>image/jpeg</app:mimeType>
+          <app:target uri="#poly_1689a39b-fd47-53b7-82b1-260ee1e3b5ca">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_1689a39b-fd47-53b7-82b1-260ee1e3b5ca_0">0.0004883 0.4526367 0.3956172 0.4526367 0.3956172 0.6381836 0.0004883 0.6381836 0.0004883 0.4526367</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
           <app:target uri="#poly_a604a9fd-cb9e-5f86-b735-afdcd88f237a">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_a604a9fd-cb9e-5f86-b735-afdcd88f237a_0">0.2543143 0.5779199 0.2543143 0.4997168 0.2543143 0.4201270 0.2543143 0.3415527 0.2543143 0.1560059 0.4556475 0.1560059 0.4556475 0.5779199 0.2543143 0.5779199</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_a604a9fd-cb9e-5f86-b735-afdcd88f237a_0">0.7118338 1.0552148 0.7118338 0.9770117 0.7118338 0.8974219 0.7118338 0.8188477 0.7118338 0.6333008 0.9131670 0.6333008 0.9131670 1.0552148 0.7118338 1.0552148</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_da3b2d13-03b3-5f51-a846-a7dea5a4e574">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_da3b2d13-03b3-5f51-a846-a7dea5a4e574_0">0.2543143 0.4201270 0.2543143 0.4997168 0.1919987 0.4997168 0.1919987 0.4201270 0.2543143 0.4201270</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_da3b2d13-03b3-5f51-a846-a7dea5a4e574_0">0.7118338 0.8974219 0.7118338 0.9770117 0.6495183 0.9770117 0.6495183 0.8974219 0.7118338 0.8974219</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_9332a565-8a05-58d4-a415-6f9872594dae">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_9332a565-8a05-58d4-a415-6f9872594dae_0">0.0662187 0.3415527 0.2543143 0.3415527 0.2543143 0.4201270 0.1919987 0.4201270 0.0662187 0.4201270 0.0662187 0.3415527</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_9332a565-8a05-58d4-a415-6f9872594dae_0">0.5237382 0.8188477 0.7118338 0.8188477 0.7118338 0.8974219 0.6495183 0.8974219 0.5237382 0.8974219 0.5237382 0.8188477</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_81da9b84-cdbb-545f-8940-b6864f35106c">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_81da9b84-cdbb-545f-8940-b6864f35106c_0">0.0004883 0.1560059 0.2543143 0.1560059 0.2543143 0.3415527 0.0662187 0.3415527 0.0004883 0.3415527 0.0004883 0.1560059</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_84b99d42-e4bf-5d31-bf45-c9d133f28c39">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_84b99d42-e4bf-5d31-bf45-c9d133f28c39_0">0.4565435 0.5779199 0.4565435 0.4997168 0.6567233 0.4997168 0.6567233 0.5779199 0.4565435 0.5779199</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_5f57c8da-326b-5d4d-af3d-602a2f0ea993">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_5f57c8da-326b-5d4d-af3d-602a2f0ea993_0">0.4565435 0.4997168 0.4565435 0.4201270 0.7190275 0.4201270 0.7190275 0.4997168 0.6567233 0.4997168 0.4565435 0.4997168</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_b3990310-fe7c-582b-92ae-ce4277aa93b3">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_b3990310-fe7c-582b-92ae-ce4277aa93b3_0">0.4565435 0.1560059 0.8448171 0.1560059 0.8448171 0.3415527 0.8448171 0.4201270 0.7190275 0.4201270 0.4565435 0.4201270 0.4565435 0.1560059</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_1b7a1689-5788-55a5-88da-511858529f15">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_1b7a1689-5788-55a5-88da-511858529f15_0">0.8448171 0.1560059 0.9099555 0.1560059 0.9099555 0.3415527 0.8448171 0.3415527 0.8448171 0.1560059</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_81da9b84-cdbb-545f-8940-b6864f35106c_0">0.4580078 0.6333008 0.7118338 0.6333008 0.7118338 0.8188477 0.5237382 0.8188477 0.4580078 0.8188477 0.4580078 0.6333008</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_ab121cc3-8406-54d7-bfb9-000f7ccb46a6">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_ab121cc3-8406-54d7-bfb9-000f7ccb46a6_0">0.9721164 0.6803809 0.9721164 0.7448730 0.9721164 0.7585840 0.7686126 0.7585840 0.7686126 0.6803809 0.8725321 0.6803809 0.9721164 0.6803809</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_ab121cc3-8406-54d7-bfb9-000f7ccb46a6_0">0.4572238 0.9770117 0.4572238 1.0415039 0.4572238 1.0552148 0.2537200 1.0552148 0.2537200 0.9770117 0.3576396 0.9770117 0.4572238 0.9770117</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_443f582b-b1b7-5f7f-b682-e8ef2f5e8d00">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_443f582b-b1b7-5f7f-b682-e8ef2f5e8d00_0">0.5805254 0.5222168 0.5153809 0.5222168 0.5153809 0.3366699 0.7740893 0.3366699 0.8725321 0.3366699 0.8725321 0.6803809 0.7686126 0.6803809 0.7063159 0.6803809 0.7063159 0.6007910 0.5805254 0.6007910 0.5805254 0.5222168</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_443f582b-b1b7-5f7f-b682-e8ef2f5e8d00_0">0.0656328 0.8188477 0.0004883 0.8188477 0.0004883 0.6333008 0.2591967 0.6333008 0.3576396 0.6333008 0.3576396 0.9770117 0.2537200 0.9770117 0.1914233 0.9770117 0.1914233 0.8974219 0.0656328 0.8974219 0.0656328 0.8188477</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_e6a38afd-7cc7-5737-85a6-6fdff4bfcbe7">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_e6a38afd-7cc7-5737-85a6-6fdff4bfcbe7_0">0.8725321 0.6803809 0.8725321 0.3366699 0.9721164 0.3366699 0.9721164 0.6803809 0.8725321 0.6803809</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_c81188f0-b4f1-5f3c-8481-0ec822c303fe">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_c81188f0-b4f1-5f3c-8481-0ec822c303fe_0">0.0004888 0.7585840 0.0004888 0.6803809 0.1185473 0.6803809 0.1185473 0.7585840 0.0004888 0.7585840</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_58fd87f1-535c-5a80-bb08-698282976469">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_58fd87f1-535c-5a80-bb08-698282976469_0">0.1827992 0.6007910 0.1827992 0.6803809 0.1185473 0.6803809 0.0004888 0.6803809 0.0004888 0.6007910 0.1827992 0.6007910</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_524ea2dd-f8a1-5864-be48-ffe55f4d7f8c">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_524ea2dd-f8a1-5864-be48-ffe55f4d7f8c_0">0.0004888 0.5222168 0.3115135 0.5222168 0.3115135 0.6007910 0.1827992 0.6007910 0.0004888 0.6007910 0.0004888 0.5222168</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_763ab4d0-4d56-5c48-9204-3a40d63f96f5">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_763ab4d0-4d56-5c48-9204-3a40d63f96f5_0">0.5143673 0.5222168 0.3115135 0.5222168 0.0004888 0.5222168 0.0004888 0.3366699 0.5143673 0.3366699 0.5143673 0.5222168</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_ea00b70c-c09d-5416-b6f3-6218afa54fc7">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_ea00b70c-c09d-5416-b6f3-6218afa54fc7_0">1.0003134 0.9995395 0.0004883 0.9995395 0.0004883 0.6998130 0.2502372 0.6998130 0.2502372 0.7604465 0.3235849 0.7604465 0.9647966 0.7604465 0.9647966 0.6998130 1.0003134 0.6998130 1.0003134 0.9995395</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_ea00b70c-c09d-5416-b6f3-6218afa54fc7_1">0.2502364 0.8108125 0.3806604 0.8108125 0.3806604 0.7678002 0.2502364 0.7678002 0.2502364 0.8108125</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_ea00b70c-c09d-5416-b6f3-6218afa54fc7_2">0.7608325 0.8108125 0.7608325 0.7678002 0.6179211 0.7678002 0.6179211 0.8108125 0.7608325 0.8108125</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_ea00b70c-c09d-5416-b6f3-6218afa54fc7_3">0.3806604 0.8665898 0.3806604 0.8235775 0.2502364 0.8235775 0.2502364 0.8665898 0.3806604 0.8665898</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_ea00b70c-c09d-5416-b6f3-6218afa54fc7_4">0.7608325 0.8665898 0.7608325 0.8235775 0.6179211 0.8235775 0.6179211 0.8665898 0.7608325 0.8665898</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_ea00b70c-c09d-5416-b6f3-6218afa54fc7_5">0.3806604 0.9259745 0.3806604 0.8797710 0.2502364 0.8797710 0.2502364 0.9259745 0.3806604 0.9259745</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_ea00b70c-c09d-5416-b6f3-6218afa54fc7_6">0.7608325 0.9259745 0.7608325 0.8797710 0.6179211 0.8797710 0.6179211 0.9259745 0.7608325 0.9259745</app:textureCoordinates>
-              <app:textureCoordinates ring="#line_ea00b70c-c09d-5416-b6f3-6218afa54fc7_7">0.9647934 0.9578869 0.9647934 0.9363807 0.2502364 0.9363807 0.2502364 0.9578869 0.9647934 0.9578869</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_0d9f762c-bddd-579e-8983-8657ca5aca82">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_0d9f762c-bddd-579e-8983-8657ca5aca82_0">0.2502364 0.7678002 0.3806604 0.7678002 0.3806604 0.8108125 0.2502364 0.8108125 0.2502364 0.7678002</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_194f3e09-2086-549d-9ca9-b1b1b6d3bd8b">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_194f3e09-2086-549d-9ca9-b1b1b6d3bd8b_0">0.2502364 0.8235775 0.3806604 0.8235775 0.3806604 0.8665898 0.2502364 0.8665898 0.2502364 0.8235775</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_b49065fe-0d5a-5b1d-b6c8-e72b8d55f3cd">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_b49065fe-0d5a-5b1d-b6c8-e72b8d55f3cd_0">0.2502364 0.8797710 0.3806604 0.8797710 0.3806604 0.9259745 0.2502364 0.9259745 0.2502364 0.8797710</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_a7728b5d-2a23-5907-94e3-c79558b7e819">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_a7728b5d-2a23-5907-94e3-c79558b7e819_0">0.6179211 0.7678002 0.7608325 0.7678002 0.7608325 0.8108125 0.6179211 0.8108125 0.6179211 0.7678002</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_d37e76bc-1bcb-548f-b4d1-c0b5f661fe16">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_d37e76bc-1bcb-548f-b4d1-c0b5f661fe16_0">0.6179211 0.8235775 0.7608325 0.8235775 0.7608325 0.8665898 0.6179211 0.8665898 0.6179211 0.8235775</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_ac583c0f-0666-5379-ac5b-de899e42d489">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_ac583c0f-0666-5379-ac5b-de899e42d489_0">0.6179211 0.8797710 0.7608325 0.8797710 0.7608325 0.9259745 0.6179211 0.9259745 0.6179211 0.8797710</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_74a44268-4cac-529d-894e-2b53b55d9c0c">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_74a44268-4cac-529d-894e-2b53b55d9c0c_0">0.2502364 0.9363807 0.9647934 0.9363807 0.9647934 0.9578869 0.2502364 0.9578869 0.2502364 0.9363807</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_8ba436e3-7ff0-5207-b4d6-46f93f6fe30d">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_8ba436e3-7ff0-5207-b4d6-46f93f6fe30d_0">0.1376738 0.9902246 0.1268143 0.9902246 0.0797265 0.9902246 0.0797265 0.5173340 0.1133004 0.5173340 0.1133004 0.7028809 0.1139802 0.7028809 0.1139802 0.7814551 0.1221403 0.7814551 0.1221403 0.8610449 0.1231900 0.8610449 0.1231900 0.9392480 0.1376738 0.9392480 0.1376738 0.9902246</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_c205c8f2-7431-5d33-a028-60b93835bc5f">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_c205c8f2-7431-5d33-a028-60b93835bc5f_0">0.1600551 0.9392480 0.1600551 0.9902246 0.1376738 0.9902246 0.1376738 0.9392480 0.1600551 0.9392480</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_719c40a6-d7b8-59c8-8ba6-c2bfbc54376d">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_719c40a6-d7b8-59c8-8ba6-c2bfbc54376d_0">0.1231900 0.8610449 0.4118238 0.8610449 0.4118238 0.9392480 0.1600551 0.9392480 0.1376738 0.9392480 0.1231900 0.9392480 0.1231900 0.8610449</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_925c4880-e1b4-5f59-9db2-ed8cb7d33dc5">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_925c4880-e1b4-5f59-9db2-ed8cb7d33dc5_0">0.0672763 0.8610449 0.0672763 0.9392480 0.0655282 0.9392480 0.0004883 0.9392480 0.0004883 0.8610449 0.0672763 0.8610449</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_d960f867-a949-5c04-bdde-e8802d840c76">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_d960f867-a949-5c04-bdde-e8802d840c76_0">0.4741375 0.7814551 0.4741375 0.8610449 0.4118238 0.8610449 0.1231900 0.8610449 0.1221403 0.8610449 0.1221403 0.7814551 0.4741375 0.7814551</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_cf03da8f-3e18-5a0f-b4e1-b082b02010d9">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_cf03da8f-3e18-5a0f-b4e1-b082b02010d9_0">0.0673363 0.7814551 0.0673363 0.8610449 0.0672763 0.8610449 0.0004883 0.8610449 0.0004883 0.7814551 0.0673363 0.7814551</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_0c6ada18-1097-5a84-a668-1e5743fa1f66">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_0c6ada18-1097-5a84-a668-1e5743fa1f66_0">0.5999061 0.7028809 0.5999061 0.7814551 0.4741375 0.7814551 0.1221403 0.7814551 0.1139802 0.7814551 0.1139802 0.7028809 0.5999061 0.7028809</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_4b632cff-c11c-5451-82b5-8382ab49a111">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_4b632cff-c11c-5451-82b5-8382ab49a111_0">0.0678448 0.7028809 0.0678448 0.7814551 0.0673363 0.7814551 0.0004883 0.7814551 0.0004883 0.7028809 0.0678448 0.7028809</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_979aa030-d9ee-514a-ab43-d4093d2a7a2a">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_979aa030-d9ee-514a-ab43-d4093d2a7a2a_0">0.6656197 0.5173340 0.6656197 0.7028809 0.5999061 0.7028809 0.1139802 0.7028809 0.1133004 0.7028809 0.1133004 0.5173340 0.6656197 0.5173340</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-          <app:target uri="#poly_c9a1aec1-7fec-5352-80a4-f15a66e6f006">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_c9a1aec1-7fec-5352-80a4-f15a66e6f006_0">0.0678909 0.5173340 0.0678909 0.7028809 0.0678448 0.7028809 0.0004883 0.7028809 0.0004883 0.5173340 0.0678909 0.5173340</app:textureCoordinates>
-            </app:TexCoordList>
-          </app:target>
-        </app:ParameterizedTexture>
-      </app:surfaceDataMember>
-      <app:surfaceDataMember>
-        <app:ParameterizedTexture gml:id="tex_f06d81a1-8e5c-53c3-a4fc-29b07a77fe3c">
-          <app:imageURI>52365768_bldg_6697_appearance/atlas_08.jpg</app:imageURI>
-          <app:mimeType>image/jpeg</app:mimeType>
-          <app:target uri="#poly_1689a39b-fd47-53b7-82b1-260ee1e3b5ca">
-            <app:TexCoordList>
-              <app:textureCoordinates ring="#line_1689a39b-fd47-53b7-82b1-260ee1e3b5ca_0">0.0004883 0.2558594 0.3956172 0.2558594 0.3956172 0.9980469 0.0004883 0.9980469 0.0004883 0.2558594</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_e6a38afd-7cc7-5737-85a6-6fdff4bfcbe7_0">0.3576396 0.9770117 0.3576396 0.6333008 0.4572238 0.6333008 0.4572238 0.9770117 0.3576396 0.9770117</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
           <app:target uri="#poly_b8ff2410-7ae0-5caa-be57-89aa566a4de8">
             <app:TexCoordList>
-              <app:textureCoordinates ring="#line_b8ff2410-7ae0-5caa-be57-89aa566a4de8_0">0.3964844 0.2558594 0.8598579 0.2558594 0.8598579 0.9980469 0.3964844 0.9980469 0.3964844 0.2558594</app:textureCoordinates>
+              <app:textureCoordinates ring="#line_b8ff2410-7ae0-5caa-be57-89aa566a4de8_0">0.3964844 0.4526367 0.8598579 0.4526367 0.8598579 0.6381836 0.3964844 0.6381836 0.3964844 0.4526367</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_8ba436e3-7ff0-5207-b4d6-46f93f6fe30d">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_8ba436e3-7ff0-5207-b4d6-46f93f6fe30d_0">0.1376738 1.2868555 0.1268143 1.2868555 0.0797265 1.2868555 0.0797265 0.8139648 0.1133004 0.8139648 0.1133004 0.9995117 0.1139802 0.9995117 0.1139802 1.0780859 0.1221403 1.0780859 0.1221403 1.1576758 0.1231900 1.1576758 0.1231900 1.2358789 0.1376738 1.2358789 0.1376738 1.2868555</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_c205c8f2-7431-5d33-a028-60b93835bc5f">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_c205c8f2-7431-5d33-a028-60b93835bc5f_0">0.1600551 1.2358789 0.1600551 1.2868555 0.1376738 1.2868555 0.1376738 1.2358789 0.1600551 1.2358789</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_719c40a6-d7b8-59c8-8ba6-c2bfbc54376d">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_719c40a6-d7b8-59c8-8ba6-c2bfbc54376d_0">0.1231900 1.1576758 0.4118238 1.1576758 0.4118238 1.2358789 0.1600551 1.2358789 0.1376738 1.2358789 0.1231900 1.2358789 0.1231900 1.1576758</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_925c4880-e1b4-5f59-9db2-ed8cb7d33dc5">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_925c4880-e1b4-5f59-9db2-ed8cb7d33dc5_0">0.0672763 1.1576758 0.0672763 1.2358789 0.0655282 1.2358789 0.0004883 1.2358789 0.0004883 1.1576758 0.0672763 1.1576758</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_d960f867-a949-5c04-bdde-e8802d840c76">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_d960f867-a949-5c04-bdde-e8802d840c76_0">0.4741375 1.0780859 0.4741375 1.1576758 0.4118238 1.1576758 0.1231900 1.1576758 0.1221403 1.1576758 0.1221403 1.0780859 0.4741375 1.0780859</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_cf03da8f-3e18-5a0f-b4e1-b082b02010d9">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_cf03da8f-3e18-5a0f-b4e1-b082b02010d9_0">0.0673363 1.0780859 0.0673363 1.1576758 0.0672763 1.1576758 0.0004883 1.1576758 0.0004883 1.0780859 0.0673363 1.0780859</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_0c6ada18-1097-5a84-a668-1e5743fa1f66">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_0c6ada18-1097-5a84-a668-1e5743fa1f66_0">0.5999061 0.9995117 0.5999061 1.0780859 0.4741375 1.0780859 0.1221403 1.0780859 0.1139802 1.0780859 0.1139802 0.9995117 0.5999061 0.9995117</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_4b632cff-c11c-5451-82b5-8382ab49a111">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_4b632cff-c11c-5451-82b5-8382ab49a111_0">0.0678448 0.9995117 0.0678448 1.0780859 0.0673363 1.0780859 0.0004883 1.0780859 0.0004883 0.9995117 0.0678448 0.9995117</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_979aa030-d9ee-514a-ab43-d4093d2a7a2a">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_979aa030-d9ee-514a-ab43-d4093d2a7a2a_0">0.6656197 0.8139648 0.6656197 0.9995117 0.5999061 0.9995117 0.1139802 0.9995117 0.1133004 0.9995117 0.1133004 0.8139648 0.6656197 0.8139648</app:textureCoordinates>
+            </app:TexCoordList>
+          </app:target>
+          <app:target uri="#poly_c9a1aec1-7fec-5352-80a4-f15a66e6f006">
+            <app:TexCoordList>
+              <app:textureCoordinates ring="#line_c9a1aec1-7fec-5352-80a4-f15a66e6f006_0">0.0678909 0.8139648 0.0678909 0.9995117 0.0678448 0.9995117 0.0004883 0.9995117 0.0004883 0.8139648 0.0678909 0.8139648</app:textureCoordinates>
             </app:TexCoordList>
           </app:target>
         </app:ParameterizedTexture>
